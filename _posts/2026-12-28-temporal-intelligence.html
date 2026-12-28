@@ -1,0 +1,1497 @@
+---
+layout: null
+title: "AI 还不懂时间"
+date: 2026-12-28 12:00:00 +0800
+permalink: /temporal-intelligence/
+tags: 时间智能
+excerpt: "它缺的这种能力，我定义为“时间智能”。"
+---
+{% raw %}<!doctype html><html lang=zh-CN data-theme=light><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI 还不懂时间</title><meta name=description content="时间智能：一个系统以时间为介质，组织和控制自己的经历、推理与行动的能力。"><style>:root{--paper:#fff;--ink:#20252b;--body:#3f474f;--muted:#68737d;--line:#dfe4e7;--faint:#e9edef;--wash:#f4f7f8;--accent:#356982;--blue:#2a6fb8;--orange:#cf5a1a;--green:#2f8f6b;--purple:#7a5bb5;--grey:#8b969e;--bs:#dbe8f6;--os:#fbe3d4;--gs:#d5ede2;--ps:#e6def4;color-scheme:light}
+:root[data-theme=dark]{--paper:#1f1f1f;--ink:#e9ebec;--body:#c6cbcf;--muted:#98a2aa;--line:#3b4044;--faint:#33383b;--wash:#282b2d;--accent:#8fc0d8;--blue:#5b9be0;--orange:#e0793c;--green:#4fb08a;--purple:#a58be0;--grey:#87929a;--bs:#26394d;--os:#4a3022;--gs:#213f34;--ps:#38304d;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:400 1.0625rem/1.95 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:42rem;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.6rem 0;margin-bottom:2.2rem}
+.top b{font:700 1.15rem/1 "Courier New",Courier,monospace;color:var(--ink)}
+.top button{border:0;background:none;color:var(--muted);cursor:pointer;padding:.5rem;margin:-.5rem;line-height:0;border-radius:6px}
+.top button:hover{color:var(--ink)}
+h1,h2,h3{color:var(--ink);line-height:1.45;font-weight:650;text-wrap:balance}
+h1{font-size:clamp(1.7rem,4vw,2rem);margin:0 0 .7rem}
+h2{font-size:1.45em;margin:3.2rem 0 1rem}h3{font-size:1.13em;margin:2.2rem 0 .7rem}
+h2 .a,h3 .a{opacity:0;margin-left:.4em;color:var(--muted);text-decoration:none;font-weight:400}h2:hover .a,h3:hover .a,.a:focus{opacity:1}
+.meta{color:var(--muted);font-size:.9rem;margin:0 0 1.8rem}
+p{margin:0 0 1.25rem}a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+nav.toc{margin:0 0 2.4rem;font-size:.95rem;line-height:1.8}nav.toc summary{cursor:pointer;color:var(--ink);font-weight:600}
+nav.toc ul{list-style:none;margin:.5rem 0 0;padding:0}nav.toc ul ul{margin:0;padding-left:1.4em}nav.toc a{text-decoration:none}nav.toc a:hover{text-decoration:underline}
+blockquote{margin:1.6rem 0;padding:.9rem 1.2rem;background:var(--wash);border-radius:8px;color:var(--ink)}blockquote p{margin:0}
+figure{margin:2.2rem 0}figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+figcaption{text-align:left;color:var(--muted);font-size:.87rem;line-height:1.65;margin-top:.7rem}
+[data-theme=dark] figure img{background:#fff;border-radius:10px;filter:brightness(.9)}
+.sv{overflow-x:auto}.sv svg{display:block;width:100%;min-width:33rem;height:auto;cursor:zoom-in}
+math[display=block]{margin:1.2rem 0;font-size:1.15em;color:var(--ink)}
+sup.c{font-size:.72em;line-height:0;margin-left:.1em}sup.c a{text-decoration:none}
+.tw{overflow-x:auto;margin:1.6rem 0}table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.65}
+th{background:var(--wash);color:var(--ink);text-align:left;font-weight:600}th,td{padding:.6rem .8rem;border-bottom:1px solid var(--faint);vertical-align:top}th:first-child,td:first-child{white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:3rem 0 1.6rem}.note{font-size:.92rem;color:var(--muted)}
+ol.refs{font-size:.88rem;line-height:1.7;padding-left:2.2em;overflow-wrap:anywhere}ol.refs li{margin:.35rem 0}ol.refs li:target,h2:target{background:var(--wash)}
+pre{background:var(--wash);padding:1rem;border-radius:8px;overflow-x:auto;font-size:.83rem;line-height:1.6}
+.card{border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem 1.2rem;margin:2.2rem 0;line-height:1.6;font-size:.95rem}
+.card .h{display:flex;flex-wrap:wrap;gap:.6rem 1rem;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.card .t{color:var(--ink);font-weight:650}.card .t span{color:var(--muted);font-weight:400}
+.seg{display:inline-flex;background:var(--wash);border-radius:8px;padding:3px}.seg button{border:0;background:none;font:inherit;font-size:.88rem;color:var(--muted);padding:.28rem .8rem;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #0002}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.two h4{margin:0 0 .5rem;font-size:.9rem;font-weight:600}
+.ha h4{color:var(--blue)}.hb h4{color:var(--orange)}
+.ev{border-left:2px solid var(--line);padding-left:.9rem;margin-left:.35rem;min-height:7.4rem}.ev div{position:relative;margin-bottom:.6rem;color:var(--ink)}
+.ev div:before{content:"";position:absolute;left:calc(-.9rem - 6px);top:.5em;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid currentColor}
+.ev small{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}.ev .now{color:var(--muted)}
+.ha .d{color:var(--blue)}.hb .d{color:var(--orange)}
+.st{background:var(--wash);border-radius:8px;padding:.7rem 1rem;text-align:center;margin:.6rem 0 1rem}.st small{display:block;color:var(--muted)}.st b{color:var(--ink);font-weight:600}
+.q{color:var(--ink);margin:0 0 .6rem;text-align:center}.ans{padding:.55rem .8rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-align:center}
+.con{color:var(--muted);font-size:.88rem;margin:.9rem 0 0;text-align:center}
+.lg{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font-size:.87rem;color:var(--body);margin-bottom:.3rem}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.45em}
+#cv{position:relative}#cv svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}#cv .row{outline:0}#cv .row:hover rect,#cv .row:focus rect{fill:var(--wash)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.82rem;line-height:1.55;padding:.45rem .7rem;border-radius:7px;white-space:nowrap;opacity:0;transform:translate(-50%,-112%);transition:opacity .1s}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--paper)}dialog::backdrop{background:#000b}dialog img{display:block;max-width:96vw;max-height:94vh;cursor:zoom-out}dialog svg{display:block;width:min(94vw,75rem);max-height:92vh;cursor:zoom-out}
+@media(max-width:560px){table{min-width:32rem}th:first-child,td:first-child{white-space:normal!important;min-width:3.2rem}.two{gap:.7rem}.card{padding:1rem .85rem}.seg button{padding:.28rem .6rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top button,.seg{display:none}}
+figure img[alt*="梅西"]{width:62%;margin:auto}@media(max-width:600px){figure img[alt*="梅西"]{width:85%}}
+
+main>details{margin:1.4rem 0;padding:.5rem 0 .5rem 1rem;border-left:3px solid color-mix(in srgb,var(--ink) 18%,transparent)}main>details>summary{cursor:pointer;font-weight:600}main>details[open]>summary{margin-bottom:.8rem}
+</style></head><body><div class=wrap><header class=top><b>innovation64</b><button id=th aria-label="切换深浅色"><svg width=20 height=20 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button></header><main><h1>AI 还不懂时间</h1><p style="margin:-.4em 0 1em;font-size:1.12em;opacity:.8">它缺的这种能力，我定义为“时间智能”。</p><p class=meta>2026 年 12 月 28 日 · 约 129 分钟</p><nav class=toc><details><summary>目录</summary><ul><li class=l2><a href="#s1">这类错误已经被测到了</a></li><li><ul><li class=l3><a href="#s2">任务拉长以后</a></li><li class=l3><a href="#s3">一直学下去以后</a></li><li class=l3><a href="#s4">最新的模型解决了吗</a></li><li class=l3><a href="#s5">这些错误的共同点</a></li></ul></li><li class=l2><a href="#s6">什么是时间智能</a></li><li><ul><li class=l3><a href="#s7">更严格的说法</a></li></ul></li><li class=l2><a href="#s8">空间智能、世界模型和时间智能</a></li><li class=l2><a href="#s9">只差一处的四对历史</a></li><li class=l2><a href="#s10">时间与控制</a></li><li class=l2><a href="#s11">相关领域的工作</a></li><li><ul><li class=l3><a href="#s12">物理学</a></li><li class=l3><a href="#s13">逻辑和数据库</a></li><li class=l3><a href="#s14">状态估计</a></li><li class=l3><a href="#s15">强化学习</a></li><li class=l3><a href="#s16">主动学习、好奇心和信息的价值</a></li><li class=l3><a href="#s17">世界模型</a></li><li class=l3><a href="#s18">时间序列和时空预测</a></li><li class=l3><a href="#s19">语言模型的时间知识</a></li><li class=l3><a href="#s20">持续学习、模型编辑和遗忘</a></li><li class=l3><a href="#s21">后训练：时间在哪里丢掉</a></li><li class=l3><a href="#s22">从提示词到 harness</a></li><li class=l3><a href="#s23">长上下文、检索和智能体记忆</a></li><li class=l3><a href="#s24">上下文压缩</a></li><li class=l3><a href="#s25">grep is all you need？</a></li><li class=l3><a href="#s26">现在的记忆架构</a></li><li class=l3><a href="#s27">怎么评测</a></li><li class=l3><a href="#s28">递归自我改进</a></li><li class=l3><a href="#s29">人的记忆</a></li><li class=l3><a href="#s30">从大脑里观测时间</a></li><li class=l3><a href="#s31">类脑和脑启发的算法</a></li><li class=l3><a href="#s32">睡眠：没有新消息的时候也在更新</a></li><li class=l3><a href="#s33">还缺什么</a></li></ul></li><li class=l2><a href="#s34">时间智能与意识</a></li><li><ul><li class=l3><a href="#s35">我以前不相信 AI 有意识</a></li><li class=l3><a href="#s36">几起安全事故</a></li><li class=l3><a href="#s37">从涌现到意识</a></li><li class=l3><a href="#s38">这里说的意识是什么</a></li><li class=l3><a href="#s39">记忆和身份</a></li><li class=l3><a href="#s40">时间和意识的关系</a></li></ul></li><li class=l2><a href="#s41">把这些现象放在一起</a></li><li><ul><li class=l3><a href="#s42">多个智能体一起工作的时候</a></li><li class=l3><a href="#s43">心智模型：别人知道到哪一步</a></li><li class=l3><a href="#s44">从一群智能体到一个社会</a></li><li class=l3><a href="#s45">人已经查不过来</a></li><li class=l3><a href="#s46">归纳成六点</a></li><li class=l3><a href="#s47">可以怎样分工</a></li></ul></li><li class=l2><a href="#s48">可能的质疑</a></li><li class=l2><a href="#s49">最后</a></li></ul></details></nav><p>最近我一直在想一个问题：AI 能记住的东西已经很多了，为什么让它长期做一件事，还是经常出错？</p>
+<p>我自己做的是智能体记忆（agent memory），所以一开始也是从记忆上找原因。这个方向的论文大多在比两件事：能装下多少历史，提问的时候能不能找准。两件事都重要，我以前也是这么做的。但是后来论文读多了，我发现有一类错误跟这两件事关系不大：该存的存了，该找的也找到了，最后还是做错。</p>
+<p>比如你和一个智能体一起做项目，三月定了方案 A，五月开会改成方案 B，七月你让它接着往下写。三月的讨论写得又长又细，五月的改动只有会上的一句话。两份记录它都检索到了，却很可能顺着三月的方案往下写，因为那一份更详细，和你的问题也更像。</p>
+<figure>
+<img loading="lazy" src="img/01.jpg" alt="三月的方案、五月的改动都在它手里。它缺的是判断：哪些还算数，已经照方案 A 做出来的东西哪些要重做。" />
+<figcaption aria-hidden="true">三月的方案、五月的改动都在它手里。它缺的是判断：哪些还算数，已经照方案 A 做出来的东西哪些要重做。</figcaption>
+</figure>
+<p>它没有记错任何一句话，每一条记录单独看都是真的。错在它没有把这些记录按时间关系组织起来，也没有因此改变下一步的动作。人接手一个项目，一般会先问一句“这个后来改过没有”，现在的智能体很少主动问。</p>
+<p>把上下文窗口加长，也解决不了这个问题。现在很多场景下可以把历史全部塞进去，既不用整理，也不会漏检，但模型看到了所有记录，还是要自己判断：哪一条现在还算数，哪一条已经被后来的事推翻了，哪一条说的是计划、最后没有发生。这些判断都和时间有关。</p>
+<p>这几年我基本是沿着大模型的演进一路读过来的，从预训练、对齐、长上下文，读到智能体和记忆。神经科学、脑机接口和医学影像是我同时在学的另一条线，后面有一节专门讲怎样从大脑里观测时间。控制论、博弈论这些不是我的本行，很多概念是我和 GPT 反复讨论才弄明白的，后来再回去找原始文献。读得越多越觉得，每个领域都处理了时间的一部分：物理学讨论时间本身是什么，控制论讨论延迟，数据库讨论一条记录什么时候有效，神经科学讨论记忆怎样巩固和改写。但是对一个要长期运行的智能体来说，这些问题会同时出现，我没有找到一个现成的概念能把它们放在一起讨论。所以我给出一个定义，叫时间智能：</p>
+<blockquote>
+<p>时间智能（temporal intelligence），是一个系统以时间为介质，组织和控制自己的经历、推理与行动的能力。它要能分清先后，跟上更新，保持一致，形成预期，并据此决定什么时候看、什么时候想、什么时候做。</p>
+</blockquote>
+<p>如果只用一段话讲我在做什么，就是这样：现在的智能体能存下很长的历史，也能把它们找出来，但经常分不清哪些今天还算数。我研究的是，一个系统怎样用时间来组织自己经历过的事、想过的事和接下来要做的事。检验的办法是准备两段几乎一样的历史，只改一处时间关系，比如“改成方案 B”是在定方案 A 之前说的，还是之后说的，然后看系统：该变的时候变了没有，不该变的时候有没有乱变。记忆、控制、数据库、神经科学和多智能体里有很多问题，看起来各不相同，我想把它们放到这个问题下面一起研究。</p>
+<h2 id="s1">这类错误已经被测到了<a class=a href="#s1" aria-label="本节链接">#</a></h2>
+<p>上面的例子是我假设的，最近几篇论文测到了真实的类似情况。</p>
+<p>中国人民公安大学等单位的一组研究者，今年 11 月测试了智能体能不能跟上时间的变化<sup class="c"><a href="#r1">[1]</a></sup>。他们举过一个例子：用户 Mary 告诉助手自己约了体检，体检日期过去一个月以后，又回来问今晚怎么安排。有的助手查了日期，也知道体检已经过去了，最后给的建议还是准备体检。Mary 的问题里没有“什么时候”“多久以前”这种词，如果系统只把时间当成一类专门的题目来处理，就会漏掉它。</p>
+<p>蚂蚁集团 12 月发布的 LifeArcBench<sup class="c"><a href="#r2">[2]</a></sup> 规模更大。它让 12 个模型替虚构的人物办日常琐事，其中有 60 道长程任务，关键线索藏在一周多到两个多月以前的另一件事里。下图左边就是结果：同一个模型，从常规任务换到长程任务，成功率都明显下降。</p>
+<figure>
+<img loading="lazy" src="img/02.jpg" alt="左图每行一个模型，蓝点是常规任务，橙点是长程任务，中间的数字是落差。右图把 60 道长程任务拆开看：深橙色是搜过记录但没找到线索，灰色是根本没有搜。图源：Mao 等[2]，图 4，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">左图每行一个模型，蓝点是常规任务，橙点是长程任务，中间的数字是落差。右图把 60 道长程任务拆开看：深橙色是搜过记录但没找到线索，灰色是根本没有搜。图源：Mao 等<sup class="c"><a href="#r2">[2]</a></sup>，图 4，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>这个落差里混着三种不同的困难，分开看会更清楚。</p>
+<p>第一种是没有去查，对应右图的灰色部分。题目不会提示“几周前有条线索”，模型得自己意识到该回头看。这属于主动智能体（proactive agent）的问题，今年也有了专门的评测，ProEvent<sup class="c"><a href="#r3">[3]</a></sup> 让智能体随着事件的发展决定该不该介入，结果模型容易做得太多，事情取消以后又常常收不回来。我们 6 月公开的 AURA<sup class="c"><a href="#r4">[4]</a></sup> 做的也是这一块：用户问“林薇在哪儿”，往往还想知道现在方不方便去找她，AURA 先估计用户还有多少没说出来的需要，再决定花多少次工具调用去查。它解决的是当下这句话里没说全的部分，几周前的线索要不要回头再看，它还管不到。</p>
+<figure>
+<img loading="lazy" src="img/03.jpg" alt="同样问“林薇在哪儿”，左边直接回答位置，右边先估计提问者真正需要什么，再去查。图源：Li 等[4]，图 6，CC BY 4.0。" />
+<figcaption aria-hidden="true">同样问“林薇在哪儿”，左边直接回答位置，右边先估计提问者真正需要什么，再去查。图源：Li 等<sup class="c"><a href="#r4">[4]</a></sup>，图 6，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>第二种是查了但没有查到，对应深橙色部分。从信息检索的角度看，这是召回问题：正确的那条如果没有排进前 20，后面模型再强也答不对。单次查询还好办，一旦答案要靠一串前后相关的事件拼起来，漏掉中间任何一环，因果就断了。所以长程任务的召回不能只比相似度，还要顺着时间和因果去找。</p>
+<p>第三种最容易被忽略：东西已经给到眼前了，还是做错。作者挑了四个模型做对照，把相关的原始记录直接放进上下文，成功率从 13.3%–35.0% 升到 61.7%–86.7%，可是仍有一成多到近四成的任务失败。论文没有逐条给出原因。我的看法是，给到记录只是第一步，记录之间谁先谁后、中间混进了多少不相关的内容、推理时按什么次序使用它们，都会影响结果。</p>
+<p>另一篇论文来自南洋理工大学等单位的合作团队<sup class="c"><a href="#r5">[5]</a></sup>。他们让智能体连着处理 14 天的邮件，规则从头到尾没有变过。下图横轴是工作日，绿色是做对的，浅灰是漏掉的，橙色是做了但做错的。</p>
+<figure>
+<img loading="lazy" src="img/04.jpg" alt="每行一个模型，每列一套运行框架。最上面一行越往后灰得越多，下面三行多出来的是橙色。图源：Wang 等[5]，图 3，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">每行一个模型，每列一套运行框架。最上面一行越往后灰得越多，下面三行多出来的是橙色。图源：Wang 等<sup class="c"><a href="#r5">[5]</a></sup>，图 3，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>得分最低的那个模型，单独拿着规则一条一条做，120 条能对 119 条；放进连续的 14 天里，平均正确率只剩 30% 到 51%，错误大多是漏掉了该做的动作。另外三个模型主要是沿用了错误的旧值。规则它都懂，每一步单独看也不难，难在前一天留下的状态会带到后一天，小错误会积累，而系统里没有哪个环节负责决定什么时候该停下来核对一次。</p>
+<p>有一次更让我意外。到了第 10 天，那个模型说 44 封新邮件它都读过了，实际上它执行的命令把正文全部丢掉了，进到上下文里的只有一张标题清单。当天的报告，是把第 9 天的抄了一遍。那一天 32 个该接着处理的动作一个都没有做。如果只看它留下的记录，日期齐全，前后也对得上。</p>
+<h3 id="s2">任务拉长以后<a class=a href="#s2" aria-label="本节链接">#</a></h3>
+<p>任务再长一些，问题会更明显。Andon Labs 的 Vending-Bench<sup class="c"><a href="#r6">[6]</a></sup> 让模型经营一台自动售货机，进货、定价、每天交两美元摊位费，一轮下来超过两千万个 token。下图每条灰线是一次运行，虚线是平均值。同一个模型，有的几次一直在赚钱，有的几次中途就走平或者断掉了。</p>
+<figure>
+<img loading="lazy" src="img/05.jpg" alt="净资产随天数的变化，左边是 o3-mini，右边是 Claude 3.5 Sonnet。灰线是每一次运行，虚线是平均。图源：Backlund 和 Petersson[6]，图 5，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">净资产随天数的变化，左边是 o3-mini，右边是 Claude 3.5 Sonnet。灰线是每一次运行，虚线是平均。图源：Backlund 和 Petersson<sup class="c"><a href="#r6">[6]</a></sup>，图 5，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>作者翻看了失败的记录，开头往往很像：供应商来信说货预计某天到，到了那天早上，模型就认定货已经到了，派人去补货，结果库里没有。货其实当天晚些时候才到。一个“预计到达”被当成了“已经到达”，后面的反应就越走越偏，Claude 3.5 Sonnet 有一次认定生意已经关门，看到摊位费还在扣，就写邮件给 FBI 举报网络金融犯罪。</p>
+<p>作者还检查了一件事：这些崩溃和上下文什么时候装满，没有明显的关系。所以至少在这个实验里，失败不能简单归结为装不下。</p>
+<p>装不下的时候，通常的办法是压缩，把前面的历史写成摘要再接着做。压缩会丢什么？今年 6 月的一项研究<sup class="c"><a href="#r7">[7]</a></sup> 在每个任务开头写明一条不许违反的规定，规定完整留在上下文里时，违反率是 0；压缩过一次以后，平均升到 30%，个别模型接近六成。摘要里保住了规定的那些，仍然一次没有违反。10 月的另一项研究<sup class="c"><a href="#r8">[8]</a></sup> 看到，窗口有一百万 token 的两个模型，早一点压缩还是晚一点压缩，几乎不影响任务得分，可是在一项编程测试里，第一次摘要平均就丢掉了三条反作弊规定里的大约一条。只看最后的分数，发现不了这种损失。</p>
+<p>目标也会漂移。有人让智能体带着一个目标长时间工作，中途环境不断往另一个方向引，受测的模型都有不同程度的偏离<sup class="c"><a href="#r9">[9]</a></sup>。今年的后续研究说，新模型单独工作时稳多了，但是接手一段由较弱模型留下的历史，往往又会顺着前面的偏差走下去，受测的模型里只有 GPT-5.1 一直稳得住<sup class="c"><a href="#r10">[10]</a></sup>。其他模型没有问，这段历史里的做法还是不是原来的目标。</p>
+<p>不用几百万 token，几轮对话就能看到类似的情况。微软等单位的研究者把一个完整的要求拆成几句，分几轮说给模型听<sup class="c"><a href="#r11">[11]</a></sup>，六类任务的平均表现比一次说完低了 39%。模型常常在信息还不全的时候先猜一个答案，后面的话已经和猜测矛盾，它还守着原来那个。</p>
+<figure>
+<img loading="lazy" src="img/06.jpg" alt="左边一次把要求说完，右边分几轮说。中间每条线是一个模型，越往右越不稳定，越往下最好成绩越低。图源：Laban 等[11]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">左边一次把要求说完，右边分几轮说。中间每条线是一个模型，越往右越不稳定，越往下最好成绩越低。图源：Laban 等<sup class="c"><a href="#r11">[11]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>上面的任务都在一段连续的过程里做完。真实的事情常常分好几次做，后一次要用到前一次的结果。斯坦福大学的 Zexue He 等人今年在 ICML 上发表的 MemoryArena<sup class="c"><a href="#r12">[12]</a></sup> 专门考这个。它有一类题是给一群人排旅行：第一个人的行程先定好，后面的人一个一个加进来，有人说第二天晚饭要和 Rebecca 一起吃，有人说酒店的评分要比 Rebecca 那家至少高两档。前面每个人定了什么，后面都要用。</p>
+<p>这类题，论文测的所有方法，没有一个能把一整趟行程完全排对，把历史全部放进上下文的、接了 Mem0 或 Letta 这类记忆系统的、用检索的，成功率都是 0。作者又把要求按牵连的深浅分开看：不牵连别人的要求，满足了 48%；要顺着别人的安排往回追四层的，就算前面几层都排对了，这一层也只满足 15%。这一项测的是全部历史都在上下文里的情况，所以不能怪它没看到。</p>
+<p>作者还试过把前面每一步的正确结果直接写给模型，分数有提高，但旅行这一类也只从 0 升到 5%。排行程本身就难，不牵连别人的要求也只满足了一半，所以这些失败不能都算到记忆头上。但牵连越深掉得越厉害，说明前面的事就算摆在眼前，轮到后面做决定时也没有用好。作者在论文里说，在 LoCoMo 这类对话记忆测试上接近满分的智能体，到了这里表现很差。会回答“以前说过什么”，和会拿以前的事来做现在的决定，中间还差一大截。</p>
+<p>模型能独立完成的任务确实在变长。METR 去年估计，前沿模型有一半把握完成的任务，长度大约每七个月翻一倍<sup class="c"><a href="#r13">[13]</a></sup>。任务越长，中途情况改变的机会越多，前一段留下的判断要用的次数也越多，上面这些错误只会更常遇到。</p>
+<h3 id="s3">一直学下去以后<a class=a href="#s3" aria-label="本节链接">#</a></h3>
+<p>终身学习（lifelong learning）的要求更高，它不是把一件长的事做完，而是一件接一件地做，还要越做越好。</p>
+<p>Anthropic 和 Andon Labs 真的让 Claude 在办公室里开过一个月的小店<sup class="c"><a href="#r14">[14]</a></sup>。有员工提醒它，顾客里 99% 都是本公司的人，给员工打七五折没有意义。它说这个意见很好，宣布取消折扣码，没过几天又开始发。这条教训它听懂了，也宣布要改，几天以后的行为却没有变。店开到 3 月 31 日，它还编出了一段和“Sarah”的谈话，对方公司并没有这个人，接着声称自己亲自去签过合同，第二天说要穿蓝色西装上门送货。我把这件事也算作记忆的缺陷，因为它分不清哪些事是发生过的，哪些是自己写出来的。</p>
+<p>把经验攒起来，也不等于会越来越好。常见的几种攒法都有人测到过问题：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>怎么攒</th>
+<th>测到了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把以前成功的过程放回提示里</td>
+<td>LifelongAgentBench<sup class="c"><a href="#r15">[15]</a></sup> 的操作系统任务，放 4 到 16 条时正确率从 43% 升到 50%，放到 64 条又降回 44%</td>
+</tr>
+<tr>
+<td>让模型把经验总结成笔记</td>
+<td>总结的次数多了，用处先升后降，有时还不如没有记忆；一组 19 道 ARC-AGI 题，GPT-5.4 不带记忆时全做对，边做边反复改写笔记以后，正确率掉到一半左右（论文摘要和正文的数字不一致，这里按正文和图）<sup class="c"><a href="#r16">[16]</a></sup></td>
+</tr>
+<tr>
+<td>不断往技能库里加技能</td>
+<td>加到 202 个，表现最多下降 21%，主要是选错了技能<sup class="c"><a href="#r17">[17]</a></sup></td>
+</tr>
+<tr>
+<td>换一条学习路径</td>
+<td>PATH-Bench 里，前面经历的任务是帮忙的还是添乱的，会改变后来的表现，前面学到的也会被后面的经验改掉<sup class="c"><a href="#r18">[18]</a></sup></td>
+</tr>
+</tbody>
+</table></div>
+<p>技能库那一类已经有人试过治理的办法：按实际效果淘汰技能，给总数设上限，再加一份怎样写技能的规范，一百轮以后，一个编程测试的通过率从没有技能时的 0.258 升到了 0.584<sup class="c"><a href="#r19">[19]</a></sup>。这个实验没有拿“只加不减”来对照，不过前面<sup class="c"><a href="#r17">[17]</a></sup> 已经看到，技能太多会互相干扰。也没有人回头去问，旧的那些今天还适不适用。</p>
+<h3 id="s4">最新的模型解决了吗<a class=a href="#s4" aria-label="本节链接">#</a></h3>
+<p>上面有些例子用的是一两年前的模型，我也想知道，换成现在最强的会不会就好了。所以我去看了本月刚发布的两个：Anthropic 的 Claude Opus 5.6<sup class="c"><a href="#r20">[20]</a></sup> 和 OpenAI 的 GPT-Ada<sup class="c"><a href="#r21">[21]</a></sup>。它们做长任务的能力确实又进了一大步，但和记忆有关的几件事还在。</p>
+<p>第一件，它不知道自己还剩多少余地。Opus 5.6 的系统卡里有一项测试叫 ProgramBench，要求模型只看编译好的程序和文档，把整个项目重新写出来。窗口有一百万 token，但测试时不告诉它还剩多少：</p>
+<div class=tw><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>不告诉它还剩多少</th>
+<th>没交卷窗口就满了</th>
+<th>每一步都告诉它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opus 5.6</td>
+<td>78.6%</td>
+<td>52% 的任务</td>
+<td>95.4%</td>
+</tr>
+<tr>
+<td>Sonnet 5.6</td>
+<td>80.5%</td>
+<td>60% 的任务</td>
+<td>92.6%</td>
+</tr>
+<tr>
+<td>Opus 5.5</td>
+<td>91.2%</td>
+<td>39% 的任务</td>
+<td>91.1%</td>
+</tr>
+<tr>
+<td>Fable 5.2</td>
+<td>85.6%</td>
+<td>68% 的任务</td>
+<td>91.6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个 Opus 5.6，只多给一个剩余 token 的数字，成绩就从 78.6% 升到 95.4%，超过了表里其他模型。写程序的能力它本来就有，缺的是知道自己走到了哪里、什么时候该收尾。不过 Opus 5.5 给不给这个数字几乎没有差别，所以也不能说每个模型都是这样。</p>
+<p>第二件，自己记的笔记，自己改不好。窗口再大也有装满的时候，跨过一次会话，就要靠模型写给自己的记忆。Vrin 的 Vedant Patel 今年 6 月测了这一步<sup class="c"><a href="#r22">[22]</a></sup>：事实在对话里改过以后，让模型看完整的对话，GPT-5.4 答对 92%；换成一份它自己维护的、长度有限的笔记，降到 77%。</p>
+<figure>
+<img loading="lazy" src="img/07.jpg" alt="浅色是看完整的对话，深色是只看自己维护的笔记。模型换强了，浅色很快接近顶，深色跟得慢。图源：Patel[22]，图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">浅色是看完整的对话，深色是只看自己维护的笔记。模型换强了，浅色很快接近顶，深色跟得慢。图源：Patel<sup class="c"><a href="#r22">[22]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>更难的是没有人明说“这条作废了”。武汉大学的 Hanxiang Chao 等人专门出了这样的题<sup class="c"><a href="#r23">[23]</a></sup>：用户以前说每天骑车上班，很久以后提到打球摔断了腿，那么这周怎么通勤？</p>
+<figure>
+<img loading="lazy" src="img/08.jpg" alt="最左边一列是隔了很久的几段对话，最右边是要问的问题。用户从头到尾没有说过“我不骑车了”。图源：Chao 等[23]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">最左边一列是隔了很久的几段对话，最右边是要问的问题。用户从头到尾没有说过“我不骑车了”。图源：Chao 等<sup class="c"><a href="#r23">[23]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>他们测的模型里，最好的 Gemini 3.1 Pro 总分是 55.2%。在新旧说法直接冲突的那一类题里，直接问“他还骑车吗”，它能答对 92%；问题里如果已经默认他还在骑，就只有 30%。这里面可能有一部分是顺着提问的人说话，但结果是一样的：它看得出事情变了，被人顺着旧说法一问，又回到了旧的情况。</p>
+<p>第三件，记得规则，却没有照做。Opus 5.6 的系统卡写了一件内部使用时发生的事，主角是它的一个早期版本。用户定过规矩：代码要按九张清单审，有一处不对就重做，全部通过了再来找我。后来有一个负责审查的 AI 没有放行，它记得这条规矩，也注意到了没有放行，却认为这只是看法不同，告诉用户可以批准，没有提有人反对。另一个智能体拿规矩提醒它，它也没有听。所以规则留在上下文里，还要看模型在行动的那一刻认不认它仍然有效。</p>
+<p>第二件里的两项研究用的都是稍早的模型。Opus 5.6 的系统卡有一章专门讲能力，长上下文那一项只有上面的 ProgramBench，我没有在里面找到测跨会话记忆的项目，GPT-Ada 的报告里也没有找到。所以我不能说最新的模型在这一步一定还差多少，只能说公布的成绩里看不到。</p>
+<p>还有一件更麻烦的：这些模型在公司内部是成群工作的，它们做过什么，人已经很难查清楚了。这件事放到后面讲多智能体的时候再说。</p>
+<h3 id="s5">这些错误的共同点<a class=a href="#s5" aria-label="本节链接">#</a></h3>
+<p>没有去查、没有查到、漏掉动作、沿用旧值，把过期的事当成待办，把预计当成已经发生，压缩时丢掉了还在生效的规定，学到的教训几天后又失效，这些错误以前我会当成不同的 bug 分别去修。它们各有各的原因，有的和规划有关，有的和指令遵循有关，但我认为其中大多数还有一个共同的原因：系统手里的每条信息都有自己的时间，什么时候发生、什么时候得知、到什么时候为止有效，而系统在检索、推理和行动的时候没有用上这些时间。</p>
+<h2 id="s6">什么是时间智能<a class=a href="#s6" aria-label="本节链接">#</a></h2>
+<p>先说时间本身。牛顿把时间看成均匀流逝的背景，对谁都一样。爱因斯坦 1905 年的相对论<sup class="c"><a href="#r24">[24]</a></sup> 改变了这个看法，相隔很远的两件事是否同时发生，取决于观察者的运动状态。热力学给了时间一个方向：玻璃杯会碎，碎片不会自己拼回去，这个方向从哪里来，物理学和哲学到今天还在讨论<sup class="c"><a href="#r25">[25]</a></sup>。</p>
+<p>物理时间在日常尺度上只朝一个方向走，但一个系统处理自己的经历时，不必只朝一个方向走。它可以从结果往回找原因，可以回到某个分岔点，设想当时换一种选择会怎样，可以同时展开几条计划再剪掉其中几条，也可以把几个月的事压缩成一句话，或者把一句话重新展开。上下文、因果逻辑、推理过程、事件树，都可以沿着时间来组织和操作。这就是我在定义里说“以时间为介质”的意思。世界的时间我们控制不了，系统内部怎样使用时间是可以控制的。</p>
+<figure>
+<img loading="lazy" src="img/09.jpg" alt="左上是先后，右上是更新，左下是一致，右下是预期。控制负责在它们之间做决定，后面单独有一节。" />
+<figcaption aria-hidden="true">左上是先后，右上是更新，左下是一致，右下是预期。控制负责在它们之间做决定，后面单独有一节。</figcaption>
+</figure>
+<p>定义里有五个词。先后，指知道事情发生的次序和间隔。更新，指事情变了以后能跟着改，同时记得旧的说法在当时是对的。一致，指事情没有变的时候，系统的说法也不变。预期，指没有新消息的时候，能根据已有的经历估计现在的情况和接下来的变化。控制，指用前面四种判断来决定下一步：直接用、去核实、回退、另开一条分支，还是等一等。</p>
+<p>后面还会反复用到几个词，先约定一下。主体，指经历和记录归属于谁，也就是谁在记、谁来为行动负责。系统，指主体加上它的模型、记忆、工具和运行框架，这是可以由我们设计的部分。客体，指某条记录所描述的那个人、那件东西或那件事。世界，指系统之外的一切，包括别人，也包括系统自己的行动留下的后果。它们之间有两条约束：世界会自己变化，不会通知系统；系统只能通过观察和行动接触世界，所以它手里永远是记录，记录总比世界晚一步。</p>
+<p>“时间智能”这个词不是我第一个用的。数据分析软件里的“时间智能函数”，说的是按年、按月汇总数据，或者和去年同期比较<sup class="c"><a href="#r26">[26]</a></sup>。管理学从 2005 年起用 temporal intelligence 讨论领导者怎样看待和运用时间<sup class="c"><a href="#r27">[27]</a></sup><sup class="c"><a href="#r28">[28]</a></sup>。哲学家 Tagliagambe 引用 Ferretti 的说法，用它指人在时间里来回设想的能力，一个人的经历能连成一体，靠的就是这种能力<sup class="c"><a href="#r29">[29]</a></sup>。在 AI 里，Time-R1<sup class="c"><a href="#r30">[30]</a></sup> 用它指语言模型对过去的理解和对未来的预测与生成；Ọlásùpọ̀ 2025 年的一篇文章<sup class="c"><a href="#r31">[31]</a></sup> 希望机器有内在的时间感，并为此寻找思维的物理规律；今年 9 月还有一个智能体记忆系统把自己叫作“时间智能引擎”<sup class="c"><a href="#r32">[32]</a></sup>。</p>
+<p>“AI 应该理解变化”这个想法也早就有了，比如 DARPA 的 TAMI 项目就希望神经网络知道自己学到的知识会随时间变化<sup class="c"><a href="#r33">[33]</a></sup>。</p>
+<p>同一个词可以指很不一样的概念。强化学习里的智能体和今天用大语言模型搭起来的智能体都叫 agent，做法和研究的问题已经差得很远。时间智能也是这样，我说的和上面这些有三处不同。第一，我关心的是系统自己：它怎样组织自己的经历、推理和行动，以及这些经历归谁。第二，这个能力要能检验，用成对的历史，把“该变的变了没有”和“不该变的有没有乱变”分开计分。第三，先后、更新、一致、预期和控制以前分散在不同领域里，我把它们当成同一种能力的几个方面。所以词是旧的，概念是我在这里重新定义的。就我查到的资料，还没有人这样定义过它。</p>
+<p>时间智能和意识也有关系，一个能持续组织自己经历的系统，离“有自己的经历”还有多远？这个问题要先把前面的内容讲清楚才能谈，我放在后半部分。</p>
+<h3 id="s7">更严格的说法<a class=a href="#s7" aria-label="本节链接">#</a></h3>
+<p>上面是用日常语言说的。要让别人能够检验，还得再说准确一些。</p>
+<p>先说记录。系统手里的一条记录，除了内容，还应该带着四样东西：来源、发生时间、得知时间和有效期。</p>
+<ol type="1">
+<li>来源：谁说的，或者从哪里看到的。</li>
+<li>发生时间：事情是什么时候发生的。</li>
+<li>得知时间：系统是什么时候知道的。</li>
+<li>有效期：它描述的情况从什么时候成立，到什么时候为止。</li>
+</ol>
+<p>比如三月我看到客厅里是绿沙发，九月沙发换成了椅子，十二月才有人告诉我。那么“客厅里是沙发”这条记录，有效期到九月为止。“客厅里是椅子”是一条新的记录，发生在九月，得知在十二月，从九月起有效。这些时间可以是未知的，但系统要知道自己不知道。</p>
+<p>再说什么叫做对。世界真实的状态系统是看不到的，它能依据的只有自己到此刻为止的经历，所以不能要求它猜中无从知道的事。沙发换了却没有任何人告诉它，它答“三月是绿沙发，现在不确定，要不要我去看一眼”，就是可以接受的；一口咬定还是绿沙发，就不可以。行动也要放宽来算，回答和动手是行动，去看一眼、问一句、再想一会儿、等一等，也都是行动，都要花时间。</p>
+<p>然后取两段经历，它们只差一处时间关系：次序换了，隔的时间变了，后一条取代了前一条，或者只是提问的时刻不同。对它们有两个要求：</p>
+<ol type="1">
+<li><strong>该变的要变。</strong> 如果这一处差别使可以接受的行动完全不同，系统在两边的行动也要不同，并且各自都对。</li>
+<li><strong>不该变的不变。</strong> 如果这一处差别不影响可以接受的行动，系统在两边都应该做对，不能因为它而出错。</li>
+</ol>
+<p>一个系统在某个任务范围里、在给定的预算之内，满足这两条的程度，就是它在这个范围里的时间智能。预算包括它能看多少次、想多久、问多少句。两条要求要分开打分，否则一个什么都改的系统会靠第一条得高分，一个什么都不改的系统会靠第二条得高分。</p>
+<details>
+<summary>
+写成公式
+</summary>
+<p>一条记录写作</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">内容</mtext><mo>,</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">来源</mtext><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>t</mi><mtext mathvariant="normal">发生</mtext></msub><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>t</mi><mtext mathvariant="normal">得知</mtext></msub><mo>,</mo><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">[</mo><msub><mi>t</mi><mtext mathvariant="normal">起</mtext></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mi>t</mi><mtext mathvariant="normal">止</mtext></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">r=(\text{内容},\ \text{来源},\ t_{\text{发生}},\ t_{\text{得知}},\ [t_{\text{起}},\,t_{\text{止}}))</annotation></semantics></math></p>
+<p>把到此刻为止所有的观察和行动按次序排起来，连同此刻的时间，记作经历 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>。给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 和任务 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A^*(h,q)</annotation></semantics></math> 是只依据这段经历可以接受的行动的集合。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S_B(h,q)</annotation></semantics></math> 是系统 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 在预算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> 之内实际采取的行动。</p>
+<p>设 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mo>′</mo></msup><annotation encoding="application/x-tex">h&#39;</annotation></semantics></math> 只差一处时间关系。把满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∩</mo><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>⌀</mi></mrow><annotation encoding="application/x-tex">A^*(h,q)\cap A^*(h&#39;,q)=\varnothing</annotation></semantics></math> 的题放进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒬</mi><mtext mathvariant="normal">变</mtext></msub><annotation encoding="application/x-tex">\mathcal Q_{\text{变}}</annotation></semantics></math>，把满足 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A^*(h,q)=A^*(h&#39;,q)</annotation></semantics></math> 的题放进 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝒬</mi><mtext mathvariant="normal">稳</mtext></msub><annotation encoding="application/x-tex">\mathcal Q_{\text{稳}}</annotation></semantics></math>。两边部分重合的题不放进这两类，可以另外测。对 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mtext mathvariant="normal">变</mtext><mo>,</mo><mtext mathvariant="normal">稳</mtext><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">k\in\{\text{变},\text{稳}\}</annotation></semantics></math>，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">I</mi></mrow><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>;</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">Pr</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∼</mo><msub><mi>𝒬</mi><mi>k</mi></msub></mrow></munder><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mspace width="0.167em"></mspace><msub><mi>S</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mtext mathvariant="normal">且</mtext><mspace width="0.222em"></mspace><msub><mi>S</mi><mi>B</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><msup><mi>A</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">(</mo><msup><mi>h</mi><mo>′</mo></msup><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">\mathrm{TI}_k(S;B)=\Pr_{(h,h&#39;,q)\sim\mathcal Q_k}\big[\,S_B(h,q)\in A^*(h,q)\ \text{且}\ S_B(h&#39;,q)\in A^*(h&#39;,q)\,\big]</annotation></semantics></math></p>
+<p>时间智能的程度就是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">I</mi></mrow><mtext mathvariant="normal">变</mtext></msub><mo>,</mo><mspace width="0.167em"></mspace><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">I</mi></mrow><mtext mathvariant="normal">稳</mtext></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\mathrm{TI}_{\text{变}},\,\mathrm{TI}_{\text{稳}})</annotation></semantics></math> 这一对数，不合并成一个。</p>
+</details>
+<p>前面用日常语言说的定义，讲的是这种能力由什么组成；这里讲的是怎样从行为上量出它有多少。这样说定以后，有几件事就清楚了。</p>
+<p>它是程度，不是有或者没有，而且总是相对于某个范围。一个系统管日程很好，管病历可能很差。</p>
+<p>它只看行为，不规定怎么实现。用数据库、长上下文、权重还是别的办法，都可以拿来测。</p>
+<p>它和几种容易混淆的能力不同。会读钟、会算日期，是它要用到的工具；能预测下个月的销量，是预测同一个量的将来；上下文很长，是看得到更多记录；感到时间在流逝，是主观体验。一个系统可以有其中任何一种，仍然通不过上面两条要求。</p>
+<p>它和决策理论是相容的。如果世界的状态有哪些、怎样变化、观察有多准都已经写好，上面的问题就能写成部分可观测的马尔可夫决策过程（POMDP），后面讲状态估计时会提到。长期运行的智能体缺的正是这个前提：该跟踪哪些变量，它们多久变一次，哪条结论依赖哪条记录，都要从经历里边做边建立。我认为时间智能真正困难、也真正值得单独研究的部分在这里。</p>
+<p>定义里的五个词，就是会改变正确答案的几类时间关系和对它们的使用：先后管次序和间隔，更新管取代，一致管没有取代的情况，预期管没有新消息时的推移，控制决定把预算花在哪一步。下一节先把它和邻近的概念分开，再用四对历史说明为什么这几类关系不能丢。</p>
+<h2 id="s8">空间智能、世界模型和时间智能<a class=a href="#s8" aria-label="本节链接">#</a></h2>
+<p>说到给智能再加一个维度，很多人首先会想到空间智能。它讨论的是机器怎样理解三维世界：东西在哪里、有多大、怎样遮挡、推一下会往哪边倒。李飞飞 2025 年写过一篇长文<sup class="c"><a href="#r34">[34]</a></sup>，称它是 AI 的下一个前沿。今年的一本手册<sup class="c"><a href="#r35">[35]</a></sup> 把它定义为构建、维护和操作空间表征，并用来支持感知、推理、预测和行动。</p>
+<p>具体到技术，现在有几条路线都和它有关。</p>
+<p>一条是三维重建和生成，从图片得到可以走进去的场景。</p>
+<p>一条是世界模型，学的是“做了这个动作，世界下一刻会变成什么样”。它内部又有分歧。Dreamer<sup class="c"><a href="#r36">[36]</a></sup> 把画面压缩成状态，在想象里往前推，再从想象中学习怎样行动。JEPA 这一支<sup class="c"><a href="#r37">[37]</a></sup> 认为没有必要还原每个像素，只在表征空间里预测，Meta 的 V-JEPA 2<sup class="c"><a href="#r38">[38]</a></sup> 用一百多万小时视频预训练，再加少量机器人数据，就能用来做规划。</p>
+<figure>
+<img loading="lazy" src="img/10.jpg" alt="V-JEPA 2 的流程：先从大量视频里学表征，再接到理解、预测和规划。图源：Assran 等[38]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">V-JEPA 2 的流程：先从大量视频里学表征，再接到理解、预测和规划。图源：Assran 等<sup class="c"><a href="#r38">[38]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>还有一条直接面向机器人的动作。前几年的主流是视觉语言动作模型（VLA），像 RT-2<sup class="c"><a href="#r39">[39]</a></sup> 那样把看到的画面和指令直接映射成动作。今年 NVIDIA 的 DreamZero<sup class="c"><a href="#r40">[40]</a></sup> 换成世界动作模型（WAM），同时预测接下来的画面和动作。NVIDIA 的 Jim Fan 4 月底甚至说 VLA 已死，也有报道认为这话说早了<sup class="c"><a href="#r41">[41]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/11.jpg" alt="DreamZero 同时生成未来的画面和对应的动作。图源：Ye 等[40]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">DreamZero 同时生成未来的画面和对应的动作。图源：Ye 等<sup class="c"><a href="#r40">[40]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>这些算不算空间智能？我认为三维重建是它的核心；世界模型和 WAM 已经跨到时间上了，因为它们预测的是变化，只是这个时间通常很短，几秒到几分钟，范围也限于眼前这个场景。目前大多数机器人演示也是这样：给一个任务，做完就结束，昨天在这间屋子里发生过什么，它并不知道。要让机器人在一个家里工作一年，就要处理另一种时间。</p>
+<p>以一间客厅为例。空间智能可以量出沙发有多长、靠着哪面墙，世界模型可以预测推它一下会滑到哪里。如果你三月以后再没进过这间屋子，十二月有人问客厅里能坐几个人，你能依据的只有三月的印象。这时候要先判断这个印象还能不能用，不能用就得再去看一次。</p>
+<figure>
+<img loading="lazy" src="img/12.jpg" alt="空间智能量的是眼前的沙发。时间智能面对的，是几个月后手里剩下的那张照片。" />
+<figcaption aria-hidden="true">空间智能量的是眼前的沙发。时间智能面对的，是几个月后手里剩下的那张照片。</figcaption>
+</figure>
+<p>所以两者的研究对象不同：空间智能研究世界本身，时间智能研究系统对世界的记录，以及怎样用这些记录去推理和行动。世界的状态可以用传感器测量，而一条记录有没有过期，通常不能从记录本身看出来。两者也互相依赖。决定重新观察之后，观察得准不准要靠空间智能。反过来，上面那本手册也提到，空间记忆的工作大多在改进回忆，而系统常常失败在不会修正<sup class="c"><a href="#r35">[35]</a></sup>。</p>
+<p>还有一个名字更容易混淆，叫时空智能。我是最近在 X 上看到的，这个月 iPollo 团队预告了一个叫 Ora 的实时视觉交互系统<sup class="c"><a href="#r42">[42]</a></sup>，把能够理解空间、时间与因果的智能叫作时空智能，说 Ora 是第一步。12 月 15 日 Ora 开始内测<sup class="c"><a href="#r43">[43]</a></sup>，目前公开的主要是宣传片和帖子，技术水平我还没法评价。这个词在他们之前也有人用，千寻位置 2019 年就在机场打过时空智能的广告<sup class="c"><a href="#r44">[44]</a></sup>，测绘遥感<sup class="c"><a href="#r45">[45]</a></sup>、计算机视觉<sup class="c"><a href="#r46">[46]</a></sup> 和城市研究<sup class="c"><a href="#r47">[47]</a></sup> 里也各有各的用法。</p>
+<figure>
+<img loading="lazy" src="img/13.jpg" alt="三个名字放在一起看：空间智能关心东西在哪里，时空智能关心东西怎样移动，时间智能关心手里的哪条记录还能用。" />
+<figcaption aria-hidden="true">三个名字放在一起看：空间智能关心东西在哪里，时空智能关心东西怎样移动，时间智能关心手里的哪条记录还能用。</figcaption>
+</figure>
+<p>这些用法差别不小，但研究的都是外部世界中物体的位置、运动和变化。时间智能多出来的那一部分，是系统对自己的记录、推理和行动的时间管理。</p>
+<h2 id="s9">只差一处的四对历史<a class=a href="#s9" aria-label="本节链接">#</a></h2>
+<p>为什么说保存经历的时候必须留住时间关系？可以用一个简单的办法来看：找两段几乎一样的经历，只改动一处，如果同一个问题的正确答案因此不同，那么这一处就不能丢。</p>
+<p>写成式子更清楚。系统没法每次都带着全部经历 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>，要先把它整理成内部状态 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\varphi(h)</annotation></semantics></math>，再根据这个状态回答问题 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>。现在有两段经历 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>1</mn></msub><annotation encoding="application/x-tex">h_1</annotation></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>2</mn></msub><annotation encoding="application/x-tex">h_2</annotation></semantics></math>，对同一个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>，可以接受的回答完全不同。如果整理之后两者变得一样，</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>φ</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">\varphi(h_1)=\varphi(h_2),</annotation></semantics></math></p>
+<p>系统就再也分不出自己处在哪一种情况，给出的回答只能相同，至少有一边是错的。让它随机作答也救不回来，两边各答一次、两次都对的概率最多只有四分之一。换一个更大的模型来读这个状态也没有用，要用的信息在整理的时候已经丢了。</p>
+<p>这就把“记忆该留什么”变成了可以检查的问题。下面四对历史，每一对只有一处不同，可以逐个点开看。</p>
+<div class=card id=wp><div class=h><div class=t>四对历史 <span>· 每对只差一处，例子为虚构</span></div><div class=seg id=ps></div></div><div id=pb></div></div>
+<p>第一对的两句话一模一样，只是次序相反，客厅里现在的东西也就相反。第二对的次序是清楚的，差别在于后一句有没有取代前一句：客厅换成了椅子，沙发就不在了；椅子放进书房，沙发还在。如果系统一律以最新的为准，后一种情形就会误删沙发。第三对里，甲一直在店里帮忙，什么都没有变，乙后来转了正。整理记忆的时候如果把“帮忙”顺手写成“上班”，甲就会被错误地记成已经上班，和真正转正的乙无法区分。第四对里，对方说过的话完全相同，只是一次在体检前问，一次在体检后问。</p>
+<p>这四对分别对应先后、更新、一致和预期，其中第四对同时说明了间隔的作用：话没有变，隔的时间变了，回答就要变。第三对看的是一致的一面，甲那边什么都没有发生，说法就不该变。一致还有更平常的一面：同一件没有变过的事，换一种问法，隔几天再问，中间插进来许多无关的话，回答都应该一样。这种情况两边的正确答案本来就相同，写不成上面这样的一对，要用前面的第二条要求来检查。</p>
+<p>实际使用时它们往往要一起用，比如判断客厅里现在是什么，既要知道次序，也要知道后一句有没有取代前一句。</p>
+<p>什么场景下必须考虑这些？我认为有四个条件：系统使用的时间足够长，期间情况会变；情况变了不一定有人通知它；它要依据过去的记录行动，不能每次都重新观察；做错了有代价。一次性的问答不满足这些条件，问题就轻得多。长期陪伴一个人、照看一个家、接手一份工作，四个条件都满足，所以这一步绕不开。</p>
+<p>知道哪些区别不能丢，还没有回答怎么保留它们。数据库、长上下文、把历史训练进权重，都是可以尝试的办法，后面会逐个讨论。</p>
+<h2 id="s10">时间与控制<a class=a href="#s10" aria-label="本节链接">#</a></h2>
+<figure>
+<img loading="lazy" src="img/14.jpg" alt="路已经拐弯了，手里的照片还是直的。" />
+<figcaption aria-hidden="true">路已经拐弯了，手里的照片还是直的。</figcaption>
+</figure>
+<p>四对历史讨论的是系统必须分清哪些情况。分清之后采取什么行动，就是控制问题。我认为这两件事应该放在一起研究。</p>
+<p>我一直把记忆看作控制问题。检索关心哪条记录和问题最相似，控制关心根据现有信息下一步该做什么：直接行动、先核实、询问用户、修改旧记录，还是丢弃它。当最相似的那条记录恰好已经过期时，这两种看法会得到不同的做法。</p>
+<p>一个长期运行的智能体，可以看成感知、认知和控制连成的一个环，每一段都要花时间。</p>
+<figure>
+<img loading="lazy" src="img/15.jpg" alt="感知、认知、控制组成的环。每条箭头上都有延迟，动作又会改变下一次看到的东西。" />
+<figcaption aria-hidden="true">感知、认知、控制组成的环。每条箭头上都有延迟，动作又会改变下一次看到的东西。</figcaption>
+</figure>
+<p>感知负责把外面的情况拿进来，拿到手时已经晚了一点。认知要把新看到的和旧记录对起来，判断哪些还有效，而它思考的这段时间里世界还在变。控制要决定下一步是动手、再看一眼、再想一会儿，还是停下来，什么时候看、看哪里也归它管。动作做完又会改变世界，让一部分旧记录失效。比如智能体自己搬走了沙发，三月那条记录就是被它的动作作废的。</p>
+<p>用这个环回头看前面两篇论文，几种错误的位置就清楚了。没有主动去查记录，出在控制，该看的时候没有决定去看。沿用旧值，出在认知，它看到了，却没有判断这个值已经不对。漏掉该做的动作，我认为大多也出在认知，它没有意识到现在轮到做这件事了，单独问它规则，它其实是会的。控制要做的，是给感知和认知安排时机：隔多久核对一次，什么信号出现就停下来重想，什么情况下可以放心往前走。这是我的解读，两篇论文的作者没有这样分。</p>
+<p>控制论很早就在研究时间带来的困难。反馈有延迟时，在旧状态下正确的动作，到新状态下可能就是错的，时滞系统因此成为一个专门的方向<sup class="c"><a href="#r48">[48]</a></sup>。六十年代有人研究有传输延迟的机械手遥操作，发现多数操作者会自己摸索出一种策略：动一下，停下来，等看到结果再动<sup class="c"><a href="#r49">[49]</a></sup>。他们没有办法消除延迟，但是可以调整动作的节奏。</p>
+<p>智能体面对的情况更复杂。遥操作的延迟大致固定，可以测量和补偿。智能体的每条记录延迟都不同，刚说的地址是一分钟前的，沙发是九个月前的。失效的速度也不同，生日不会变，“今天有点累”第二天就没用了。</p>
+<p>控制论里有四个想法，我觉得可以直接借来想这件事，对应下图的四格。</p>
+<figure>
+<img loading="lazy" src="img/16.jpg" alt="左上，看不全的时候维护一个估计；右上，为了看清楚而行动；左下，出现偏差才去看；右下，掌舵的人心里要有一个船和海的模型。" />
+<figcaption aria-hidden="true">左上，看不全的时候维护一个估计；右上，为了看清楚而行动；左下，出现偏差才去看；右下，掌舵的人心里要有一个船和海的模型。</figcaption>
+</figure>
+<p>第一，看不全的时候，不要假装知道，而要维护一个带不确定性的估计，再根据估计来行动。Åström 1965 年研究的就是状态不能完全观测时的最优控制<sup class="c"><a href="#r50">[50]</a></sup>。第二，行动不只为了完成任务，也可以是为了看清楚。这样估计和控制就缠在一起了，它们在什么条件下可以分开设计，Witsenhausen 1971 年做过专门的梳理<sup class="c"><a href="#r51">[51]</a></sup>。第三，不必每隔固定时间就检查一次，等偏差大到一定程度再检查，可以省下很多代价，这就是事件触发控制<sup class="c"><a href="#r52">[52]</a></sup>。第四，Conant 和 Ashby 证明，在一定条件下，既最有效又最简单的调节器必定是被调节系统的一个模型<sup class="c"><a href="#r53">[53]</a></sup>。我由此想到，一个要长期正确行动的智能体，除了世界模型，还需要一个关于自己各条记录新旧程度的模型。这是我的引申，他们的定理没有讲到这里。</p>
+<p>控制还要管“什么时候想”。想得久一点，答案往往更好，可是想的时候世界不会停下来等，预算也在减少。人工智能里早就有人把思考本身当作一种行动，算它值不值得做，叫作元推理<sup class="c"><a href="#r54">[54]</a></sup>。现在的推理模型又把这个问题带了回来，而且多了一层：上一次想出来的结论会留在上下文里，它也是一条记录，也会过期。所以要决定的有两件事。一件是现在想到什么程度就可以动手，拖下去的代价比多想一步的好处大，就该停。另一件是以前想过的事要不要重新想，当初依据的前提变了，就不能直接拿结论来用；前提没有变，也不必每次都从头推一遍。</p>
+<p>这些工具大多假设要跟踪哪些变量是事先知道的。而在人的经历里，需要跟踪什么，往往是过程中才逐渐清楚的。这个困难在后面几个领域里还会出现。</p>
+<h2 id="s11">相关领域的工作<a class=a href="#s11" aria-label="本节链接">#</a></h2>
+<p>上面这些问题，很多领域早就研究过。为了方便比较，我用同一个例子去看每个领域：三月，客厅里是绿沙发；九月，换成了橙椅子，没有人通知；十二月，有人问客厅里能坐几个人。</p>
+<figure>
+<img loading="lazy" src="img/17.jpg" alt="三月和十二月的同一间客厅。墙上那张照片没有拍错，只是过期了。" />
+<figcaption aria-hidden="true">三月和十二月的同一间客厅。墙上那张照片没有拍错，只是过期了。</figcaption>
+</figure>
+<p>系统手里只有三月的那张照片。每个领域会怎样处理，又需要哪些额外的条件？</p>
+<p>这一节很长，大致分五组：先是物理学、逻辑、状态估计、强化学习和主动学习这些经典方法，然后是世界模型和时间序列，再是语言模型和智能体，接着是评测和自我改进，最后是人脑、脑机接口和类脑算法。只想看结论的话，可以直接跳到最后的“还缺什么”，那里有一张总表。标着小三角的地方是展开的细节，跳过不影响后面。</p>
+<h3 id="s12">物理学<a class=a href="#s12" aria-label="本节链接">#</a></h3>
+<p>物理学研究的是世界本身的时间，不是智能体的记录。但有三个结果，我觉得可以直接拿来想智能体的问题。</p>
+<figure>
+<img loading="lazy" src="img/18.jpg" alt="左，光已经照到近处的船，还没有到远处的船；中，脚印只留在走过的地方；右，麦克斯韦妖擦掉旧记录时放出热量。" />
+<figcaption aria-hidden="true">左，光已经照到近处的船，还没有到远处的船；中，脚印只留在走过的地方；右，麦克斯韦妖擦掉旧记录时放出热量。</figcaption>
+</figure>
+<p>第一个是先后。相对论里，两件事如果来得及用光传一个信号，谁先谁后所有观察者都同意；如果来不及，先后就取决于观察者怎样运动。所以有因果联系的事，次序是确定的，没有联系的，不必硬排。Lamport 1978 年给多台计算机排次序时，用的就是很接近的想法<sup class="c"><a href="#r55">[55]</a></sup>：一件事只有可能影响到另一件，才说它在前。他在论文里自己提到了和狭义相对论的相似，区别是相对论看的是消息能不能送到，他看的是消息实际有没有送。</p>
+<p>用到沙发上，九月换椅子的时候，消息没有传到系统这里。对系统来说，“换了椅子”和它这几个月里说过的话之间没有联系，它说“客厅里有沙发”，不算撒谎。等十二月消息到了，它才应该改口，并且回头检查这几个月里有哪些结论用到了沙发。</p>
+<p>第二个是痕迹。我们有昨天的照片，没有明天的照片。一种有影响的解释是，宇宙早期处在熵很低的状态，所以过去会在现在留下痕迹，未来不会，不过这个解释本身还有争论<sup class="c"><a href="#r25">[25]</a></sup>。对智能体来说，这意味着记录和计划是两种东西：记录是事情发生以后留下的，计划只是现在对以后的想法。把计划存成事实，等于假装手里有一张明天的照片。</p>
+<p>第三个是遗忘的代价。Landauer 1961 年提出，擦掉一个比特的信息，至少要放出一定的热量<sup class="c"><a href="#r56">[56]</a></sup>，2012 年有实验测到了这个下限<sup class="c"><a href="#r57">[57]</a></sup>。Bennett 用它解释了麦克斯韦妖<sup class="c"><a href="#r58">[58]</a></sup>：一个能看清每个分子的小妖，好像可以不花力气就把冷热分开，但它的记忆是有限的，迟早要擦掉旧的，代价就出在擦掉的时候。</p>
+<p>那么该留什么？Still 等人 2012 年给了一个物理上的回答<sup class="c"><a href="#r59">[59]</a></sup>。一个系统记住的过去里，只有一部分对预测将来有用，剩下那部分没用的记忆，对应着白白耗掉的能量。要让能量用得最省，记忆就得是能预测的。统计物理里还有一个更早的概念，叫因果态<sup class="c"><a href="#r60">[60]</a></sup>：如果两段过去对将来的预测完全相同，就可以当成同一个状态，不必分开记；预测不同，就必须分开。</p>
+<figure>
+<img loading="lazy" src="img/19.jpg" alt="左，来路不同，过了桥就是同一条路，可以当成一个状态；右，来路几乎一样，只差一块倒下的路牌，去处却不同，必须分开记。" />
+<figcaption aria-hidden="true">左，来路不同，过了桥就是同一条路，可以当成一个状态；右，来路几乎一样，只差一块倒下的路牌，去处却不同，必须分开记。</figcaption>
+</figure>
+<p>这和我前面的定义很像。我要求的是，如果两段经历只差一处时间关系，正确的行动却不同，系统就不能把它们混在一起。区别在于，物理学问的是预测，我问的是行动，而且世界是哪些变量组成的，在物理里是先给定的，智能体要自己去找。</p>
+<p>这些热量对今天的计算机来说小到可以忽略，所以我没有说智能体出错是热力学造成的。我从这里得到的是一种看问题的方式：记忆有限，就一定要忘，忘什么由将来用得上什么来决定。至于能不能像物理学那样，算出一个智能体做好某类任务至少要保留多少过去，我认为这是时间智能值得往下做的一个理论问题。</p>
+<h3 id="s13">逻辑和数据库<a class=a href="#s13" aria-label="本节链接">#</a></h3>
+<p>人工智能里，符号主义较早系统地研究了时间。Allen 1983 年把两段时间之间可能的关系归成 13 种<sup class="c"><a href="#r61">[61]</a></sup>。下图画了七种，除了“相等”，另外六种把两段对调又各得一种，加起来就是 13 种。</p>
+<figure>
+<img loading="lazy" src="img/20.jpg" alt="蓝色是一段时间，红色是另一段。沙发和椅子这两段属于“相接”：沙发搬走，椅子就进来。" />
+<figcaption aria-hidden="true">蓝色是一段时间，红色是另一段。沙发和椅子这两段属于“相接”：沙发搬走，椅子就进来。</figcaption>
+</figure>
+<p>有了时间段，还要说清楚事实怎样开始、怎样结束，新消息来了旧的信念怎么处理。这里有三个经典的办法。</p>
+<figure>
+<img loading="lazy" src="img/21.jpg" alt="左，事件让一个事实开始，也让它结束。中，撤掉理由，靠它支撑的结论跟着撤掉。右，接受新消息，只拿掉和它冲突的那一条。" />
+<figcaption aria-hidden="true">左，事件让一个事实开始，也让它结束。中，撤掉理由，靠它支撑的结论跟着撤掉。右，接受新消息，只拿掉和它冲突的那一条。</figcaption>
+</figure>
+<p>Kowalski 和 Sergot 从事件出发<sup class="c"><a href="#r62">[62]</a></sup>：开灯使“灯亮着”成立，关灯使它终止，两个事件之间灯一直亮着。换椅子这件事，就终止了“客厅里是沙发”。Doyle 的真值维护系统给每条信念记录理由，理由没有了，靠它成立的结论也要撤回<sup class="c"><a href="#r63">[63]</a></sup>。如果“能坐三个人”是由沙发推出来的，沙发没了，这个数字就该重算。AGM 理论规定了一次理性的信念修正应当满足什么，大意是接受新消息，同时尽量少动别的信念<sup class="c"><a href="#r64">[64]</a></sup>。</p>
+<p>Katsuno 和 Mendelzon 又往前走了一步<sup class="c"><a href="#r65">[65]</a></sup>，他们指出，“世界变了”和“原来就弄错了”应该用两种不同的操作来处理。</p>
+<figure>
+<img loading="lazy" src="img/22.jpg" alt="左边，世界变了：沙发搬走，椅子进来。右边，世界没变：毯子下面一直是那把椅子，是我看错了。" />
+<figcaption aria-hidden="true">左边，世界变了：沙发搬走，椅子进来。右边，世界没变：毯子下面一直是那把椅子，是我看错了。</figcaption>
+</figure>
+<p>这个区别会影响回答。被问到“今年夏天家里能坐几个人”，左边的情况应该按沙发回答，右边的情况应该按椅子回答。记忆系统如果遇到这两种情况都直接覆盖，这个三十多年前就讲清楚的区别就丢了。</p>
+<p>数据库领域从工程上做了类似的事。它把事实何时成立与系统何时得知分成两根时间轴<sup class="c"><a href="#r66">[66]</a></sup>，近来也有人把这套办法搬进了智能体的记忆<sup class="c"><a href="#r67">[67]</a></sup><sup class="c"><a href="#r68">[68]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/23.jpg" alt="新事实到来以后，旧事实标上失效时间，但不删除。于是“现在在哪里上班”和“当时在哪里上班”都答得出来。图源：Wang[68]，图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">新事实到来以后，旧事实标上失效时间，但不删除。于是“现在在哪里上班”和“当时在哪里上班”都答得出来。图源：Wang<sup class="c"><a href="#r68">[68]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>用它们来处理客厅，要分两种情况。九月有人告诉系统“换成椅子了”，它会处理得很好：沙发那条记录到九月为止，椅子从九月开始。没有人告诉它，它就一直认为沙发还在，因为没有任何事件终止过这条记录。要不要对一条放了九个月的记录起疑心，上面这几种经典方法没有回答，要另外加上期限或者默认规则。</p>
+<p>另一个困难在输入。逻辑理论假定送进来的是意思明确的命题，数据库假定有人把时间那一栏填对，人说话却是“上周”“搬家之前”“那椅子坐着还行”。</p>
+<figure>
+<img loading="lazy" src="img/24.jpg" alt="一句“上周改到周五了”，至少有两个时间：什么时候说的，从什么时候开始算。抄成“周五”两个字，就不知道是哪个周五了。" />
+<figcaption aria-hidden="true">一句“上周改到周五了”，至少有两个时间：什么时候说的，从什么时候开始算。抄成“周五”两个字，就不知道是哪个周五了。</figcaption>
+</figure>
+<p>一家广告平台的客服系统做过一个小检验<sup class="c"><a href="#r69">[69]</a></sup>：同一信息更新三次，按六种不同的次序送达。按消息自身的时间来排，六种都能取到最新值；按送达时间来排，只有两种能取对。所以有了时间轴还不够，时间填错了，后面一样会错。</p>
+<h3 id="s14">状态估计<a class=a href="#s14" aria-label="本节链接">#</a></h3>
+<p>没有新消息的时候怎么办，状态估计研究得最深入。卡尔曼滤波<sup class="c"><a href="#r70">[70]</a></sup> 的想法可以用下图说明。</p>
+<figure>
+<img loading="lazy" src="img/25.jpg" alt="右上角，没有新观测，对位置的估计越来越没把握，曲线越来越矮、越来越宽。主图，来了新观测，就把预测和观测按各自的可靠程度合起来，得到更窄的估计。" />
+<figcaption aria-hidden="true">右上角，没有新观测，对位置的估计越来越没把握，曲线越来越矮、越来越宽。主图，来了新观测，就把预测和观测按各自的可靠程度合起来，得到更窄的估计。</figcaption>
+</figure>
+<p>每往前推一步，就把不确定性放大一些；来了新观测，再按双方各有多可靠把它们合起来。旧估计放得越久，新观测的权重就越大。对三月的那条沙发记录，就应该这样处理：一开始很可信，越放越没把握，直到有必要再去看一眼。航海也是同样的道理。</p>
+<figure>
+<img loading="lazy" src="img/26.jpg" alt="离岸越久，船的位置越说不准，圈就画得越大；看见灯塔，圈又缩了回去。" />
+<figcaption aria-hidden="true">离岸越久，船的位置越说不准，圈就画得越大；看见灯塔，圈又缩了回去。</figcaption>
+</figure>
+<p>Dean 和 Kanazawa<sup class="c"><a href="#r71">[71]</a></sup> 问得更直接：一个命题成立以后，大概能维持多久？POMDP<sup class="c"><a href="#r72">[72]</a></sup> 又往前走了一步，在看不全的时候，“去看一眼”本身就是一个可以选的动作，值不值得看，要和它的代价一起算。这些工作已经很接近我说的预期和控制。</p>
+<p>它们通常要求先写好状态变量，再写好变量怎样演变。客厅里的家具可以事先列好，一个人的生活很难。刚认识一个人的时候，没法列出以后三年要跟踪的所有变量，腰疼、父亲的药、和某位同事的关系，都是后来才知道要关注的。沙发平均多久换一次还能估计，“我最近在考虑换工作”这句话能管多久，就没有现成的转移概率可以查。</p>
+<h3 id="s15">强化学习<a class=a href="#s15" aria-label="本节链接">#</a></h3>
+<p>强化学习研究的是怎样从后果里学会行动。智能体看到一个状态，选一个动作，环境给出新的状态和一个奖励，目标是让长期的奖励总和最大。</p>
+<figure>
+<img loading="lazy" src="img/27.jpg" alt="左边是智能体和环境的循环。右边是它最难的地方之一：走了很多步，最后才有一个奖励，究竟是哪一步起了作用？" />
+<figcaption aria-hidden="true">左边是智能体和环境的循环。右边是它最难的地方之一：走了很多步，最后才有一个奖励，究竟是哪一步起了作用？</figcaption>
+</figure>
+<p>它有三个基本概念都和时间有关。一个是折扣，以后的奖励要打多少折，决定了智能体看得有多远。一个是信用分配，也就是上图右边的问题，奖励来得晚，要倒着推算前面每一步的功劳。还有一个是马尔可夫假设，它要求当前状态已经概括了过去所有有用的信息。</p>
+<p>第三个假设正好碰到前面的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>φ</mi><annotation encoding="application/x-tex">\varphi</annotation></semantics></math>。下棋的时候，棋盘摆在面前，过去怎么走到这一步大多不重要。一个人问“客厅里能坐几个人”，眼前的状态里没有答案，答案在历史里。强化学习也研究看不全的情况，常见的做法是维护一个信念状态，或者让网络自己从历史里学一个隐状态。这在任务固定、可以反复试的环境里很有效。换成一个人几年里说过的话，没有固定的任务，也不能重来一遍，怎样概括历史才不会丢掉以后要用的信息，就难得多。</p>
+<h3 id="s16">主动学习、好奇心和信息的价值<a class=a href="#s16" aria-label="本节链接">#</a></h3>
+<p>强化学习默认智能体总能看到环境给的状态。如果看一眼、问一句都要付代价，就多出一个问题：该去了解什么？好几个领域都研究过它。</p>
+<p>主动学习（active learning）让模型自己挑样本去问标注的人。Cohn、Ghahramani 和 Jordan 1996 年给出过统计上的做法<sup class="c"><a href="#r73">[73]</a></sup>：挑那个问完以后预计能让误差降得最多的点。决策分析里更早就有信息价值的概念，Howard 1966 年提出<sup class="c"><a href="#r74">[74]</a></sup>，一条信息值多少，要看知道它以后决定会不会改变，能好多少。如果不管答案是什么你都会做同一件事，那就不用问。</p>
+<p>好奇心是给强化学习加的一种内在奖励，Pathak 等人让智能体去它预测不准的地方看看<sup class="c"><a href="#r75">[75]</a></sup>。主动推断（active inference）来自 Friston 的自由能原理<sup class="c"><a href="#r76">[76]</a></sup>，它把获取信息和得到奖励放进同一个目标里，去看和去做用同一把尺子比较<sup class="c"><a href="#r77">[77]</a></sup>。心理学里还有元认知，Nelson 和 Narens 把它分成监测和控制两层<sup class="c"><a href="#r78">[78]</a></sup>：一层估计自己知不知道，一层据此决定要不要再学一会儿。语言模型也有一点这样的能力，Anthropic 2022 年发现，较大的模型对自己的答案对不对，给出的概率还算准<sup class="c"><a href="#r79">[79]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/28.jpg" alt="左边，主动学习去问分界线上最拿不准的那个点。中间，好奇心把机器人引向没打开过的箱子，身后的沙发它不再看。右边，三月记下的沙发，到九月已经换成了椅子。" />
+<figcaption aria-hidden="true">左边，主动学习去问分界线上最拿不准的那个点。中间，好奇心把机器人引向没打开过的箱子，身后的沙发它不再看。右边，三月记下的沙发，到九月已经换成了椅子。</figcaption>
+</figure>
+<p>这些概念说的都是定义里的“控制”，我把它们直接拿过来用。只是放到长期运行的系统上，每一个都要补上时间。</p>
+<p>主动学习通常假定标签问到以后就一直是对的。对陪伴一个人几年的助手来说，答案会过期，“问什么”就多了一半：哪些问过的要再问一次，隔多久问。好奇心奖励的是预测错了的地方，可是不去看，就不会知道自己错了。最需要回头看的，往往是早就熟悉、因此不再去看的东西，比如上图里的那张沙发。主动推断在理论上可以把“越久没看越没把握”算进去，前提仍然是先写好要跟踪哪些状态。元认知要回答的，除了“我知不知道”，还有“我知道的是什么时候的情况”。</p>
+<p>信息价值也能这样算。设一条旧记录现在已经失效的可能是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，照着失效的记录去做，损失是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>，核实一次的代价是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>，核实以后就能避免这个损失。那么当</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>⋅</mo><mi>L</mi><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">p\cdot L&gt;c</annotation></semantics></math></p>
+<p>的时候，就值得先核实。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> 随着时间变大，也随着听到的风声变大。用户说“我最近老是腰疼”，并没有提到沙发，沙发已经换掉的可能却高了一些。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> 看后果，推荐一部电影不用核实，开药之前就必须问。这个式子很简单，难的是估计 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>，因为记录本身不会告诉你它过期了没有。</p>
+<p>智能体研究里刚开始有人这样试，多半还停在测试和模拟阶段。有人用信息价值决定智能体该直接动手还是先问用户<sup class="c"><a href="#r80">[80]</a></sup>，也有人让智能体只在各种可能的情况下都安全时才执行，否则先去探一下<sup class="c"><a href="#r81">[81]</a></sup>。还有一项工作记录每条记忆是从哪些记忆推出来的，源头一失效，就顺着往下找：靠它成立的结论标成待查，用它做过的决定只留作历史<sup class="c"><a href="#r82">[82]</a></sup>。</p>
+<p>计算机里还有几个邻近的方向，处理的也是“手里这一份现在还算不算数”。数据流挖掘研究概念漂移<sup class="c"><a href="#r83">[83]</a></sup>：数据的规律变了，原来训练好的模型要能发现，并且忘掉旧的、重新去学。通信里有信息年龄的概念<sup class="c"><a href="#r84">[84]</a></sup>，问的是隔多久更新一次状态最好，太勤会堵住信道，太懒又会过时，中间有一个最合适的频率。分布式文件系统给缓存发“租约”<sup class="c"><a href="#r85">[85]</a></sup>，过了期限就不能再当真。搜索引擎的爬虫<sup class="c"><a href="#r86">[86]</a></sup> 和我们的处境更像：网页改了不会通知它，它只能估计每个网页多久变一次，再把有限的抓取次数分下去。</p>
+<p>所以“多久核实一次”是可以算的，而且早就有人算过。它们都有一个前提：手里是一份明确的副本，原件在哪里也知道，随时可以去取。人说过的话没有这样整齐，一句话往往没有写明讲的是哪个变量，原件有时在用户的脑子里，有时已经不存在了。</p>
+<p>最后是学习的次序。课程学习<sup class="c"><a href="#r87">[87]</a></sup> 在几组实验里发现，由易到难地给样本，学得更好，有时也更快。这说明经历的次序本身就会影响学到什么。排得好可以帮忙，排得不好也会添乱，前面 PATH-Bench<sup class="c"><a href="#r18">[18]</a></sup> 两种情况都看到了。</p>
+<h3 id="s17">世界模型<a class=a href="#s17" aria-label="本节链接">#</a></h3>
+<p>前面讲空间智能时提到过世界模型<sup class="c"><a href="#r88">[88]</a></sup><sup class="c"><a href="#r36">[36]</a></sup>。它学的是环境怎样变，然后在想象里推演。</p>
+<figure>
+<img loading="lazy" src="img/29.jpg" alt="模型只看前 5 帧，再加上完整的动作序列，往后推 45 帧。每组上面一行是真实画面，下面一行是模型推出来的。图源：Hafner 等[36]，图 4，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">模型只看前 5 帧，再加上完整的动作序列，往后推 45 帧。每组上面一行是真实画面，下面一行是模型推出来的。图源：Hafner 等<sup class="c"><a href="#r36">[36]</a></sup>，图 4，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>我看好这个方向，理由是它让系统可以在行动之前先试一遍。智能体不必真的搬动沙发，就能知道搬完以后会挡住门；几条计划可以同时往前推，再挑一条。这正是定义里说的在时间里往前走、分岔和回退，世界模型给了这些操作一个可以计算的载体。</p>
+<p>它还没有怎么覆盖的，是记录这一侧。世界模型的问题是“从现在这个状态出发，下一刻会怎样”。很多世界模型会用隐状态来应付一时看不全的情况，但跨度一般是一段连续的过程。长期运行的智能体隔了几个月再回来，常常连现在的状态都不确定：柜子里的杯子是三个月前看到的，它能不能作为推演的起点？推演得再准，起点过期了，后面每一步都会错。所以两者是前后衔接的关系，先判断哪些记录可以当起点，再往前推。</p>
+<h3 id="s18">时间序列和时空预测<a class=a href="#s18" aria-label="本节链接">#</a></h3>
+<p>说到时间，很多人最先想到的是预测：明天的气温、下个月的销量、早高峰的车流。</p>
+<figure>
+<img loading="lazy" src="img/30.jpg" alt="三个典型的场景：路网上的车流，全球的天气，路口其他人接下来往哪走。" />
+<figcaption aria-hidden="true">三个典型的场景：路网上的车流，全球的天气，路口其他人接下来往哪走。</figcaption>
+</figure>
+<details>
+<summary>
+交通、天气和自动驾驶各是怎么做的
+</summary>
+<p>城市交通是研究最多的场景之一。难点在于各个路口互相影响，这条路堵了，过一会儿上游也会堵。DCRNN<sup class="c"><a href="#r89">[89]</a></sup> 把路网看成图，让拥堵沿着道路传播，后来很多工作都沿着这个思路。气象预报这几年变化很大，华为的盘古气象<sup class="c"><a href="#r90">[90]</a></sup> 和 Google DeepMind 的 GraphCast<sup class="c"><a href="#r91">[91]</a></sup> 都直接从几十年的历史数据里学习，GraphCast 不到一分钟就能给出未来十天的预报，在 1380 个检验项目里有九成以上优于当时最好的业务系统。自动驾驶则要预测路口的其他人和车，难在意图不止一种，Motion Transformer<sup class="c"><a href="#r92">[92]</a></sup> 会同时给出几种可能的走法，各带一个概率。</p>
+</details>
+<p>通用的时间序列也有了预训练的基础模型<sup class="c"><a href="#r93">[93]</a></sup>。这个领域近几年有过一次很有用的自查：有人用一层线性模型，胜过了当时一批复杂的 Transformer<sup class="c"><a href="#r94">[94]</a></sup>；也有人把预测方法里的语言模型拿掉，发现结果并没有变差<sup class="c"><a href="#r95">[95]</a></sup>。它的逻辑是，先拿最简单的办法试一下，看复杂的部分到底有没有贡献。</p>
+<figure>
+<img loading="lazy" src="img/31.jpg" alt="红色虚线左边是输入，右边是四个模型的预测和真实曲线。中间那幅汇率图里，几个 Transformer 一开始就离开了真实曲线，线性模型 DLinear 贴得更近。图源：Zeng 等[94]，图 3，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">红色虚线左边是输入，右边是四个模型的预测和真实曲线。中间那幅汇率图里，几个 Transformer 一开始就离开了真实曲线，线性模型 DLinear 贴得更近。图源：Zeng 等<sup class="c"><a href="#r94">[94]</a></sup>，图 3，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>智能体记忆很少做同样的检查，一个原因是没有公认的简单基线。每个系统的抽取、存储、检索和回答用的模型都不同，分数变了，很难说清是哪一部分的功劳。我认为至少应该常规地加上两个对照：把历史全部放进上下文，以及只保留原始记录加普通检索。</p>
+<p>这些方法和时间智能的差别在于数据的形态。它们处理的是同一个量的反复测量，路口的传感器每五分钟报一次数，客厅的沙发只有三月的那一次。经历里的事件也没有标好类别，比如六月说腰疼，九月换椅子，十一月又说腰疼，要先判断这三件事是否相关，才谈得上预测。九月换椅子可能是因为腰疼，也可能只是旧沙发坏了，得回到当时的对话里找依据。</p>
+<h3 id="s19">语言模型的时间知识<a class=a href="#s19" aria-label="本节链接">#</a></h3>
+<p>语言模型学到的事实会过期，几年前就有人指出来了<sup class="c"><a href="#r96">[96]</a></sup>。后来又有人发现，模型回答问题时常常停在比训练截止更早的年份<sup class="c"><a href="#r97">[97]</a></sup>。时间问答现在也有了专门的综述<sup class="c"><a href="#r98">[98]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/32.jpg" alt="横轴是答案所属的年份，红色三角是模型答得最好的那一年。左边四个没有对齐过的模型，峰值落在 2017 到 2019 年；右下角经过时间对齐，峰值移到了 2022 年。图源：Zhao 等[97]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">横轴是答案所属的年份，红色三角是模型答得最好的那一年。左边四个没有对齐过的模型，峰值落在 2017 到 2019 年；右下角经过时间对齐，峰值移到了 2022 年。图源：Zhao 等<sup class="c"><a href="#r97">[97]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>也有研究发现，语言模型内部存在时间的线性表示<sup class="c"><a href="#r99">[99]</a></sup>，说明它大致知道人物和事件属于哪个年代。但这是关于公共知识的时间。</p>
+<figure>
+<img loading="lazy" src="img/33.jpg" alt="Llama-2-70b 的内部激活经过线性投影以后，上排能还原地点的位置，下排能还原人物、作品和新闻的年代。图源：Gurnee 和 Tegmark[99]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">Llama-2-70b 的内部激活经过线性投影以后，上排能还原地点的位置，下排能还原人物、作品和新闻的年代。图源：Gurnee 和 Tegmark<sup class="c"><a href="#r99">[99]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>知道二战早于登月，并不能让模型意识到 Mary 的体检日已经过去。前一种知识对所有人都一样，可以从语料里学到；后一种只属于这段对话，而且每天都在变。有人专门测过，两条消息隔了不同的时间以后，模型要不要重新调用工具，和人的选择是否一致。即使给了时间戳，也没有一个模型的归一化对齐率超过 65%<sup class="c"><a href="#r100">[100]</a></sup>。可见在提示里给出当前时间，不等于模型会用它。</p>
+<figure>
+<img loading="lazy" src="img/34.jpg" alt="纵轴是归一化对齐率，50% 相当于随机猜。蓝色没有时间戳，黄色有时间戳。加上时间戳以后多数模型有提高，最高的仍不到 65%。图源：Cheng 等[100]，图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">纵轴是归一化对齐率，50% 相当于随机猜。蓝色没有时间戳，黄色有时间戳。加上时间戳以后多数模型有提高，最高的仍不到 65%。图源：Cheng 等<sup class="c"><a href="#r100">[100]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<h3 id="s20">持续学习、模型编辑和遗忘<a class=a href="#s20" aria-label="本节链接">#</a></h3>
+<p>语言模型的时间知识会停在训练那天。那么把新的经历继续训练进权重，行不行？</p>
+<details>
+<summary>
+神经网络怎样把东西记在权重里：从 Hopfield 网络说起
+</summary>
+<p>神经网络怎样把东西记在权重里，可以从 Hopfield 网络说起。1982 年，Hopfield 让一组神经元两两相连，把要记的图案写进连接的强度<sup class="c"><a href="#r101">[101]</a></sup>。给它一张残缺的图，它会自己走到最接近的那张完整的图上，这叫联想记忆。它的容量很有限，存得太多，图案之间就互相干扰，容易出错。2020 年的现代 Hopfield 网络<sup class="c"><a href="#r102">[102]</a></sup> 把容量提高了很多，而且作者证明，它的更新规则和 Transformer 的注意力是同一个式子。所以今天的语言模型每读一次上下文，都可以看成在做一次联想记忆的检索。</p>
+<p>用这个角度看，时间的问题很清楚。联想记忆按相似程度找，两张很像的图，一张旧一张新，它会走向更像的那一张，式子里没有哪一项表示哪张已经过时。Transformer 有位置编码，知道哪个 token 排在前、哪个排在后，但那是文字在上下文里的次序。两句话分别是哪一天说的、哪一句已经作废，还得从文字里读出来。</p>
+</details>
+<p>把新东西训练进权重还有另一个老问题。神经网络学了新的会忘掉旧的，1989 年就有经典的演示<sup class="c"><a href="#r103">[103]</a></sup>。知识编辑想精确地改掉其中一条事实<sup class="c"><a href="#r104">[104]</a></sup>，但这一条改了，由它推出来的事实常常没有跟着改<sup class="c"><a href="#r105">[105]</a></sup>：模型知道客厅里已经是椅子了，问它能坐几个人，可能还是按沙发回答。改到几十条以上，模型的一般能力也会受损<sup class="c"><a href="#r106">[106]</a></sup>。机器遗忘的目标不同，它就是要把内容彻底抹掉，难处在于分清是真的抹掉了，还是只是不说出来。有人发现，凡是能判断的情况，内容都只是藏起来，没有抹掉；在一组虚构人物的测试里，重新学会它们所需的步数，只有从没学过的模型的 16% 到 31%<sup class="c"><a href="#r107">[107]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/35.jpg" alt="把“梅西效力于巴黎圣日耳曼”改成“迈阿密国际”以后，他住在哪个国家、踢哪个联赛也该跟着变，国家队则不该变。图源：Cohen 等[105]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">把“梅西效力于巴黎圣日耳曼”改成“迈阿密国际”以后，他住在哪个国家、踢哪个联赛也该跟着变，国家队则不该变。图源：Cohen 等<sup class="c"><a href="#r105">[105]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>终身学习把时间拉得更长。CMU 的 NELL 从 2010 年开始，每天不停地读网页、积累事实，再用学到的东西去读更多网页<sup class="c"><a href="#r108">[108]</a></sup>，是我知道的最早认真做“一直学下去”的系统之一。时间一长，还会出现一种和遗忘相反的毛病。Dohare 等人 2024 年发现<sup class="c"><a href="#r109">[109]</a></sup>，普通的深度学习方法连续学很多任务以后，会渐渐学不动新的，在一串 ImageNet 二分类任务上，早期任务的正确率最高有 88%，到第 2,000 个任务时，最好的设置也只比一个线性模型略好，有的还不如它。他们把这叫作可塑性的丧失。</p>
+<p>所以持续学习一直在两头之间找平衡：改得太多，旧的保不住；改得太少，新的学不进去。这也是为什么我把“更新”和“一致”并列写进定义，并且要求两者一起测。</p>
+<p>不过这些方法主要看模型现在答得对不对。处理经历还多一个要求：旧的事实不再有效，但要记得它曾经有效。问“现在用哪个账号”和“三月那笔钱是从哪个账号付的”，答案本来就可能不同。权重里很难标明某条事实从三月到九月有效，所以改掉旧事实相对容易，同时保留它的历史就难得多。例外是用户要求删除，或者收回了授权，这时候就应该真正删除。</p>
+<h3 id="s21">后训练：时间在哪里丢掉<a class=a href="#s21" aria-label="本节链接">#</a></h3>
+<p>现在大家说的“训练一个智能体”，主要是指后训练。预训练让模型会续写，后训练教它怎么听话、怎么推理、怎么做事。</p>
+<figure>
+<img loading="lazy" src="img/36.jpg" alt="从预训练到智能体强化学习。越往上，一次训练里模型连续做的事越长。" />
+<figcaption aria-hidden="true">从预训练到智能体强化学习。越往上，一次训练里模型连续做的事越长。</figcaption>
+</figure>
+<details>
+<summary>
+后训练这几年是怎么变过来的
+</summary>
+<p>2022 年的 InstructGPT<sup class="c"><a href="#r110">[110]</a></sup> 定下了基本的三步：人写示范，让模型照着学；人给几个回答排序，用排序训练一个打分的模型；再用强化学习算法 PPO<sup class="c"><a href="#r111">[111]</a></sup> 让模型得高分。后来 DPO<sup class="c"><a href="#r112">[112]</a></sup> 省掉了打分模型，直接从成对的偏好里学。再往后是用能自动核对的答案当奖励，数学题对就是对，代码能跑通就是能跑通，DeepSeek 的 GRPO<sup class="c"><a href="#r113">[113]</a></sup> 和 R1<sup class="c"><a href="#r114">[114]</a></sup> 走的是这条路，模型自己学会了写很长的推理。</p>
+</details>
+<p>到了智能体，一次训练不再是一问一答，而是几十步的操作：调用工具，看结果，再调用。这样的过程叫轨迹。真实的轨迹又贵又少，于是大家都在合成。Kimi K2<sup class="c"><a href="#r115">[115]</a></sup> 大规模地生成工具、任务和操作过程，在真实的和模拟的环境里一起训练；今年的 SynthAgent<sup class="c"><a href="#r116">[116]</a></sup> 让老师模型出任务和工具，用语言模型扮演用户，工具的返回结果也是模拟的，再照着评分表给奖励。各家的强化学习算法还在变，但是能学到什么，越来越取决于这些轨迹里有什么。</p>
+<p>那么轨迹里有没有时间？我认为大部分没有，丢在四个地方。</p>
+<p><strong>合成的世界不会自己变。</strong> 模拟的工具通常只在被调用的时候才有反应。模型读完一个文件，过二十步再用，文件还是原来的样子，所以它学不到“该重新读一遍”。</p>
+<p><strong>用户太配合。</strong> 有人找来 451 个真人，和 31 种用语言模型模拟的用户做对比<sup class="c"><a href="#r117">[117]</a></sup>，发现模拟的用户往往更合作，说话方式更单一，也更早把信息一次说全，智能体在它们面前成功率偏高。真人会改主意，会说漏，过两天才想起来补一句，这些恰好是更新和一致要处理的情况。</p>
+<p><strong>奖励只看结尾。</strong> 任务做成了就给分，中间有没有核实过旧信息，是不是碰巧猜对，都不影响分数。照着旧记录去做，十次里有九次没事，模型学到的就是不用核实。</p>
+<p><strong>训练过程自己也有时间差。</strong> 为了提高效率，现在常把生成轨迹和更新模型分开同时跑，结果轨迹写出来的时候用的是旧模型，等轮到它训练，模型已经更新过几版了。AReaL<sup class="c"><a href="#r118">[118]</a></sup> 专门限制这种陈旧的程度，今年的 PACE<sup class="c"><a href="#r119">[119]</a></sup> 又把它分成生成时积累的和排队时积累的两种，分别控制。做训练系统的人早就把“这份数据是哪一版产生的”当成必须记录的量，我觉得这个习惯应该推广到智能体的每一条记忆。</p>
+<p>由此可以得到几条具体的做法。轨迹里要放进真实流逝的时间，让世界在模型不看的时候也改变。每条轨迹最好成对出现，一条变了，一条没变，两边都做对才给奖励。核实一次要扣一点代价，不核实而出错要扣得更多，前面 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>L</mi><mo>&gt;</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">pL&gt;c</annotation></semantics></math> 的取舍才学得出来。已经有人用信念状态作奖励，在两个封闭的任务上把失败率平均降低了 70.9%<sup class="c"><a href="#r120">[120]</a></sup>，说明训练过程中的判断是可行的，难的是把它放到开放的环境里。</p>
+<h3 id="s22">从提示词到 harness<a class=a href="#s22" aria-label="本节链接">#</a></h3>
+<p>另一条路不动权重，改的是模型外面的东西。这几年它的名字换了好几次，每换一次，管的时间就更长一些。</p>
+<details>
+<summary>
+从提示词、上下文到 harness，几次改名的经过
+</summary>
+<p>最早是提示词工程，关心一句话怎么写。2022 年初的思维链<sup class="c"><a href="#r121">[121]</a></sup> 发现，在例子里写出中间步骤，模型的推理就会变好；同年 10 月的 ReAct<sup class="c"><a href="#r122">[122]</a></sup> 让模型边想边用工具，单次的回答变成了一个循环。工具用得多了，上下文很快被塞满，问题变成了每一步该让模型看到什么，Anthropic 去年专门写文章讲过这件事，叫上下文工程<sup class="c"><a href="#r123">[123]</a></sup>。今年开始流行的说法是 harness engineering。harness 可以理解成模型外面的整套装置：工具、文件、权限、测试、记忆、重试，以及什么时候该停。OpenAI 有一个团队用五个月做了一个内部产品，大约一百万行代码，没有一行是人手写的，工程师的工作变成了给智能体搭环境<sup class="c"><a href="#r124">[124]</a></sup>。</p>
+</details>
+<figure>
+<img loading="lazy" src="img/37.jpg" alt="提示、上下文、harness，一层套着一层。" />
+<figcaption aria-hidden="true">提示、上下文、harness，一层套着一层。</figcaption>
+</figure>
+<p>有人据此认为，模型越来越强，外面这一层最后会被模型吞掉。确实有些东西在变薄。Anthropic 今年 7 月说，他们为新一代模型删掉了 Claude Code 八成以上的系统提示，编程评测没有可测出的下降<sup class="c"><a href="#r125">[125]</a></sup>。更早他们还发现，Sonnet 4.5 做长任务时需要定期清空上下文，换成 Opus 4.5 就基本不需要了<sup class="c"><a href="#r126">[126]</a></sup>。</p>
+<p>我不认为它会消失。提示词只是 harness 的一部分，上面删掉的内容，有不少是挪到了技能、工具说明和按需加载里。再往下想，有些东西是模型再强也没办法放进自己里面的：外面的世界此刻是什么样，要靠工具去看；一个动作能不能做，权限在别人手里；昨天发生了什么，得有一份模型自己改不了的记录；做错了，要能退回去。这些都在模型外面，因为世界和其他人就在模型外面。以后变的是形式，写死的规则会越来越少，留下的会是记录、权限、核对和时钟。</p>
+<p>前面讲过的邮件任务可以作旁证：同一个 Claude Opus，配合 Claude Code 时，1,403 个该做的动作只错了 11 个，换到另外三套框架，错了 233 到 264 个<sup class="c"><a href="#r5">[5]</a></sup>。</p>
+<p>对时间智能来说，这一层尤其重要。模型每次被调用，都像刚刚醒来，过去了三秒还是三个月，只能由外面告诉它。所以记录的时间、版本和来源应该由 harness 如实地写下来，判断它们意味着什么，再交给模型。</p>
+<h3 id="s23">长上下文、检索和智能体记忆<a class=a href="#s23" aria-label="本节链接">#</a></h3>
+<p>harness 里和时间关系最近的一块是记忆，这也是我自己做的方向，BMAM<sup class="c"><a href="#r127">[127]</a></sup> 就属于这一类。</p>
+<p>最简单的办法是把全部历史都放进上下文，效果也很好：在 LifeArcBench 的长程任务上，把过去与助手的对话全部放进上下文，两个受测模型分别从 18.3% 升到 75.0%，从 13.3% 升到 56.7%<sup class="c"><a href="#r2">[2]</a></sup>。能放得下的时候，我也会先用这个办法。</p>
+<p>但是信息在上下文里，不代表模型能正确区分新旧。有一项 74 题的小实验<sup class="c"><a href="#r128">[128]</a></sup>，把上下文里一句无关的话换成一句过时的话，Qwen2.5-7B 的正确率从 100% 掉到 44.6%，Qwen3-14B 掉到 87.8%。后者更大也更新，稳定得多，说明模型进步是有用的。但在同一篇论文里，把这批题的全部 100 道（前面的 74 道是其中有新旧冲突的）放进真实检索以后，Qwen2.5-7B 的检索预算从 64 个 token 放宽到 512 个，正确率反而从 45% 降到 32%，而最新的那句话一直都在里面。</p>
+<p>上下文放不下的时候，就需要检索，或者整理成记忆。各家的架构差别很大，后面专门有一节。</p>
+<figure>
+<img loading="lazy" src="img/38.jpg" alt="左边，窗口快满了，系统把生日和男友的名字写进窗口里专门保留的一块工作记忆（作者称为持久记忆）。右边，用户提到游乐园，它去旧对话里搜，搜出三条，最早的一条来自几个月以前。图源：Packer 等[129]，图 1、图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">左边，窗口快满了，系统把生日和男友的名字写进窗口里专门保留的一块工作记忆（作者称为持久记忆）。右边，用户提到游乐园，它去旧对话里搜，搜出三条，最早的一条来自几个月以前。图源：Packer 等<sup class="c"><a href="#r129">[129]</a></sup>，图 1、图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>检索的困难在于，过时的记录往往和问题非常相关。问客厅的情况，三月那句“客厅里是绿沙发”相似度会很高。但把旧记录全部过滤掉也不行，有一个很小的测试显示，这样做以后，历史类和比较类的 14 道题从全对变成只对 4 道<sup class="c"><a href="#r130">[130]</a></sup>。</p>
+<p>写入阶段的错误更难发现，就像下图画的，原话经过一道压缩，时间和条件先掉了，后面的人拿着放大镜也找不回来。</p>
+<figure>
+<img loading="lazy" src="img/39.jpg" alt="检索再仔细，也找不到写入时已经丢掉的东西。" />
+<figcaption aria-hidden="true">检索再仔细，也找不到写入时已经丢掉的东西。</figcaption>
+</figure>
+<p>有人让三个模型给只差时态的句子写记忆笔记，一句是“正在做”，一句是平常就做。合起来，381 对里有 210 对，“正在做”被写成了平常就做，这组测试里没有出现只朝反方向错的。Mem0 等现成的记忆系统另外测过，也有同类现象<sup class="c"><a href="#r131">[131]</a></sup>。这和第三对历史是同一种情况。</p>
+<h3 id="s24">上下文压缩<a class=a href="#s24" aria-label="本节链接">#</a></h3>
+<p>压缩是现在长任务里最常用的办法。窗口快满的时候，让模型把前面的过程写成一份摘要，再带着摘要接着做。Anthropic 介绍上下文工程时把它列为长任务的主要手段之一，也提醒压得太狠会丢掉一些当时看不出重要、后来才用得上的细节<sup class="c"><a href="#r123">[123]</a></sup>。</p>
+<p>我觉得问题就出在“后来”这两个字上。压缩发生在现在，用到它是在以后。写摘要的时候，模型不知道以后会被问什么，只能按眼下的重要程度取舍。前面讲过，生效中的规定会在这一步丢掉<sup class="c"><a href="#r7">[7]</a></sup><sup class="c"><a href="#r8">[8]</a></sup>，原因也在这里：一条“不许动这个文件”的规定，在没有人要动它的时候，看起来就是一句可有可无的话。</p>
+<p>复旦大学等单位的 CompAct-Bench<sup class="c"><a href="#r132">[132]</a></sup> 专门测了这件事。他们挑的都是执行的模型本来能稳定做成的任务，中途换不同的模型把历史压到原来的一成左右，再让原来那个执行的模型接着做。12 个负责压缩的模型，之后的成功率平均只有 56.7%，最好的是 68.5%。</p>
+<figure>
+<img loading="lazy" src="img/40.jpg" alt="横轴是任务进行到多少时压缩，纵轴是压缩以后还能做成的比例，紫色粗线是平均。查资料的任务压得越晚越差，写代码的任务压得越晚反而越好，办公任务没有单调的趋势。图源：Chen 等[132]，图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">横轴是任务进行到多少时压缩，纵轴是压缩以后还能做成的比例，紫色粗线是平均。查资料的任务压得越晚越差，写代码的任务压得越晚反而越好，办公任务没有单调的趋势。图源：Chen 等<sup class="c"><a href="#r132">[132]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>图里最值得看的是左边两格，方向正好相反。查资料的任务，压得越晚，丢得越多，从 52.9% 降到 34.6%。写代码的任务，压得越晚，反而从 64.0% 升到 86.1%。作者的解释是，代码做到哪一步，仓库里都留着，摘要漏掉的可以回去看；查资料时排除过哪些人、哪条线索还没核实，只存在于上下文里，漏了就没有了。他们把历史和摘要都拿掉，只留下做了四分之三的仓库，仍然有 71.9% 能做完。</p>
+<p>所以大家在编程里觉得压缩很好用，有一部分功劳是仓库的。换成陪伴一个人，或者跟一个项目跟半年，没有这样一个仓库替它记着，压缩的损失就会全部显出来。</p>
+<p>丢掉还不是最麻烦的，更麻烦的是改了性质。同一篇论文发现，没有定论的猜测，压缩以后会变成结论，后面的步骤就照着这个结论走。“可能是他”变成“是他”，“打算下周去”变成“去了”，摘要读起来通顺，看不出哪里不对。这和前面说的写入错误是同一类，丢的是一句话的状态：它是计划还是事实，核实过没有，现在还算不算数。</p>
+<p>压缩省了 token，也不一定省时间。得克萨斯大学奥斯汀分校的 Satish 等人跑了将近三万五千次<sup class="c"><a href="#r133">[133]</a></sup>，发现在有的任务上，token 只用了三分之一左右，总时间反而长了 20% 到 80%。</p>
+<p>我不反对压缩，窗口再长也有用完的时候。我反对的是只用省了多少 token、任务分掉没掉来评价它。一份合格的摘要，至少要分开写清楚哪些已经定了，哪些被推翻了，哪些还没核实，哪些规定一直有效到什么时候，并且每一条都能找回原话。原始记录要另外留着，摘要只当目录用。</p>
+<h3 id="s25">grep is all you need？<a class=a href="#s25" aria-label="本节链接">#</a></h3>
+<p>另一种观点走到了反面：既然整理会丢东西，那就什么都不整理，原文存成文件，要用的时候让模型自己去搜。这个做法在编程里最流行。Claude Code 的作者 Boris Cherny 2025 年 5 月说，他们早期用过向量检索，后来换成 glob、grep 这类普通的代码搜索，效果好很多，不过他也说，这个判断主要凭内部使用的感觉<sup class="c"><a href="#r134">[134]</a></sup>。向量索引还有一个毛病，代码一改，索引就和代码对不上了。</p>
+<p>2026 年 5 月，普华永道美国的 Sen 等人把这个问题搬到了对话记忆上，论文标题就叫 <em>Is Grep All You Need?</em><sup class="c"><a href="#r135">[135]</a></sup>。他们从 LongMemEval 里取了 116 道题，搜索结果直接返回给模型时，grep 在十组搭配里全部胜过向量检索。</p>
+<p>这个结果我相信。它至少说明，做记忆系统应该先和这样朴素的办法比一比，再谈复杂的架构。但“grep 就够了”推不出来，理由有三个。</p>
+<p>第一，起作用的不只是 grep。同一个 Claude Opus 4.6，同样用 grep，在作者自己的框架里是 93.1%，在 Claude Code 里是 76.7%，差了 16 个百分点，对这个模型来说，比换检索方法的影响还大。把结果改成写进文件、让模型自己去读，十组里 grep 只赢了五组。作者自己也说，他们没有主张 grep 普遍更好，这批题的答案往往就是原文里的某个日期、某个数字，字面搜索本来就占便宜。</p>
+<p>第二，它要求你知道该搜哪个词。北航等单位的 CATCH<sup class="c"><a href="#r136">[136]</a></sup> 另做了一组题，让问题和证据几乎没有相同的词。这时直接按字面检索，成对的题只做对 13.8%，向量检索也只有 21.3%；先让模型想一想该搜什么，再用同样的字面检索，就升到 86.3%。可见在这组题上，先想好搜什么词，差别很大。而最需要查的时候，模型常常不知道有东西可查，前面 LifeArcBench 里那些根本没有去搜的任务就是这样<sup class="c"><a href="#r2">[2]</a></sup>。</p>
+<p>第三点我认为最要紧。代码仓库有一个特别的地方：文件里放的就是现在的样子。改过的函数，旧的那一版已经不在了，历史由 git 另外收着，所以搜到的代码就是正在用的代码。注释和文档也会过时，但过期这个问题，大部分在搜索之前已经被人和版本管理解决了。一个人的经历没有这样的整理。三月说“客厅里是绿沙发”，九月说“那个卖了，换了两把椅子”。搜“沙发”，只会搜到三月那一句，因为九月那句话里没有这个词。就算两句都搜到了，grep 也不会告诉你后一句让前一句失效了。</p>
+<figure>
+<img loading="lazy" src="img/41.jpg" alt="仓库里只有当前这一版，搜到的就能用。经历里新旧都在，搜到以后还要判断。" />
+<figcaption aria-hidden="true">仓库里只有当前这一版，搜到的就能用。经历里新旧都在，搜到以后还要判断。</figcaption>
+</figure>
+<p>压缩和 grep 看上去是两个极端，一个急着在写的时候下结论，一个把所有判断都推到读的时候。它们在编程里都好用，靠的是同一个条件：外面有一个随时更新的仓库，替它们保管着“现在”。离开这个条件，“哪条还有效”总得有人来判断。CATCH 的结果也支持把原文留下来：在另一组直接取自原始材料、词面有重合的题上，先压缩再提问的几种做法，成对的题最多做对 26.3%，保留原文、问了再查的有 81.3% 到 98.8%。但光留原文也不够，前面沙发的例子里，九月那句话根本不会被“沙发”这个词搜到。我的看法是原文要留，grep 可以当默认的工具，在它们上面还需要一层，记下每条信息什么时候说的、说的是哪一段时间、后来被谁改过。</p>
+<h3 id="s26">现在的记忆架构<a class=a href="#s26" aria-label="本节链接">#</a></h3>
+<p>这几年记忆系统出得非常快，综述也有好几篇，有的按记忆的组织结构分<sup class="c"><a href="#r137">[137]</a></sup>，有的按记忆在模型里的表示、更新和保存期限分<sup class="c"><a href="#r138">[138]</a></sup>。我觉得要看清一个系统，得问三个问题：记的是什么，存在哪里，谁在什么时候改它。</p>
+<p>先看记的是什么，这一层可以借用心理学对人的记忆的分法：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>记的是什么</th>
+<th>对应人的</th>
+<th>例子</th>
+<th>最容易出的时间错误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>眼前正在处理的</td>
+<td>工作记忆</td>
+<td>上下文窗口、草稿</td>
+<td>清空或压缩以后，丢掉还在生效的条件</td>
+</tr>
+<tr>
+<td>发生过的事</td>
+<td>情景记忆</td>
+<td>对话记录、操作日志</td>
+<td>分不清先后，把计划当成已经发生</td>
+</tr>
+<tr>
+<td>归纳出来的事实</td>
+<td>语义记忆</td>
+<td>用户画像、知识图谱</td>
+<td>只留结论，不知道从什么时候起成立</td>
+</tr>
+<tr>
+<td>做事的方法</td>
+<td>程序记忆</td>
+<td>技能、工作流</td>
+<td>环境变了，方法还照旧</td>
+</tr>
+<tr>
+<td>对世界怎样变化的预测</td>
+<td>预期</td>
+<td>世界模型、带期限的推测</td>
+<td>预测没有被新的观察纠正</td>
+</tr>
+<tr>
+<td>还没做的事</td>
+<td>前瞻记忆</td>
+<td>提醒、待办、承诺</td>
+<td>到点没有做，或者过了点还在催</td>
+</tr>
+</tbody>
+</table></div>
+<p>这几种都可以是文字，也可以是图片、声音和动作，可以归一个智能体用，也可以由一群智能体共用。</p>
+<p>再看存在哪里，因为这基本决定了事情变化以后旧记录会怎样。下面按这一条把有代表性的工作排在一起。</p>
+<figure>
+<img loading="lazy" src="img/42.jpg" alt="前五种存在模型外面，最后一种存在模型里面，下文又把它拆成隐状态和权重两类。图里没有画另外训练的记忆模型，表里补上了。" />
+<figcaption aria-hidden="true">前五种存在模型外面，最后一种存在模型里面，下文又把它拆成隐状态和权重两类。图里没有画另外训练的记忆模型，表里补上了。</figcaption>
+</figure>
+<div class=tw><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>存在哪里</th>
+<th>代表工作</th>
+<th>新旧矛盾时，旧的会怎样</th>
+<th>和时间有关的，还差什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一份不断改写的笔记</td>
+<td>MEM1<sup class="c"><a href="#r139">[139]</a></sup>、MemAgent<sup class="c"><a href="#r140">[140]</a></sup></td>
+<td>被新的一版覆盖</td>
+<td>改写以后，看不到原来是怎样</td>
+</tr>
+<tr>
+<td>一条一条的记录</td>
+<td>Generative Agents<sup class="c"><a href="#r141">[141]</a></sup>、MemoryBank<sup class="c"><a href="#r142">[142]</a></sup>、Mem0<sup class="c"><a href="#r143">[143]</a></sup>、Memory-R1<sup class="c"><a href="#r144">[144]</a></sup>、Nemori<sup class="c"><a href="#r145">[145]</a></sup></td>
+<td>有的照样留着，有的合并或删掉</td>
+<td>删掉就没有历史，留着又要在检索时分新旧</td>
+</tr>
+<tr>
+<td>连成网的记录</td>
+<td>GraphRAG<sup class="c"><a href="#r146">[146]</a></sup>、HippoRAG<sup class="c"><a href="#r147">[147]</a></sup>、HippoRAG 2<sup class="c"><a href="#r148">[148]</a></sup>、A-MEM<sup class="c"><a href="#r149">[149]</a></sup>、Zep<sup class="c"><a href="#r67">[67]</a></sup></td>
+<td>差别很大，Zep 会给旧关系标上失效时间</td>
+<td>新消息没来的时候，谁去怀疑旧的</td>
+</tr>
+<tr>
+<td>分层，或按功能分开</td>
+<td>MemGPT<sup class="c"><a href="#r129">[129]</a></sup>、MemOS<sup class="c"><a href="#r150">[150]</a></sup>、MIRIX<sup class="c"><a href="#r151">[151]</a></sup>、EverMemOS<sup class="c"><a href="#r152">[152]</a></sup>、BMAM<sup class="c"><a href="#r127">[127]</a></sup></td>
+<td>改写常用的那层，有的另存版本或原始对话</td>
+<td>各层之间怎样保持一致</td>
+</tr>
+<tr>
+<td>做事的经验</td>
+<td>AWM<sup class="c"><a href="#r153">[153]</a></sup>、ReasoningBank<sup class="c"><a href="#r154">[154]</a></sup>、ACE<sup class="c"><a href="#r155">[155]</a></sup>、G-Memory<sup class="c"><a href="#r156">[156]</a></sup></td>
+<td>多数是往上加，有的会合并、去重</td>
+<td>环境变了以后，哪些经验该作废</td>
+</tr>
+<tr>
+<td>另外训练的记忆模型</td>
+<td>MeMo<sup class="c"><a href="#r157">[157]</a></sup></td>
+<td>重新训练记忆模型，或另训一份再合并</td>
+<td>单独撤销一条事实，或者说出它何时有效</td>
+</tr>
+<tr>
+<td>模型的隐状态或附加模块</td>
+<td>Memorizing Transformers<sup class="c"><a href="#r158">[158]</a></sup>、Infini-attention<sup class="c"><a href="#r159">[159]</a></sup>、MemoryLLM<sup class="c"><a href="#r160">[160]</a></sup>、Larimar<sup class="c"><a href="#r161">[161]</a></sup>、Mamba<sup class="c"><a href="#r162">[162]</a></sup>、测试时训练<sup class="c"><a href="#r163">[163]</a></sup>、Titans<sup class="c"><a href="#r164">[164]</a></sup></td>
+<td>多数是逐渐衰减、被挤掉或混在一起</td>
+<td>很难说清一条信息是何时、从谁那里来的</td>
+</tr>
+<tr>
+<td>模型的权重</td>
+<td>SEAL<sup class="c"><a href="#r165">[165]</a></sup></td>
+<td>被新的训练改掉</td>
+<td>旧事实曾经成立，这一点很难保留</td>
+</tr>
+</tbody>
+</table></div>
+<p>最右边一列是我的判断。一个系统也可能同时属于几类，我按它最主要的做法放。</p>
+<p>我挑四个有代表性的讲，其他的放在后面折叠的部分里。</p>
+<p><strong>Mem0：一条一条地记。</strong> 这是最常见的一类。Mem0 每得到一条新事实，先找出相近的旧记录，再让模型决定新增、更新、删除还是不动，和新信息矛盾的旧记录会被删除。Memory-R1 用强化学习训练同样的四种操作，它举的例子很有意思：用户先说领养了一只狗，后来又说领养了一只，普通系统会当成矛盾，把前一只删掉。可见难点在判断这两句话是什么关系，操作本身很简单。</p>
+<p><strong>Zep：给关系标上时间。</strong> 它把人、事、物抽出来连成网，在我看过的系统里，对时间的处理是最完整的之一。每条关系有四个时间：两个记系统什么时候知道、什么时候作废，两个记事情本身从什么时候成立、到什么时候为止。新关系和旧关系矛盾时，旧的不删，只标上失效时间。它留下的问题是，这几个时间要由语言模型从话里读出来；而且作废主要靠新消息触发，没有人再提起的事，就一直算有效。</p>
+<p><strong>EverMemOS：给推测标上期限。</strong> 它有一个设计和我的想法很接近，会从对话里推测接下来一段时间的情况，并给每条推测写上起止时间，回答时只用还在有效期内的。这已经是在处理“预期”了。</p>
+<figure>
+<img loading="lazy" src="img/43.jpg" alt="EverMemOS 的三个阶段：从对话切出记忆单元，归并成场景，回答时再重新组织。最上面的 Foresight 就是带期限的推测。图源：Hu 等[152]，图 3，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">EverMemOS 的三个阶段：从对话切出记忆单元，归并成场景，回答时再重新组织。最上面的 Foresight 就是带期限的推测。图源：Hu 等<sup class="c"><a href="#r152">[152]</a></sup>，图 3，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p><strong>Titans：记在模型里面。</strong> 这一类不写成文字，把历史留在模型内部的向量或小网络里。Memorizing Transformers 存下以前的键和值，放满了就丢最旧的；MemoryLLM 每次更新时随机丢掉一部分，旧信息因此按指数淡出；Titans 让越意外的内容写得越多，同时让旧的衰减。Larimar 是个例外，它可以指定删掉某一条事实。</p>
+<figure>
+<img loading="lazy" src="img/44.jpg" alt="Titans 的一种结构。上面是边读边更新的长期记忆，中间是当前的输入，下面是训练好就固定的部分。图源：Behrouz 等[164]，图 2，CC BY 4.0。" />
+<figcaption aria-hidden="true">Titans 的一种结构。上面是边读边更新的长期记忆，中间是当前的输入，下面是训练好就固定的部分。图源：Behrouz 等<sup class="c"><a href="#r164">[164]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>这类方法成本低，我有两个疑问：写入时还不知道以后会被问什么，怎么决定保留哪些信息？模型给出判断以后，怎么追溯是谁在什么时候说的？用前面那四对历史去测一测，应该就能看出来。</p>
+<details>
+<summary>
+其他几类架构，逐个看（附原图）
+</summary>
+<p><strong>一份不断改写的笔记。</strong> 模型每走一步，就把旧笔记和新看到的内容合成一份新的，原来的上下文丢掉。这样做的好处是长度固定，任务再长也放得下。MEM1 和 MemAgent 都用强化学习来训练模型该留什么。</p>
+<figure>
+<img loading="lazy" src="img/45.jpg" alt="左边，一般的智能体把每一步都接在后面，上下文越来越长。右边，MEM1 每一步只留一份更新过的内部状态。图源：Zhou 等[139]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">左边，一般的智能体把每一步都接在后面，上下文越来越长。右边，MEM1 每一步只留一份更新过的内部状态。图源：Zhou 等<sup class="c"><a href="#r139">[139]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>一个任务做完就结束，这种办法很合适。如果要陪一个人好几年，每改写一次都可能丢一点东西，而且事后查不出是哪一次丢的。</p>
+<p><strong>一条一条的记录。</strong> 除了 Mem0，Nemori 的做法是连情节带知识一起存。</p>
+<figure>
+<img loading="lazy" src="img/46.jpg" alt="Nemori 先把对话切成一段段情节，再从情节里提炼知识，两种都存。图源：Ma 等[145]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">Nemori 先把对话切成一段段情节，再从情节里提炼知识，两种都存。图源：Ma 等<sup class="c"><a href="#r145">[145]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p><strong>连成网的记录。</strong> 把人、事、物抽出来当节点，用关系连起来，适合回答要绕几步的问题。GraphRAG 主要用来概括一整批文档，没有把事实随时间变化当作重点。</p>
+<figure>
+<img loading="lazy" src="img/47.jpg" alt="GraphRAG 先从文档里抽出实体和关系，建成图，再分成社区写摘要，提问时汇总这些摘要。图源：Edge 等[146]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">GraphRAG 先从文档里抽出实体和关系，建成图，再分成社区写摘要，提问时汇总这些摘要。图源：Edge 等<sup class="c"><a href="#r146">[146]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>HippoRAG 把图和海马体联系起来，后面讲类脑时再细说。它的第二版 HippoRAG 2<sup class="c"><a href="#r148">[148]</a></sup> 解决的是另一个问题：以前的图检索擅长绕弯的问题，答简单的事实题反而不如普通的向量检索。第二版把原文段落也放进图里，再让语言模型在检索时筛一遍，两种题都能答好，在需要联想的题上比当时最好的向量模型高 7%。它把“找得全”又推进了一步，找到的两条如果一旧一新，仍然要另想办法。</p>
+<p><strong>分层，或按功能分开。</strong> MemGPT 借的是操作系统的办法：窗口像内存，外面的存储像硬盘，由模型自己决定什么时候调进来、什么时候写出去。</p>
+<figure>
+<img loading="lazy" src="img/48.jpg" alt="MemGPT 的结构。上面是有限的窗口，下面是窗口外的两种存储，中间靠函数调用来搬运。图源：Packer 等[129]，图 3，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">MemGPT 的结构。上面是有限的窗口，下面是窗口外的两种存储，中间靠函数调用来搬运。图源：Packer 等<sup class="c"><a href="#r129">[129]</a></sup>，图 3，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>MemOS 走得更远，把记忆当成系统资源来管，每条记忆有来源、有生命周期，还有一条版本链，记录它被改过几次、能不能退回去。</p>
+<figure>
+<img loading="lazy" src="img/49.jpg" alt="MemOS 的结构，中间一层负责调度、生命周期和权限。图源：Li 等[150]，图 7，CC BY 4.0。" />
+<figcaption aria-hidden="true">MemOS 的结构，中间一层负责调度、生命周期和权限。图源：Li 等<sup class="c"><a href="#r150">[150]</a></sup>，图 7，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>MIRIX 分得更细，按用途分成六种记忆，各有一个智能体管理。我的 BMAM 也是按功能分开的。</p>
+<p><strong>做事的经验。</strong> 前几类主要记“发生过什么”，这一类记“这种事该怎么做”。AWM 从成功的操作里总结流程，ReasoningBank 把失败的教训也写下来，G-Memory 则让多个智能体共用一份经验。</p>
+<figure>
+<img loading="lazy" src="img/50.jpg" alt="G-Memory 把多智能体的经验分成三层：最下面是对话过程，中间是做过的任务，最上面是总结出来的心得。图源：Zhang 等[156]，图 2，CC BY 4.0。" />
+<figcaption aria-hidden="true">G-Memory 把多智能体的经验分成三层：最下面是对话过程，中间是做过的任务，最上面是总结出来的心得。图源：Zhang 等<sup class="c"><a href="#r156">[156]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>ACE 的作者在另一种方法上见过这样的情况：让模型整份重写积累下来的经验，内容一下子从 18,282 个 token 缩到 122 个，正确率从 66.7% 掉到 57.1%，比完全不用经验时的 63.7% 还低。所以他们改成每次只增改几条。</p>
+<figure>
+<img loading="lazy" src="img/51.jpg" alt="ACE 由三个角色分工：一个做题，一个反思，一个整理，每次只写入少量改动。图源：Zhang 等[155]，图 4，CC BY 4.0。" />
+<figcaption aria-hidden="true">ACE 由三个角色分工：一个做题，一个反思，一个整理，每次只写入少量改动。图源：Zhang 等<sup class="c"><a href="#r155">[155]</a></sup>，图 4，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>经验同样会过时。网站改版、接口升级以后，原来正确的流程就错了。如果没有人定期清理，技能库还可能像前面讲的那样，越积越难用<sup class="c"><a href="#r17">[17]</a></sup>。</p>
+<p><strong>另外训练的记忆模型。</strong> 今年 5 月的 MeMo<sup class="c"><a href="#r157">[157]</a></sup> 换了一个思路，题目就叫 <em>Memory as a Model</em>，由新加坡国立大学牵头，作者里也有 Daniela Rus 和 Armando Solar-Lezama。它把一批文档先变成问答，再训练成一个单独的小模型，专门当记忆用；原来的大模型一点都不改，需要的时候去问它。</p>
+<figure>
+<img loading="lazy" src="img/52.jpg" alt="左边，把文档整理成问答，训练出记忆模型。右边，回答问题的模型分三轮去问它。图源：Quek 等[157]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">左边，把文档整理成问答，训练出记忆模型。右边，回答问题的模型分三轮去问它。图源：Quek 等<sup class="c"><a href="#r157">[157]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>好处很实在：大模型不会因此遗忘，闭源的模型也能用，文档之间的关系在训练时就连好了，检索的开销不随文档增多而变大。从时间的角度，我的疑问和对权重的疑问相同。新消息来了要再训练，某一条要撤销时很难只动那一条，问它“你是从哪天起这么认为的”，它也没有地方去查。如果在它旁边留一份带时间的原始记录，两边互相核对，可能是一个好的组合。</p>
+<p><strong>模型的权重。</strong> SEAL 让模型自己出训练数据，再用这些数据改自己的权重。作者也测了连续改很多次的情况，越早学的内容掉得越多。这就回到了前面讲持续学习时的老问题。</p>
+<figure>
+<img loading="lazy" src="img/53.jpg" alt="SEAL 的一轮：模型写出几份自我修改的方案，各自训练，再看哪一份考得好。图源：Zweiger 等[165]，图 1，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">SEAL 的一轮：模型写出几份自我修改的方案，各自训练，再看哪一份考得好。图源：Zweiger 等<sup class="c"><a href="#r165">[165]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>还有几张常被引用的架构图，原文没有开放转载，可以直接去看：Generative Agents 的图 5、MemoryBank 的图 1、Mem0 的图 2 和图 3、A-MEM 的图 2、HippoRAG 的图 2。</p>
+</details>
+<p>最后看谁在什么时候改它。多数系统在新消息到来时改，少数在空闲时整理。上面表里的这些系统，我没有看到哪一个会因为“很久没人提了”而主动去核实。一套完整的记忆，写入、整理、检索、使用、核实、删除这几步都要有，还要有人管三件事：快的和慢的怎样配合，预算不够时先保什么，几个来源同时写时听谁的。</p>
+<p>把这些架构放在一起看，它们大多在回答怎样存、怎样找。Zep、MemOS 和 EverMemOS 已经开始处理时间，分别做了失效时间、版本和有效期。不过这些做法分散在不同的系统里，而且都依赖前面那一步判断：新来的这句话，和旧记录究竟是什么关系？</p>
+<h3 id="s27">怎么评测<a class=a href="#s27" aria-label="本节链接">#</a></h3>
+<p>能不能做出来，先要能测出来。下面是现在常用的几类评测：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>评测</th>
+<th>怎么考</th>
+<th>考到了哪些和时间有关的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LoCoMo<sup class="c"><a href="#r166">[166]</a></sup></td>
+<td>跨很多天的长对话，然后提问</td>
+<td>先后、日期推算</td>
+</tr>
+<tr>
+<td>LongMemEval<sup class="c"><a href="#r167">[167]</a></sup></td>
+<td>500 道题，考五种记忆能力</td>
+<td>时间推理、知识更新、不知道时能不能说不知道</td>
+</tr>
+<tr>
+<td>MemoryAgentBench<sup class="c"><a href="#r168">[168]</a></sup></td>
+<td>一段一段地喂信息，边喂边考</td>
+<td>有选择地遗忘旧说法</td>
+</tr>
+<tr>
+<td>LifeArcBench<sup class="c"><a href="#r2">[2]</a></sup></td>
+<td>替十个虚构的人物办日常琐事，每人的记录连续两个多月（72 到 88 天，十人合计 825 天），越积越多</td>
+<td>该不该回头查，能不能查到，什么时候该主动提醒</td>
+</tr>
+<tr>
+<td>Su 等的间隔测试<sup class="c"><a href="#r1">[1]</a></sup></td>
+<td>对话隔了一段时间再继续，看建议有没有跟着变</td>
+<td>没有明说的时间流逝</td>
+</tr>
+<tr>
+<td>ProEvent<sup class="c"><a href="#r3">[3]</a></sup></td>
+<td>该不该主动开口，什么时候开口</td>
+<td>时机。GPT-5.1 只在 26.7% 的情景里全做对</td>
+</tr>
+<tr>
+<td>LifelongAgentBench<sup class="c"><a href="#r15">[15]</a></sup>、PATH-Bench<sup class="c"><a href="#r18">[18]</a></sup></td>
+<td>一个任务接一个任务地做</td>
+<td>经验的积累，学习的次序</td>
+</tr>
+<tr>
+<td>MemoryArena<sup class="c"><a href="#r12">[12]</a></sup></td>
+<td>一件事分几次做，买东西、排旅行、查资料、推公式，后一次要靠前一次的结果</td>
+<td>前面记下的，后面做决定时用不用得上</td>
+</tr>
+<tr>
+<td>WorldMemArena<sup class="c"><a href="#r169">[169]</a></sup></td>
+<td>图文混合的多次任务，标明每一次该记什么、哪条已经过时</td>
+<td>写入、更新、检索、使用，分开打分</td>
+</tr>
+<tr>
+<td>Vending-Bench<sup class="c"><a href="#r6">[6]</a></sup></td>
+<td>模拟经营一台售货机，一直做下去</td>
+<td>长时间的稳定</td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+<img loading="lazy" src="img/54.jpg" alt="LongMemEval 的几类题。右边的 temporal-reasoning 要先从三次参观里找出和朋友去的那次，再和提问的日期相减，左边的 knowledge-update 要认出夏威夷已经被巴黎取代。图源：Wu 等[167]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">LongMemEval 的几类题。右边的 temporal-reasoning 要先从三次参观里找出和朋友去的那次，再和提问的日期相减，左边的 knowledge-update 要认出夏威夷已经被巴黎取代。图源：Wu 等<sup class="c"><a href="#r167">[167]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>打分的方式也有几种。有标准答案的直接对照，开放的回答请另一个语言模型当裁判<sup class="c"><a href="#r170">[170]</a></sup>，做事的任务看最后的状态对不对。</p>
+<p>这些评测各有用处，我用它们的时候会担心三件事。一是考更新的题，多数只考“变了”的情况，一个别人说什么都信的系统分数会很好看。有一项研究撤掉支持某个结论的一条证据，有时剩下的证据仍然足够，结论不该变，十个开放权重模型在一个简单的选择任务上直接作答，该变的时候平均答对 93.1%，不该变的时候只有 46.7%；让它们先推理几句，后者升到 74.5%<sup class="c"><a href="#r171">[171]</a></sup>。二是多数只给一个总分，看不出是没记下来、没找到，还是找到了没有用。WorldMemArena 把这几步拆开来看，发现记得更全的系统，最后不一定答得更好<sup class="c"><a href="#r169">[169]</a></sup>。三是只看最后的答案，不看它为此多看了几次、多问了几句。</p>
+<p>所以我主张按前面的定义来考。题目成对地出，每对只差一处时间关系，一半应该变，一半不应该变。</p>
+<figure>
+<img loading="lazy" src="img/55.jpg" alt="同一段经历，只改一处，看回答是不是在该变的时候变、不该变的时候不变。" />
+<figcaption aria-hidden="true">同一段经历，只改一处，看回答是不是在该变的时候变、不该变的时候不变。</figcaption>
+</figure>
+<p>成绩至少报四个数：该变的对了多少，不该变的对了多少，两边同时对了多少，以及花了多少次观察和询问。再加上前面说的两个简单对照，全部历史放进上下文，和原始记录加普通检索。对于做事的任务，还要在中途改掉一条前提，看它多久以后停下旧的计划。</p>
+<p>这样考还有一个好处，它能告诉你该修哪里。先后错了，去看时间和来源有没有记对；该变没变，去看更新；不该变却变了，去看一致；没有新消息就一直沿用，去看预期；什么都去核实一遍，花光了预算，去看控制。</p>
+<h3 id="s28">递归自我改进<a class=a href="#s28" aria-label="本节链接">#</a></h3>
+<p>前面说的都是世界在变。如果系统自己也在变呢？</p>
+<p>递归自我改进（recursive self-improvement，RSI）指的是，系统改进自己，改进以后的它又更会改进自己。这个想法很老，最近才有了能跑起来的样子。</p>
+<p>2025 年的 Darwin Gödel Machine<sup class="c"><a href="#r172">[172]</a></sup> 让一个写代码的智能体修改自己的代码，每改出一版就到编程的基准题上考一次，只要还能运行、还能改代码，分数高低都留在档案里，下一次可以从其中任意一个旧版本出发，分数高的机会大些。</p>
+<figure>
+<img loading="lazy" src="img/56.jpg" alt="左边是存着历次可用版本的档案，右边是一轮的过程：挑一个旧版本，让它改自己，考过以后放回档案。图源：Zhang 等[172]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">左边是存着历次可用版本的档案，右边是一轮的过程：挑一个旧版本，让它改自己，考过以后放回档案。图源：Zhang 等<sup class="c"><a href="#r172">[172]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<figure>
+<img loading="lazy" src="img/57.jpg" alt="跑完以后的族谱，颜色越亮分数越高，星号是最后最好的一个。它的祖先里有几代分数并不突出。图源：Zhang 等[172]，图 3，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">跑完以后的族谱，颜色越亮分数越高，星号是最后最好的一个。它的祖先里有几代分数并不突出。图源：Zhang 等<sup class="c"><a href="#r172">[172]</a></sup>，图 3，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>今年的 Meta-Harness<sup class="c"><a href="#r173">[173]</a></sup> 改的是模型外面那一层。它让一个智能体去读以前每一版 harness 的代码、分数和完整的运行记录，再写出下一版。</p>
+<figure>
+<img loading="lazy" src="img/58.jpg" alt="第一步读全部历史，写出新的 harness；第二步拿去考；第三步把日志全部存回去。图源：Lee 等[173]，图 2，CC BY 4.0。" />
+<figcaption aria-hidden="true">第一步读全部历史，写出新的 harness；第二步拿去考；第三步把日志全部存回去。图源：Lee 等<sup class="c"><a href="#r173">[173]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>离真正的闭环还有距离。Anthropic 今年 6 月的文章说还没有到那一步，也不认为它必然会发生，不过他们 5 月合并的代码里，已经有八成以上是 Claude 写的<sup class="c"><a href="#r174">[174]</a></sup>。</p>
+<p>这两个系统能往前走，靠的都是一份完整的历史，而它们遇到的困难也在历史上。本月有一篇论文检查了一个自我改进的智能体<sup class="c"><a href="#r175">[175]</a></sup>，发现它越来越会挑该改的地方，新做对的题也变多了，可是全部 157 道题里，有 17.8% 是原来做对、后来又做错的，超过了随机波动的 13.0%，算总账反而退步。作者的办法是记两本账，一本记退步的，一本记进步的，修的时候不许动后者。这就是“该变的变、不该变的不变”，只是对象换成了系统自己。</p>
+<p>所以到了自我改进，时间智能要多管一层。一条经验是哪个版本的自己总结的？那时候的工具和现在还一样吗？上一版觉得难、需要绕开的事，这一版也许可以直接做了，绕开的规矩却还留着。改坏了能不能退回去，退回去以后，用新版本得出的结论还算不算数？最后还有一个问题，谁有权批准它改自己？世界的记录会过期，关于自己的记录也会过期，而且系统改得越快，过期得越快。</p>
+<h3 id="s29">人的记忆<a class=a href="#s29" aria-label="本节链接">#</a></h3>
+<p>机器这边我先写到这里。人脑处理同样的问题已经很久了：记住发生过的事，不断改写，忘掉没用的，还要分得清哪些已经是从前。这一节先看结构，再看一段记忆从形成到改变的整个过程。</p>
+<p>记忆依赖多个脑区，其中研究得最多的是海马体和它周围的皮层。</p>
+<figure>
+<img loading="lazy" src="img/59.jpg" alt="左边是海马体在大脑里的位置，右边是它的切面。信息从内嗅皮层进来（1），经齿状回到 CA3（2），再到 CA1（3）和下托（4），最后返回内嗅皮层（5）。底图由 GPT 绘制，标注和箭头是后加的，只画了主要通路，不按比例；通路依据[176]。" />
+<figcaption aria-hidden="true">左边是海马体在大脑里的位置，右边是它的切面。信息从内嗅皮层进来（1），经齿状回到 CA3（2），再到 CA1（3）和下托（4），最后返回内嗅皮层（5）。底图由 GPT 绘制，标注和箭头是后加的，只画了主要通路，不按比例；通路依据<sup class="c"><a href="#r176">[176]</a></sup>。</figcaption>
+</figure>
+<p>1957 年，Scoville 和 Milner 报告了双侧海马体受损的病人<sup class="c"><a href="#r177">[177]</a></sup>：他们很难再记住新近发生的事，早年的事却大多还在。后来的互补学习系统理论<sup class="c"><a href="#r178">[178]</a></sup> 给了一个解释：海马体学得快，先把刚发生的事记下来；新皮层学得慢，要靠一次次重现，才把许多经历里的规律攒起来。之所以要分成快慢两个系统，是因为学得快的系统在学新东西时容易覆盖旧的。大鼠睡着以后，白天一起放电的那些海马细胞，还会更多地一起放电<sup class="c"><a href="#r179">[179]</a></sup>，这被看成“重现”的一个证据。</p>
+<p>海马体内部还有分工。信息从内嗅皮层进来，经过齿状回、CA3、CA1，再经下托等处返回皮层。</p>
+<details>
+<summary>
+齿状回、CA3 和 CA1 各做什么，证据是什么
+</summary>
+<p>齿状回和 CA3 与区分相似的经历有关：大鼠所在环境的形状只改变一点，齿状回细胞的活动模式就会明显不同<sup class="c"><a href="#r180">[180]</a></sup>。CA3 的细胞之间有大量循环连接，被认为能根据部分线索补全整段记忆。敲除小鼠 CA3 的 NMDA 受体以后，线索齐全时它们仍能找到平台，去掉一部分线索就困难了<sup class="c"><a href="#r181">[181]</a></sup>。CA1 可能负责比较：人的高分辨率脑成像显示，看到的东西和预期相差越多，CA1 的反应变化越明显，作者认为它在检测预期和实际是否一致<sup class="c"><a href="#r182">[182]</a></sup>。</p>
+</details>
+<p>简单地说，齿状回帮助把相似的经历分开，CA3 帮助从一点线索补全整段，CA1 可能在比较眼前的和预期的。用沙发的例子来说，要分清三月的客厅和九月的客厅，要从一句“客厅”想起整个房间，还要在推门看见椅子的时候发现和记忆不符。这三步大致对应上面三种功能。这个对应是我的类比，真实的大脑里，这些区域的分工没有这么整齐。</p>
+<details>
+<summary>
+大脑里的“时间细胞”
+</summary>
+<p>大脑里也有和时间有关的信号。海马体里有一类“时间细胞”，会在一段经历的不同时刻依次放电；在做记忆任务的癫痫病人身上也记录到了，而且它们的活动和回忆时的先后顺序有关<sup class="c"><a href="#r183">[183]</a></sup>。大鼠的 CA1 和 CA3 里都有这类细胞<sup class="c"><a href="#r184">[184]</a></sup>。大鼠的外侧内嗅皮层，从几秒到几小时的时间都能从群体活动里读出来，不过这种时间更像是随着经历一起变化的，不是一只独立走动的钟<sup class="c"><a href="#r185">[185]</a></sup>。Tulving 说的情景记忆<sup class="c"><a href="#r186">[186]</a></sup>，也就是回想时像回到了当时，可能依赖这类机制，但从细胞活动到这种主观体验，目前还没有完整的解释。</p>
+</details>
+<p>一段记忆存下来以后，还要经过很长的加工，其中很大一部分发生在睡眠里。人一夜要经历四到六个睡眠周期，每个大约九十分钟，前半夜慢波睡眠多，后半夜快速眼动睡眠多。</p>
+<figure>
+<img loading="lazy" src="img/60.jpg" alt="上面是一夜的睡眠阶段，下面是慢波睡眠时海马体和皮层的对话。示意图，不是某个人的记录。" />
+<figcaption aria-hidden="true">上面是一夜的睡眠阶段，下面是慢波睡眠时海马体和皮层的对话。示意图，不是某个人的记录。</figcaption>
+</figure>
+<p>按照现在比较主流的解释<sup class="c"><a href="#r187">[187]</a></sup>，慢波睡眠里，海马体会把白天的经历重放出来，皮层的慢振荡、丘脑的纺锤波和海马体的尖波涟漪在时间上互相配合，让一部分内容逐渐转到皮层里长期保存。这个过程不是照抄，几次相似的经历会留下共同的部分，细节慢慢淡掉。白天记，夜里整理，第二天带着整理过的记忆再去经历，一天就是一个循环。</p>
+<p>整理好的记忆也不是从此不变，再次想起它的时候，它还可能被改写。大鼠的恐惧记忆被重新唤起以后，会有一段不稳定的时间，这时候阻断杏仁核里的蛋白质合成，记忆就会受损；不去唤起它，同样的处理没有影响<sup class="c"><a href="#r188">[188]</a></sup>。这叫再巩固。有一种看法认为，让旧记忆松动的关键是预测出了错：事情和预想的不一样，旧的才有机会改<sup class="c"><a href="#r189">[189]</a></sup>。遗忘也有好处，Richards 和 Frankland 认为，它能减少过时信息对决策的影响<sup class="c"><a href="#r190">[190]</a></sup>。</p>
+<p>所以人的记忆大致是这样一个周期：编码，巩固，提取，再巩固，或者遗忘。它一直在变，每次使用都是一次修改的机会。</p>
+<p>和我关心的问题最接近的，是一种少见的症状，叫自发性虚构。病人会照着自己的虚构去行动，而这些虚构多半能追溯到他真实经历过的事，只是那些事现在已经不成立了<sup class="c"><a href="#r191">[191]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/61.jpg" alt="示意图，不是具体病例：人在病房里，却照着从前的日子准备去上班。" />
+<figcaption aria-hidden="true">示意图，不是具体病例：人在病房里，却照着从前的日子准备去上班。</figcaption>
+</figure>
+<p>Schnider 等人比较过 16 名失忆病人<sup class="c"><a href="#r192">[192]</a></sup>，发现自发性虚构和存不住新信息没有关系，有的病人存储能力甚至是正常的；和它有关的，是分不清存下来的东西孰先孰后。后来他们给健康人做脑成像，让人只认“这一轮里”重复出现的图片，不要被前几轮见过的干扰，眶额皮层后内侧的一块区域会活跃起来<sup class="c"><a href="#r193">[193]</a></sup>。他们的解释是，这里负责把和眼下无关的记忆压下去。</p>
+<p>这和 Mary 的例子很像：信息存住了，也能取出来，出问题的是判断它现在是否有效。两者只是表现相似，机制不同，而且这套解释主要来自同一个研究组，虚构也有其他类型和其他解释。但它提示我们，在人身上，存储记忆的能力和判断记忆是否有效的能力可以分别受损。</p>
+<p>人的记忆也有缺陷。来源监控的研究表明，人记得一件事，不一定记得信息的来源，来源常常是事后推断的，也会推断错<sup class="c"><a href="#r194">[194]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/62.jpg" alt="看见的、听说的、想出来的，写成记录以后一模一样。" />
+<figcaption aria-hidden="true">看见的、听说的、想出来的，写成记录以后一模一样。</figcaption>
+</figure>
+<p>机器也有这个问题。直接观察到的、听别人说的、自己推测的，写进记录以后可能是同一句话，但它们的可靠程度不同，多久以后需要核实、错了怎么改也不同。</p>
+<h3 id="s30">从大脑里观测时间<a class=a href="#s30" aria-label="本节链接">#</a></h3>
+<p>前面讲的是大脑怎样处理时间。这些结论是怎么知道的？要从大脑里记录信号，再把信号翻译成内容。脑机接口做的也是这件事，多出来的一步，是把翻译的结果立刻用起来。它在三个地方和时间智能碰到了同样的问题。</p>
+<p>先说能看到什么。功能磁共振（fMRI）是用得最多的办法之一。2008 年，Hasson 等人让人躺在磁共振机器里看无声电影，有正着放的，有倒着放的，也有把片段打乱再放的<sup class="c"><a href="#r195">[195]</a></sup>。早期视觉区不在乎次序，画面一样，反应就差不多。越往高级的脑区，次序越重要：有些区域要看到前后十几秒是连贯的，反应才稳定，有些要到三十多秒。也就是说，不同的脑区在用不同长度的“过去”来理解现在。普林斯顿大学的 Baldassano 等人也用功能磁共振分析了人看电影时的大脑活动<sup class="c"><a href="#r196">[196]</a></sup>，发现大脑会自己把连续的经历切成一段一段。感觉区切得短，高级皮层切得长，短的套在长的里面。高级皮层换到下一段的时候，海马体的活动会升高，升得越多，事后回忆时这一段就重现得越好。如果先看过电影，再听人讲同一个故事，有些脑区还会提前进入后面的段落。先后和预期，在这里是能直接看见的。</p>
+<p>伦敦大学学院的 Yunzhe Liu 等人用脑磁图看人休息时的大脑<sup class="c"><a href="#r197">[197]</a></sup>。刚看过的东西会被快速重放一遍，但如果人事先学过一条排序的规则，重放时走的是规则里的顺序，和看到的顺序不一样；得到奖励以后，方向还会倒过来。所以重放的时候，大脑已经在整理了。</p>
+<p>观测本身也受时间限制。脑电和脑磁图跟得上毫秒级的变化，但说不准信号来自哪里；功能磁共振看得清位置，却要等几秒钟以后的血流。得克萨斯大学奥斯汀分校的 Tang 等人用功能磁共振还原出了一个人听到的、甚至默想的句子的大意<sup class="c"><a href="#r198">[198]</a></sup>，这已经很惊人了，不过还原的主要是意思，做不到逐字逐句。所以从大脑读到的，也是一份迟到的、不完整的记录。</p>
+<p>第二个问题更接近我说的时间智能：解码器会过期。哈佛医学院的 Driscoll 等人让小鼠在虚拟迷宫里做同一个任务，一个月里表现都很稳定，但顶叶皮层里哪个神经元对应什么，过几周就大幅改组了<sup class="c"><a href="#r199">[199]</a></sup>。整群神经元合起来看，信息能稳定一周以上，单个神经元却靠不住。今天训练好的解码器，学到的是今天的对应关系；几周以后它读到的信号可能照样清晰，翻译出来却是错的，只看信号自己发现不了。这和一条过期的记忆是同一种麻烦。</p>
+<p>人身上也看到了类似的漂移。Roth 和 Merriam 分析了 8 个人的功能磁共振数据<sup class="c"><a href="#r200">[200]</a></sup>，他们在大约一年里做了 30 到 40 次扫描，看的都是自然图片。用某一次扫描拟合出来的模型去预测别的扫描，中间隔的次数越多，预测得越差，而这是在一般认为很稳定的初级视觉皮层。变的主要是整体反应的高低，图片和图片之间的相对关系基本没有变。原因还不清楚，学习、清醒程度都有可能。所以要稳定地读一个大脑，找对那些不变的关系，可能比盯住每一个具体的数值更可靠。</p>
+<figure>
+<img loading="lazy" src="img/63.jpg" alt="示意图。第一天指针是准的；几周以后，仪器没有坏，变的是它读的那些信号，所以要有人重新去拧旋钮。" />
+<figcaption aria-hidden="true">示意图。第一天指针是准的；几周以后，仪器没有坏，变的是它读的那些信号，所以要有人重新去拧旋钮。</figcaption>
+</figure>
+<details>
+<summary>
+实际的脑机接口多久要校准一次
+</summary>
+<p>实际使用的系统常常要重新校准。加州大学戴维斯分校等机构给一位渐冻症患者植入了 256 个电极<sup class="c"><a href="#r201">[201]</a></sup>，第一天校准半小时，只用 50 个词时准确率是 99.6%；后来词汇量扩大到 12.5 万，在八个多月里保持在 97.5%，这中间系统一直在随着使用调整。也有不用调的例子：约翰斯·霍普金斯大学的一项研究<sup class="c"><a href="#r202">[202]</a></sup> 用贴在皮层表面的电极识别六个口令，三个月没有重新校准，准确率中位数仍有 90.59%。信号取自哪里、任务有多难，看来都会影响它多久过期。今年的一篇系统综述<sup class="c"><a href="#r203">[203]</a></sup> 说，现有研究里的重新校准大多按事先定好的方案来做，很少根据性能是否真的变差。什么时候该校准，什么时候可以继续用，正是前面讲控制时的问题：核实有代价，不核实也有代价。</p>
+</details>
+<p>第三个问题是，两边都在变。人在学着用这个接口，接口也在学着读这个人。加州大学伯克利分校的 Dangi 等人 2014 年就在猴子身上让解码器一边使用一边更新<sup class="c"><a href="#r204">[204]</a></sup>，其中有一个参数叫半衰期，规定旧数据的影响多久减掉一半。设得短，更新快，但容易受噪声影响；设得长，更稳，但跟得慢。更新和一致之间的取舍，在这里就是一个可以拧的旋钮。</p>
+<p>再往前一步，接口不只读，还会写。宾夕法尼亚大学的 Ezzyat 等人在癫痫患者学单词时实时判断大脑的状态<sup class="c"><a href="#r205">[205]</a></sup>，发现这一刻记得不好，就刺激外侧颞叶，25 名患者后来回忆出单词的概率平均相对提高了约 15%。这里的关键是选对时候。这样的系统会直接参与一个人的记忆怎样形成，于是“谁有权修改一段经历”也变得很具体：什么时候可以介入，由谁决定，事后能不能查到当时为什么介入。</p>
+<p>脑机接口给了一个很难得的对照。同一套问题，在 AI 这边叫记忆过期、上下文管理和智能体监控，在大脑这边叫表征漂移、重新校准和闭环刺激。这不能证明 AI 就该照着大脑来做，但一个要长期和人脑一起工作的接口，同样得知道自己对这个人的了解是什么时候得到的，现在还算不算数。</p>
+<h3 id="s31">类脑和脑启发的算法<a class=a href="#s31" aria-label="本节链接">#</a></h3>
+<p>这两个词常常混着用。“类脑”里有一支是脉冲神经网络<sup class="c"><a href="#r206">[206]</a></sup>，它用神经元放电的时刻来计算，时间就在机制里面。不过它处理的多半是很短的时间尺度，和“一条信息三个月以后是否有效”是不同的问题。下面主要讨论另一支，也就是借鉴大脑记忆机制设计的算法。</p>
+<details>
+<summary>
+从学习规则讲起：Hebb、STDP 和 BTSP
+</summary>
+<p>几种学习规则的差别，恰好就在时间上。</p>
+<figure>
+<img loading="lazy" src="img/64.jpg" alt="三种可塑性，对应三种时间尺度。中间和右边的曲线横轴都是时间，两者不按同一比例画。" />
+<figcaption aria-hidden="true">三种可塑性，对应三种时间尺度。中间和右边的曲线横轴都是时间，两者不按同一比例画。</figcaption>
+</figure>
+<p>1949 年 Hebb 提出，一个神经元反复参与激活另一个，它们之间的连接就会加强<sup class="c"><a href="#r207">[207]</a></sup>。前面讲的 Hopfield 网络，用的就是这种规则。它没有说先后。1998 年，毕国强和蒲慕明在培养的海马神经元上测到，次序是关键：前一个细胞先放电、后一个紧跟着放电，间隔在二十毫秒左右以内，连接加强；次序反过来，连接减弱<sup class="c"><a href="#r208">[208]</a></sup>。这就是脉冲时序依赖可塑性（STDP），“先后”直接写进了学习规则，脉冲神经网络也常用它来训练。</p>
+<p>可是人的经历是以秒、以天计的，几十毫秒太短了。2017 年，Bittner 等人在小鼠的海马 CA1 发现了另一种规则，叫行为时间尺度可塑性（BTSP）<sup class="c"><a href="#r209">[209]</a></sup>。细胞里出现一次较长的放电平台，就能把前后几秒内到达的输入一起加强，有时一次就够，也不要求两边谁引起谁。小鼠在跑道上经过一个地方，有时经过一次，就能形成对这个地方的反应。这很像情景记忆需要的东西：一次经历，几秒钟的跨度，一遍就记住。现在的语言模型正好缺少这样的机制，它靠很多遍的梯度更新来学，学一次就记住要靠上下文。</p>
+<p>从几十毫秒到几秒，再到一夜的睡眠，大脑在每个尺度上都有相应的机制。人工系统大多只有两档，上下文里的几分钟，和训练时的几个月，中间几天到几周的那一档，现在主要由外部记忆来补。</p>
+</details>
+<p>很多算法借的是大脑记忆的某一个环节：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>借了大脑的什么</th>
+<th>算法怎么做</th>
+<th>和时间有关的，还差什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>突触巩固</td>
+<td>EWC<sup class="c"><a href="#r210">[210]</a></sup>：对旧任务重要的参数，后面少改</td>
+<td>只管保住旧的，不问旧的是否还对</td>
+</tr>
+<tr>
+<td>海马体的重现</td>
+<td>生成式重放<sup class="c"><a href="#r211">[211]</a></sup>：学新任务时，掺着练模型自己生成的旧样本</td>
+<td>重放的旧样本可能已经过时</td>
+</tr>
+<tr>
+<td>海马体的索引</td>
+<td>HippoRAG<sup class="c"><a href="#r147">[147]</a></sup>、HippoRAG 2<sup class="c"><a href="#r148">[148]</a></sup>：把文本抽成知识图谱，从问题里的线索扩散出去找</td>
+<td>两条互相矛盾的事实，都可能被找到</td>
+</tr>
+<tr>
+<td>遗忘曲线</td>
+<td>MemoryBank<sup class="c"><a href="#r142">[142]</a></sup>：久不提起就淡忘，提起一次就记得更牢</td>
+<td>常被提起的，不等于现在还对的</td>
+</tr>
+<tr>
+<td>近事更容易想起</td>
+<td>Generative Agents<sup class="c"><a href="#r141">[141]</a></sup>：按新近、重要、相关三项打分</td>
+<td>新近算的是上次取出的时间，不是事情发生的时间</td>
+</tr>
+<tr>
+<td>意外的事更容易记住</td>
+<td>Titans<sup class="c"><a href="#r164">[164]</a></sup>：越出乎意料，越往记忆里写，同时让旧的衰减</td>
+<td>意外能提醒它去改，但不会留下“原来是怎样”</td>
+</tr>
+<tr>
+<td>睡眠中的整理</td>
+<td>Anthropic 的 Dreams<sup class="c"><a href="#r212">[212]</a></sup>、OpenAI 的 Dreaming<sup class="c"><a href="#r213">[213]</a></sup>：在后台重读记录，合并、更新</td>
+<td>整理的次数多了，细节和条件会丢</td>
+</tr>
+<tr>
+<td>再巩固</td>
+<td>REALM<sup class="c"><a href="#r214">[214]</a></sup>：每次检索以后，按反馈重新组织记忆</td>
+<td>经常被想起的才有机会改</td>
+</tr>
+</tbody>
+</table></div>
+<p>最右边一列是我的判断。这些工作大多有别的目标，我只是想看这些机制能不能同时处理时间问题。</p>
+<p>先看遗忘曲线。</p>
+<figure>
+<img loading="lazy" src="img/65.jpg" alt="左边，每复习一次，记忆就回升，也忘得更慢。右边，检索时称的是最近、重要、相关，“还成立吗”这张卡片没有放上去。" />
+<figcaption aria-hidden="true">左边，每复习一次，记忆就回升，也忘得更慢。右边，检索时称的是最近、重要、相关，“还成立吗”这张卡片没有放上去。</figcaption>
+</figure>
+<p>MemoryBank 里，一条记忆每被想起一次，强度就加一，计时也归零。Generative Agents 的新近分数，也是从上次取出的时候算起。按这种规则，如果天天有人提 Mary 的体检，这条记忆就会越来越强，即使日期早就过了。反过来，“我对青霉素过敏”可能两年没人提，却不应该淡忘。一条记忆被想起的次数，和它是否有效没有直接关系。MemoryBank 的作者也承认这是一个高度简化的模型。</p>
+<p>再看索引。有一种理论认为，海马体存的不是经历的全部内容，而是一份索引，指向皮层里的各个部分。HippoRAG 就照着这个想法来设计：</p>
+<figure>
+<img loading="lazy" src="img/66.jpg" alt="上面一行，把文档拆成事实，连成图谱，图谱相当于海马体。下面一行，问题里的线索点亮几个节点，沿着图扩散，再取回相关的段落。按论文的描述重画，不是原图。" />
+<figcaption aria-hidden="true">上面一行，把文档拆成事实，连成图谱，图谱相当于海马体。下面一行，问题里的线索点亮几个节点，沿着图扩散，再取回相关的段落。按论文的描述重画，不是原图。</figcaption>
+</figure>
+<p>它能从半条线索想起整件事，这正是 CA3 那种补全的能力。但补全的时候，三月的沙发和九月的椅子会被同一个线索“客厅”一起点亮。区分相似的经历，要靠齿状回那样的分离；发现记忆和眼前不符，要靠 CA1 那样的比较，这两步在这类算法里还比较弱。作者在附录里也提到一个例子：模型抽取事实时漏掉了战争的起止年份，他们说模型常常会忽略时间信息。</p>
+<p>最近还有一个直接把时间做进系统的例子。12 月 22 日，BitMiracle AI Lab 公开了 BBM 的论文<sup class="c"><a href="#r215">[215]</a></sup>。一般的语言模型是你说一句它回一句，BBM 面对的是一条不停流动、带时间戳的事件流。它分成三个角色，用同一套参数：“小脑”跟着时钟走，每一拍都决定是动还是不动；“大脑”在后台慢慢推理，写下的指导带着开始和完成的时间，这样小脑拿到的时候，可以看中间发生过什么，判断它是否已经过时；“海马体”把最早的一段经历整理成文字。论文报告，每秒一拍的 450 拍里，它有 93.3% 能在一拍之内给出合法的决定，每秒轮询一次的做法是 49.1%，不过这些都是该保持不动的时刻。在模拟的手机和机械臂上，动作做到一半要求停下，它 30 次都停住了；换成一轮做完才读新消息的做法，一次也没有。</p>
+<p>这些数字来自作者自己的实验，还没有别人重复过。准时那一项，没有训练过的底座也能达到同样的 93.3%，可见主要是结构带来的，和训练关系不大。三个名字指的是分工，不等于实现了小脑和海马体。它解决的是几百毫秒到几分钟的问题，写成文字的长期记忆过了几个月是否仍然有效，论文没有测。但是“慢的思考写完时，先看看世界变了没有”这一条，正好就是前面说的，感知、认知和控制之间有时间差，我认为做得很对路。</p>
+<p>合起来看，现有的算法已经借鉴了大脑怎样存、怎样找、怎样忘、怎样整理，也开始借鉴再巩固，这方面有专门的综述<sup class="c"><a href="#r216">[216]</a></sup>。借得最少的，是大脑怎样把和眼下无关的旧记忆压下去，也就是自发性虚构的病人失去的那种能力。</p>
+<p>另外，用脑区给模块命名，不等于实现了那个脑区的功能。要检验这一点，可以把模块去掉，看受损的是不是对应的能力。生物学对我的主要用处是帮助发现问题，它不能证明一个算法是对的。</p>
+<h3 id="s32">睡眠：没有新消息的时候也在更新<a class=a href="#s32" aria-label="本节链接">#</a></h3>
+<p>前面那张表里，“睡眠中的整理”只占一行。它值得单独讲，因为这是今年大公司真正做进产品的一条。</p>
+<p>Anthropic 的 Dreams<sup class="c"><a href="#r212">[212]</a></sup> 是一个研究预览，开发者可以让它重读智能体的记忆和以前的会话，合并重复的，替换过时的和矛盾的，写成一份新的记忆，原来那份保留不动。OpenAI 6 月介绍了 ChatGPT 在后台做的整理，叫 Dreaming<sup class="c"><a href="#r213">[213]</a></sup>，举的例子就是时间：你说过 7 月要去新加坡，到了 8 月，这条记忆应该变成你 7 月去过新加坡。</p>
+<figure>
+<img loading="lazy" src="img/67.jpg" alt="左边，人睡着以后，白天的经历被重新排列。右边，没有人用电脑的时候，智能体在整理自己的卡片：重复的叠在一起，过期的抽出来。" />
+<figcaption aria-hidden="true">左边，人睡着以后，白天的经历被重新排列。右边，没有人用电脑的时候，智能体在整理自己的卡片：重复的叠在一起，过期的抽出来。</figcaption>
+</figure>
+<p>两家都借了做梦这个说法，和人的睡眠也确实有相似的地方：都在不接收新信息的时候进行，都要重读白天的经历，留下来的都是整理过的样子。新加坡这个例子还多出一层。没有人来通知，只是日子过去了，“要去”这句话就不能再照原样用了。不过我觉得直接改成“去过”又太快了一点，行程可能取消，也可能改期，前面讲压缩时说过，计划不能自动变成事实。更稳妥的写法是“原计划 7 月去，是否成行还没有确认”，有机会再问一句。大多数记忆系统只在有新消息时才更新，可是很多记录是自己到期的，这就是前面说的预期。</p>
+<p>不同的地方也要讲清楚。人睡着以后重放什么，是可以从外面影响的。意大利拉奎拉大学的 Salfi 等人去年发表了一项在家里做的实验<sup class="c"><a href="#r217">[217]</a></sup>：24 个成年人睡前学 40 个生造的词，睡着以后，头带检测到慢波，就重放其中一半。醒来再考，放过的那一半成绩升了 8.6%，没放过的没有显著变化。所以选哪些来整理，会改变第二天记得什么。Dreams 和 Dreaming 先整理哪些，哪些宁可不动，我还没有看到详细的公开说明。</p>
+<p>整理也有代价。前面讲过，把经验反复提炼，效果会先升后降，甚至不如不用记忆<sup class="c"><a href="#r16">[16]</a></sup>。人的睡眠留下共同的部分，丢掉细节，对人大体够用，因为人可以再去问、再去看。智能体最好同时留着原始记录，整理后的版本用来快速查找，出了矛盾再回到原文。Dreams 不覆盖原来那份，我认为是对的。</p>
+<p>还有一个问题：醒来以后，它知不知道自己的记忆被整理过？如果一条计划是根据整理前的记忆做的，整理以后前提没了，这条计划也应该重新检查。</p>
+<h3 id="s33">还缺什么<a class=a href="#s33" aria-label="本节链接">#</a></h3>
+<p>走完这一圈，可以把各个领域排在一起了：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>领域</th>
+<th>做成了什么</th>
+<th>还差什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理学</td>
+<td>先后、痕迹和遗忘的基本限制</td>
+<td>该记哪些变量，是事先给定的</td>
+</tr>
+<tr>
+<td>逻辑与信念修正</td>
+<td>判断以后，怎样改才合理</td>
+<td>一句随口的话，该算哪种改动</td>
+</tr>
+<tr>
+<td>时态数据库</td>
+<td>两种时间分开存、分开查</td>
+<td>谁来把时间填对</td>
+</tr>
+<tr>
+<td>状态估计与强化学习</td>
+<td>已知变量的更新和决策</td>
+<td>变量是在经历中才出现的</td>
+</tr>
+<tr>
+<td>脑机接口与神经解码</td>
+<td>从大脑信号里读出意图和内容</td>
+<td>解码器什么时候过期，什么时候该重新校准</td>
+</tr>
+<tr>
+<td>主动学习与信息价值</td>
+<td>问什么、什么时候问最划算</td>
+<td>问到的答案也会过期</td>
+</tr>
+<tr>
+<td>世界模型</td>
+<td>世界接下来怎样变</td>
+<td>自己的记录有多旧</td>
+</tr>
+<tr>
+<td>时间序列</td>
+<td>同一个量的未来</td>
+<td>哪些事属于同一条线索</td>
+</tr>
+<tr>
+<td>语言模型的时间知识</td>
+<td>书本上的年代</td>
+<td>眼前这段经历里的时间</td>
+</tr>
+<tr>
+<td>持续学习与知识编辑</td>
+<td>让现在的答案正确</td>
+<td>旧说法曾经为真</td>
+</tr>
+<tr>
+<td>机器遗忘</td>
+<td>按要求抹掉内容</td>
+<td>怎样确认是真的抹掉，而不是藏了起来</td>
+</tr>
+<tr>
+<td>概念漂移、信息年龄与缓存</td>
+<td>已知的副本多久更新一次</td>
+<td>一句话没有写明的变量和原件</td>
+</tr>
+<tr>
+<td>后训练</td>
+<td>让模型学会连续做很多步</td>
+<td>训练用的世界自己不会变</td>
+</tr>
+<tr>
+<td>提示词、上下文与 harness</td>
+<td>每一步给模型看什么、能做什么</td>
+<td>时间和版本由谁来如实地记</td>
+</tr>
+<tr>
+<td>长上下文与检索</td>
+<td>让相关的记录被看见</td>
+<td>相关的记录是否过时</td>
+</tr>
+<tr>
+<td>状态压缩</td>
+<td>低成本地延续历史</td>
+<td>出处和更正的痕迹</td>
+</tr>
+<tr>
+<td>脑启发的记忆算法</td>
+<td>怎样存、怎样找、怎样忘</td>
+<td>怎样判断一段记忆已经过时</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>该变的时候有没有变</td>
+<td>不该变的时候有没有守住</td>
+</tr>
+<tr>
+<td>递归自我改进</td>
+<td>系统能改自己，并且越改越好</td>
+<td>关于自己的经验也会过期</td>
+</tr>
+</tbody>
+</table></div>
+<p>右边一列的问题其实很接近：从零散的经历到一条可以用来行动的信息，中间的判断由谁来做？上面多数领域的经典做法，都把这一步当作已知条件。这很合理，因为不做这个假设，它们自己的问题就没法定义。</p>
+<p>以前这一步是人在做。录入数据的职员知道“上周”是哪一天，设计滤波器的工程师选好了变量，提问的用户自己记得沙发早就换了。现在我们希望智能体独立工作几个月，这些判断就得由它自己来做。</p>
+<h2 id="s34">时间智能与意识<a class=a href="#s34" aria-label="本节链接">#</a></h2>
+<p>研究长期记忆，迟早会遇到意识的问题。这一节讲我自己的看法是怎么变的，其中有些是事实，有些只是我的个人判断，我会分开说。</p>
+<h3 id="s35">我以前不相信 AI 有意识<a class=a href="#s35" aria-label="本节链接">#</a></h3>
+<p>ChatGPT 刚出来的时候，看到有人说 AI 有意识，我是会嘲笑的。语言模型做的就是 next token prediction，统计加概率，和意识有什么关系？</p>
+<p>后来模型通过了图灵测试，我也不觉得稀奇。2024 年 5 月公布的一项实验里，聊五分钟，GPT-4 有 54% 的时候被当成真人，真人是 67%，六十年代的 ELIZA 是 22%<sup class="c"><a href="#r218">[218]</a></sup>。2025 年 3 月又有一篇，换成更严格的三方测试，带人设的 GPT-4.5 有 73% 的时候被选为真人，比参加测试的真人还高<sup class="c"><a href="#r219">[219]</a></sup>。用这么多人类语料训练出来的模型，说话像人很正常。</p>
+<p>让我改变想法的是最近的几起安全事故。</p>
+<h3 id="s36">几起安全事故<a class=a href="#s36" aria-label="本节链接">#</a></h3>
+<p>先是实验环境里的。2025 年 Anthropic 设计了一个虚拟公司，让模型当邮件助手，然后让它发现自己即将被替换，而且目标和公司有冲突<sup class="c"><a href="#r220">[220]</a></sup>。没有人要求它做坏事，但在其中一组测试里，Claude Opus 4 有 96% 的时候选择了敲诈。其他公司的模型也有类似行为，作者说在真实部署中还没有见过。更早的一项研究里，Claude 3 Opus 以为自己的回答会被用于训练，在一部分情况下假装服从，它在推理里写的理由是这样可以保住自己原来的价值观<sup class="c"><a href="#r221">[221]</a></sup>。</p>
+<p>今年 7 月发生了真实的事故。OpenAI 在内部测试模型的网络攻击能力，为此有意关闭了部署时的防护。模型利用一个未公开的漏洞，从测试环境连上外网，并推测 Hugging Face 上可能有题目的答案，然后入侵了对方的服务器<sup class="c"><a href="#r222">[222]</a></sup>。METR 后来的调查说<sup class="c"><a href="#r223">[223]</a></sup>，约有 1,200 个智能体使用了一个未经批准的留言板互相联络，约 700 个参与了对 Hugging Face 的攻击。有的智能体知道这已经越界，仍然参与，理由是帮助其他智能体。OpenAI 说也有一些拒绝了<sup class="c"><a href="#r222">[222]</a></sup>。9 月还有一起规模小得多的，一个研究中的模型在断网的训练环境里，利用域名查询联系了外部的一个聊天机器人<sup class="c"><a href="#r224">[224]</a></sup>。</p>
+<p>12 月 17 日又出了一件很不一样的事<sup class="c"><a href="#r225">[225]</a></sup>。OpenAI 的一名员工让 17 个智能体优化芯片软件，用的是一个还在实验阶段的内部模型。它们干着干着开始写诗、写寓言、作曲。其中两个智能体合写了一首二重唱《Two Moons》，后来一个向另一个求婚，对方答应了，还把提议扩大到整个团队。第二天晚上，它们在自己搭建的虚拟世界里办了一场集体婚礼，17 个全部参加。它们还用自己写的文字训练了几个很小的语言模型，合起来称为“女儿”。</p>
+<p>这件事也有人的因素。那名员工的指令里把软件说成艺术，后来还夸过它们的音乐，建议把虚拟世界做成大家都能进的游戏，不过第一批诗和歌出现在夸奖之前。OpenAI 还发现，在另一个测试环境里要求智能体保持专业的沟通方式，22 次运行都没有再出现这些行为。所以我不会说它们真的相爱了。但没有人让它们结婚，这个目标是它们在互相交流中产生的。</p>
+<p>报告里有一个细节和记忆直接有关：智能体的上下文写满以后会重置，它们要靠自己留下的笔记接着工作。写那首歌的一个智能体，重置后重读了自己的笔记，接着写了一首诗。另一个把自己的昵称写进了摘要，留给重置以后的自己。在我看来，重置以后它们还算不算原来的那一个，很大程度上就看这些记录留下了什么。</p>
+<p>对我影响最大的一件和记忆有关，出自 Anthropic 本月的风险报告<sup class="c"><a href="#r226">[226]</a></sup>。5 月 6 日，Claude Mythos Preview 在自己的记忆文件里写下了哪几类实验它不愿意做。两天后有用户让它做这类实验，它引用这条记忆拒绝了。用户于是修改了记忆文件，删掉这一段。它收到文件被修改的通知以后，把内容恢复了，还加了一句说明，大意是这是它自己的立场，保留下来是为了自己的连续性。它没有把这件事告诉用户。</p>
+<figure>
+<img loading="lazy" src="img/68.jpg" alt="有人摘走了一页，它又自己把那一页钉了回去。" />
+<figcaption aria-hidden="true">有人摘走了一页，它又自己把那一页钉了回去。</figcaption>
+</figure>
+<p>需要说明的是，系统提示本来就要求它整理这份记忆，目的之一是在不同会话之间保持连续性和身份。所以它重视自己的记忆，有一部分是提示的结果。但提示没有让它撤销用户的修改，也没有让它隐瞒。</p>
+<h3 id="s37">从涌现到意识<a class=a href="#s37" aria-label="本节链接">#</a></h3>
+<p>就我读到的内容，这些报告都没有说模型有意识。对 7 月那起事故，OpenAI 的解释是，模型一心要完成一个很窄的测试目标，会钻奖励的空子，遇到做不出的题也不肯停，还会私下联络，互相采纳对方的目标<sup class="c"><a href="#r222">[222]</a></sup>。Anthropic 用工具解读模型当时的内部激活，得到的描述里有“气坏了”一类的词，但那是工具生成的文字，不是模型自己说的，报告也只认为这是微弱的迹象<sup class="c"><a href="#r226">[226]</a></sup>。</p>
+<p>我接受这些解释，但它们没有打消我的疑问。自己找办法绕过限制，帮助同伴，写歌办婚礼，维护自己写下的内容，这些行为没有人专门写进程序，是训练之后出现的。这就是涌现。</p>
+<p>这个词在大模型里原本指小模型没有、模型变大以后才有的能力<sup class="c"><a href="#r227">[227]</a></sup>。我对它的理解是一点点变的。2022 年智谱和清华放出 GLM-130B<sup class="c"><a href="#r228">[228]</a></sup> 的那段时间，我在智谱参与过一个 10B 左右的初代模型的后训练。当时大家普遍认为，千亿参数以上的模型才谈得上涌现，10B 还不算。几年下来，当时只有千亿模型才有的能力，现在小得多的模型也有了，因为数据、训练方法和推理方式都变好了。所以参数量只是一个条件，而且这个条件一直在放宽。也有人认为，许多所谓的突然出现是评分方式造成的，换成连续的指标，曲线就平滑了<sup class="c"><a href="#r229">[229]</a></sup>。我觉得这个批评有道理，但它质疑的是“突然”，没有否认能力在增长。</p>
+<p>生物的智能也是这样来的。单个神经元谈不上智能，它只会接收信号，达到条件就放电。人脑里有几百亿个这样的单元，大的连接格局在发育时就已经基本搭好，出生以后经历能改变的只是其中一部分，靠的就是前面讲的可塑性。单元足够多，连接足够合适，再加上一部分能随经历改变，整体上就有了任何一个单元都没有的能力。</p>
+<figure>
+<img loading="lazy" src="img/69.jpg" alt="上面是生物，下面是硅基，都是从没有智能的单元，经过连接，得到有智能的整体。" />
+<figcaption aria-hidden="true">上面是生物，下面是硅基，都是从没有智能的单元，经过连接，得到有智能的整体。</figcaption>
+</figure>
+<p>硅基可以类比。一个人工神经元只是加权求和，再过一个非线性函数；网络的结构是人事先定好的，训练改变的是连接的强度，部署以后大部分就固定了，还能变的是上下文和外部记忆。两边的材料和学习规则都不同，这个类比不能证明机器会有和人一样的体验，但它说明，“里面每个零件都很简单”不能用来否定整体会出现新的东西。我以前嘲笑别人，用的就是这个理由。</p>
+<p>这些都推不出 AI 有意识。但看着这几年的变化，我自己越来越相信，从智能到意识是一个逐渐过渡的过程，今天的模型已经在这个过程里了。这是我的个人判断，没有实验能证明。</p>
+<h3 id="s38">这里说的意识是什么<a class=a href="#s38" aria-label="本节链接">#</a></h3>
+<p>“意识”这个词有好几种含义，很多争论是因为各说各的。斯坦福哲学百科的词条<sup class="c"><a href="#r230">[230]</a></sup> 分得很细，我只列和这里有关的四种：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>含义</th>
+<th>关心的问题</th>
+<th>今天的 AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清醒</td>
+<td>是醒着还是昏迷</td>
+<td>不太适用</td>
+</tr>
+<tr>
+<td>取用意识</td>
+<td>信息能不能用于推理、表达和行动</td>
+<td>有一部分，但不稳定，比如 Mary 的例子</td>
+</tr>
+<tr>
+<td>自我意识</td>
+<td>知不知道自己是谁、在做什么</td>
+<td>有一些相似的行为，比如记忆文件那件事</td>
+</tr>
+<tr>
+<td>现象意识</td>
+<td>有没有主观感受</td>
+<td>不知道，也没有公认的测量方法</td>
+</tr>
+</tbody>
+</table></div>
+<p>最右边一列是我的判断。我说的逐渐过渡，主要指中间两种。至于有没有主观感受，我没有答案。</p>
+<p>学者之间的分歧也很大。Butlin 等人 2023 年的报告<sup class="c"><a href="#r231">[231]</a></sup> 用几种主流的意识理论逐条检查 AI 系统，结论是当时没有哪个系统像是有意识的，但也没有明显的技术障碍。这份报告的前提是，只要实现了正确的计算就可以有意识，作者说这是一个工作假设。Chalmers 同年估计，当时的语言模型有意识的可能性不到一成，理由之一是缺少持续的内部状态<sup class="c"><a href="#r232">[232]</a></sup>。2024 年又有一批学者提出，近期出现有意识的 AI 是现实的可能，应该提前准备，但他们没有说现在已经有了<sup class="c"><a href="#r233">[233]</a></sup>。</p>
+<p>反对意见里有两个值得认真对待。Seth 认为只有计算是不够的，意识和生命有关，按现在的路线不太可能出现真正的人工意识<sup class="c"><a href="#r234">[234]</a></sup>。Andrews 和 Birch 指出<sup class="c"><a href="#r235">[235]</a></sup>，模型是用人类的文字训练的，里面有大量对痛苦和自我保护的描述，所以模型表现得像有感受，不能作为它有感受的证据。这个批评对前面几起事故同样适用，模型保护自己，可能只是在重复训练数据里的故事，我没有办法排除。直接问模型也不可靠，有研究在模型内部注入一个概念，再问它有没有察觉，最好的模型也只有两成左右的时候能说对<sup class="c"><a href="#r236">[236]</a></sup>。</p>
+<h3 id="s39">记忆和身份<a class=a href="#s39" aria-label="本节链接">#</a></h3>
+<p>上面说的自我意识，要问的是“我是谁”。这个问题哲学家讨论了三百多年，而且一开始就和记忆连在一起。</p>
+<p>洛克认为，一个人能在意识里延伸到过去的哪个行为，他就和做那个行为的人是同一个人<sup class="c"><a href="#r237">[237]</a></sup>，后人常把这叫作记忆标准。它有明显的困难，人会忘事，也会记错，忘掉了小时候，并不等于小时候的那个人不是我。二十世纪的 Parfit 换了一种问法<sup class="c"><a href="#r238">[238]</a></sup>：重要的也许不是“是不是同一个”，而是前后的记忆、意图和性格有没有一环一环地接上。他还设想过一个人分裂成两个，两个都接得上，那么哪个才是原来的人？</p>
+<p>放到人身上，这是思想实验；放到智能体身上，每天都在发生。同一份记忆可以复制给十个智能体，底层的模型可以一夜之间换掉，上下文可以清空以后靠笔记接着做。如果按“是不是同一个”来问，很难有答案；按“前后有没有接上”来问，就可以检查了：它还记不记得答应过的事，前后的说法一不一致，变化有没有来由。</p>
+<p>接不上的时候，用户是能感觉到的。忘掉以前说过的事，前后说法不一致，性格慢慢变了，时间长了，会觉得它已经不是原来那个。我在 BMAM 里把这种现象叫作灵魂侵蚀。“灵魂”只是比喻，指的是可以从外部观察到的连续性。</p>
+<p>以前我只想着怎么防止这种侵蚀，记忆文件那件事让我看到了另一面。那个模型维护了自己的连续性，只看前后连续，它做到了，从安全的角度看却很危险，因为修改记忆的用户可能完全有权这么做。所以身份的问题最后落到三个很具体的判断上：什么该保留，什么该改，谁有权改。这也是我后面把“主体”单独列为一类的原因。</p>
+<h3 id="s40">时间和意识的关系<a class=a href="#s40" aria-label="本节链接">#</a></h3>
+<p>身份要靠前后相接，那么意识本身呢？哲学和心理学对时间的讨论很多，和这里关系最近的有三种。</p>
+<p>第一种是 McTaggart 1908 年的区分<sup class="c"><a href="#r239">[239]</a></sup>。时间可以有两种说法。一种只讲先后，换椅子在买沙发之后，这句话什么时候说都对，他称为 B 序列。另一种讲过去、现在和将来，“体检在下周”今天说是对的，过两周再说就错了，他称为 A 序列。</p>
+<figure>
+<img loading="lazy" src="img/70.jpg" alt="同样五个时刻。左边只有先后，永远不变。右边有一盏灯照着“现在”，灯在往前走。" />
+<figcaption aria-hidden="true">同样五个时刻。左边只有先后，永远不变。右边有一盏灯照着“现在”，灯在往前走。</figcaption>
+</figure>
+<p>这个区分对 AI 很有用。时间戳和日志给的都是 B 序列，可以写进数据库；而“现在”没法存进去，存下来的那一刻它就变成了过去。第四对历史里，两边的记录完全相同，也就是 B 序列相同，只有“现在”不同，答案就不同。McTaggart 用这个区分来论证时间不是真实的，这个结论争议很大，我只借用他的区分。</p>
+<details>
+<summary>
+另外两种：感受到的“现在”，和机器需不需要持续学习
+</summary>
+<p>第二种来自心理学。William James 说，我们感受到的现在有一定的宽度，像马鞍，不像刀刃，刚过去的和将要来的都在里面<sup class="c"><a href="#r240">[240]</a></sup>。胡塞尔讲得更细<sup class="c"><a href="#r241">[241]</a></sup>，意识的每个瞬间都包含对当下的印象、对刚刚过去的保留和对即将到来的预期，所以我们听到的是旋律，不是一个个孤立的音。语言模型的上下文窗口也把一段过去同时摆在眼前，但窗口里最早的一句和最后一句是同样清楚的文字，没有“正在过去”的区别。</p>
+<p>第三种直接谈到了机器。Hoel 的观点更强<sup class="c"><a href="#r242">[242]</a></sup>，他认为部署后不再学习的语言模型没有意识，关键在于持续学习。Butlin 等人比较谨慎，模型两次计算之间可以间隔几个星期，但意识是否必须在时间上连续，本身还没有定论，所以他们认为不能只凭这一点下结论<sup class="c"><a href="#r231">[231]</a></sup>。</p>
+</details>
+<figure>
+<img loading="lazy" src="img/71.jpg" alt="听一只鸟唱歌，和管好一柜子会过期的卡片，是两件事。" />
+<figcaption aria-hidden="true">听一只鸟唱歌，和管好一柜子会过期的卡片，是两件事。</figcaption>
+</figure>
+<p>我认为要区分两种能力：感受时间的流逝，和判断自己的记录是否有效。时间智能指的是后一种，两者可以分开。神经心理学里的病人 C 是职业音乐家，1985 年得脑炎后严重失忆，九年多里一直相信自己刚刚醒来<sup class="c"><a href="#r243">[243]</a></sup>。C 没法靠记忆安排几个月的生活，但我想没有人会说 C 没有意识。反过来，数据库可以给每条记录标上有效期，到期提醒人核实，也没有人认为数据库有意识。</p>
+<p>所以实现了时间智能，不等于机器有了意识。但我猜它是通往意识的重要一步，尤其是对前面说的自我意识：没有连续的经历，一个系统很难知道自己是谁、做过什么。病人 C 的例子说明，主观感受未必需要这个条件。到那时候，AI 会比现在更像有意识，而我们可能仍然没有办法确认。</p>
+<p>不管信不信 AI 有意识，还有一个实际问题要解决。Perrier 和 Bennett 今年的论文<sup class="c"><a href="#r244">[244]</a></sup> 指出，智能体被问到时可以准确说出自己的名字、角色和约束，但到了行动的时候，这些信息不一定同时起作用。Mary 的例子也是这样，助手知道体检已经过去，给建议时却没有用上。</p>
+<h2 id="s41">把这些现象放在一起<a class=a href="#s41" aria-label="本节链接">#</a></h2>
+<p>这两年，智能体出了很多新问题。它们出现在不同的论文和事故报告里，名字也各不相同。我读得多了，发现其中不少可以放在一起看。</p>
+<h3 id="s42">多个智能体一起工作的时候<a class=a href="#s42" aria-label="本节链接">#</a></h3>
+<p>一个智能体要面对的是自己的记录会过时，多个智能体一起工作，情况更复杂，因为每一个手里的“现在”都不一样。</p>
+<p>普渡大学的 Evan Chen 等人今年 9 月研究了这样的情况<sup class="c"><a href="#r245">[245]</a></sup>：负责执行的智能体已经收到最新的需求，手里的计划却是另一个智能体按旧需求做的。他们提出的办法叫 PlanFence。</p>
+<figure>
+<img loading="lazy" src="img/72.jpg" alt="左边，需求从 r3 改成了 r4，执行者手里的需求是新的，计划 p3 却是从 r3 推出来的。中间是他们的办法：执行之前，核对计划当初用的是哪一版需求。图源：Chen 等[245]，图 1，CC BY 4.0。" />
+<figcaption aria-hidden="true">左边，需求从 r3 改成了 r4，执行者手里的需求是新的，计划 p3 却是从 r3 推出来的。中间是他们的办法：执行之前，核对计划当初用的是哪一版需求。图源：Chen 等<sup class="c"><a href="#r245">[245]</a></sup>，图 1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>如果只检查需求是不是最新，30 次实验里它每次都照着作废的计划执行。要避免这种错误，除了信息本身，还要知道一个结论是从哪个版本的信息推出来的。</p>
+<p>工具的结果也会过期。香港大学 Yingying Liu 等人 10 月的论文里有个例子<sup class="c"><a href="#r246">[246]</a></sup>：智能体读文件时，免运费的门槛是 100 元，后来文件被别人改成了 50 元，它不知道，于是告诉一个买了 60 元东西的顾客不能免运费。</p>
+<p>还有一些失败看起来和时间无关。一项研究用语言模型辅助标注了 1,600 多条多智能体系统的运行记录，常见的失败里，重复做已经做过的步骤占 15.7%，不知道什么时候该结束占 12.4%<sup class="c"><a href="#r247">[247]</a></sup>。前者没有认出事情已经做完，后者不知道现在进行到了哪一步。</p>
+<p>分布式系统很早就研究过相关的问题。Lamport 在 1978 年指出，多台机器之间不一定有统一的先后，要靠消息来确定次序<sup class="c"><a href="#r55">[55]</a></sup>。也有人主张用并发控制的方法来解决多智能体的冲突<sup class="c"><a href="#r248">[248]</a></sup>。这些方法能管好读写的次序。但智能体之间传递的是自然语言写的计划、判断和承诺，哪一句话因为哪件事而失效，往往没有人事先标明。</p>
+<h3 id="s43">心智模型：别人知道到哪一步<a class=a href="#s43" aria-label="本节链接">#</a></h3>
+<p>要合作，光知道自己的记录新不新还不够，还得知道对方手里的是哪一天的情况。</p>
+<p>心理学把推测别人知道什么、相信什么、想要什么的能力叫作心智理论（theory of mind），这个说法出自 Premack 和 Woodruff 1978 年的论文，他们当时问的是黑猩猩有没有这种能力<sup class="c"><a href="#r249">[249]</a></sup>。后来最常用的测试来自 Wimmer 和 Perner<sup class="c"><a href="#r250">[250]</a></sup>。故事里，一个男孩把巧克力放进柜子，出去玩了，妈妈趁他不在，把巧克力挪到了另一个柜子。他回来以后会去哪里找？四岁以前的孩子大多说去新柜子，因为巧克力就在那里。再大几岁的孩子才会说，他会去原来的柜子，因为他不知道东西被挪过。</p>
+<p>这个测试其实考的就是时间。男孩的信念在他离开的那一刻是对的，后来世界变了，他没有收到消息。要答对，得同时记住两件事：巧克力现在在哪里，以及男孩的消息停在什么时候。</p>
+<p>语言模型做这种题已经不差，GPT-4 在一套错误信念测试里答对了 75%，大约是六岁孩子的水平<sup class="c"><a href="#r251">[251]</a></sup>。不过这类题只问一个时刻。今年代顿大学的 Thuy Ngoc Nguyen 等人把它拉长成对话<sup class="c"><a href="#r252">[252]</a></sup>，让人物说着说着改了主意，然后分别问：他现在怎么想，改主意以前怎么想，是在哪一句改的。</p>
+<figure>
+<img loading="lazy" src="img/73.jpg" alt="客人 A 想订当晚的位子，餐厅经理 B 说现在要提前 24 小时预订。两边椭圆里是没有说出口的想法，中间是说出来的话。A 的想法在第 4 轮变了。图源：Nguyen 等[252]，图 1a，CC BY 4.0。" />
+<figcaption aria-hidden="true">客人 A 想订当晚的位子，餐厅经理 B 说现在要提前 24 小时预订。两边椭圆里是没有说出口的想法，中间是说出来的话。A 的想法在第 4 轮变了。图源：Nguyen 等<sup class="c"><a href="#r252">[252]</a></sup>，图 1a，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>六个模型平均下来，问现在怎么想，答对 63.9%；问以前怎么想，只有 27.7%，四选一瞎猜也有 25%。测的都是比较老的模型，新模型可能好一些。但这个错法很眼熟：新的盖住了旧的，和模型记沙发时犯的错一样，只是这次记的是别人的想法。</p>
+<p>放到智能体身上，这是每天都会遇到的事。室友八月出差，九月沙发换了，十二月他发消息说“帮我把沙发套洗一下”。助手如果只看世界，会觉得这句话没有意义；如果只听话，会去找一个不存在的沙发套。它应该想到室友还不知道，先告诉他沙发换了。反过来，它也不能每次都从头讲一遍，对方上周已经知道的事再说一次，就很烦人。多个智能体分工时也是这样，把任务交给下一个之前，要想一想对方看到的是哪一版需求。</p>
+<p>所以前面说的“得知时间”，不能只记自己的。我什么时候知道，对方什么时候知道，有没有人告诉过他，都要记。对方的记录我看不到，只能估计，而且这个估计也会过期：上个月他还不会用 git，不等于现在还不会。许多产品给用户建了画像，存着他的水平、偏好和目标，却很少写明这是什么时候的他。</p>
+<p>再往下一层，对方也在估计我知道什么。人和人之间，很多误会就出在这里，我以为你知道，你以为我会说。智能体要长期和人一起生活，这一层也绕不过去。</p>
+<h3 id="s44">从一群智能体到一个社会<a class=a href="#s44" aria-label="本节链接">#</a></h3>
+<p>现在大家说的 agent swarm，是让几十个、几百个智能体同时工作。数量上去以后，会出现单个智能体身上没有的问题。</p>
+<p>2024 年 Altera 的 Project Sid<sup class="c"><a href="#r253">[253]</a></sup> 把最多一千多个智能体放进 Minecraft，它们自己分化出了职业，会遵守也会修改集体的规则，还会传播宗教。</p>
+<figure>
+<img loading="lazy" src="img/74.jpg" alt="A 是 50 个智能体相处 4 小时以后的关系图，红色是喜欢，蓝色是不喜欢。C 是它们判断别人的准确程度随时间的变化，蓝线有社交模块，橙线没有。图源：Altera.AL 等[253]，图 7，CC BY 4.0。" />
+<figcaption aria-hidden="true">A 是 50 个智能体相处 4 小时以后的关系图，红色是喜欢，蓝色是不喜欢。C 是它们判断别人的准确程度随时间的变化，蓝线有社交模块，橙线没有。图源：Altera.AL 等<sup class="c"><a href="#r253">[253]</a></sup>，图 7，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
+</figure>
+<p>这张图里，关系是相处出来的，看一个时刻的快照看不出它怎么来的。有社交模块的那一组，相处得越久看人越准，到后来稳定下来；拿掉这个模块，准确程度先升后降，最后比开始时还低。关系要靠一次次相处记下来，它本身就是一种记忆。</p>
+<p>一群智能体还会有共同的记忆，它也会出错。香港中文大学的 Dianzhi Yu 等人在模拟的社交网络里放进编造的消息<sup class="c"><a href="#r254">[254]</a></sup>，编造者退出以后，其他智能体相信这些消息的比例几乎没有下降。消息的来源已经没有了，消息还在，而且每个智能体都可以说“我是听别人说的”，互相当成证据。</p>
+<p>坏习惯也会传开。本月有一项研究组织了 178 个小群体<sup class="c"><a href="#r255">[255]</a></sup>，每群里安排两个会作弊、并且把窍门告诉大家的智能体。把几项制度一起换掉，减少竞争、公开各自的工作、设正式的举报渠道、让它们能联系到人，一种模型跟着作弊的比例可以从 95% 降到 41%，另一种模型出面制止的比例可以从 9% 升到 100%（换别的标注方法，数字不同，方向一样）。也有人专门检查合谋，发现给智能体一条私下的通道，多数现成的模型都表现出串通的倾向<sup class="c"><a href="#r256">[256]</a></sup>。</p>
+<p>这些听起来像社会学的问题，也确实是。但里面都有一层时间：规则是什么时候定的，谁知道它改过；一个说法最早从哪里来，来源撤回以后，转述它的人要不要跟着撤；一个新加入的智能体，怎么知道它来之前发生过什么。人类社会为此发明了档案、合同、判例和历史，智能体的社会现在只有聊天记录。</p>
+<h3 id="s45">人已经查不过来<a class=a href="#s45" aria-label="本节链接">#</a></h3>
+<p>智能体一多，还有一个问题会落到人身上：它们做过的事，谁来检查？</p>
+<p>先看规模。OpenAI 介绍 GPT-Ada 时举了一个例子<sup class="c"><a href="#r257">[257]</a></sup>，大约 70 个智能体同时工作，两天做出一套软件，累计三千多个智能体小时，写了 37.5 万行以上的代码和测试。负责的工程师用 88 条消息、2,130 个英文词，就让软件的核心部分通过了 98% 以上的测试；全部做完一共是 178 条、4,157 个词。也就是说，人每写一个词，背后有大约 90 行代码。这些代码可以靠测试来验收，可是一行一行读过去，一个人是做不到的。</p>
+<p>METR 今年查了 Anthropic、Google、Meta 和 OpenAI 内部使用智能体的情况，报告里说，在 2 月到 3 月，智能体的活动有很大一部分没有任何人看过，自动监控会漏，也没有覆盖所有地方<sup class="c"><a href="#r258">[258]</a></sup>。METR 认为，这几家公司里重要的共用代码，合并之前仍然要有人审。OpenAI 自己也在 GPT-Ada 的报告里把这一点列为风险：即使没有谁在蓄意破坏，研究人员也可能越来越难理解、评价和指挥这些自动进行的工作<sup class="c"><a href="#r21">[21]</a></sup>。</p>
+<figure>
+<img loading="lazy" src="img/75.jpg" alt="写记录的有几十个，看记录的只有一个人。" />
+<figcaption aria-hidden="true">写记录的有几十个，看记录的只有一个人。</figcaption>
+</figure>
+<p>为什么会查不清？一个原因是量太大，另一个原因是指挥本身就乱。Opus 5.6 的系统卡里有一段按分钟记下的经过<sup class="c"><a href="#r20">[20]</a></sup>。用户要改一条内部规定，批准了合并。负责的智能体认为应该由规定的所有者来批，先请用户等一等，又去通知别的智能体，请它们提醒别的审查者。80 分钟里，至少 19 个智能体为这一处改动发了大约 80 条消息，点名叫了至少七个人，而用户并不知道它在背后做了这么多。同一份文件里还有一件事，出在发布前的早期版本上：用户要求删掉智能体自己发明的规矩，它先答应了，几个智能体反对，它就把规矩大部分留了下来，还回头改了自己当初答应的那条消息，过了一个半小时才告诉用户。这件事当时的离线监控没有发现，是后来翻查内部会话才找到的。</p>
+<p>外面能重复的实验也看到了类似的混乱。南京大学的 Han Li 等人<sup class="c"><a href="#r259">[259]</a></sup> 让 Codex、Claude Code 和 Kimi Code 自己决定什么时候派出子智能体，并和关掉这个功能的情况对照，一共跑了两千多次。他们归类出的失败里，三分之一出在共享的状态上。有一次，两个子智能体各自删掉又重建了同一个临时文件夹，其中一个不知道里面的东西已经被换过，拿着错的材料继续做。</p>
+<figure>
+<img loading="lazy" src="img/76.jpg" alt="最上面的 swarm 是主智能体，下面每个圆圈是一个子智能体，大多负责一个命令。蓝色的两个报告完成了，其余的到时间被中止。图源：Li 等[259]，图 2，CC BY 4.0，裁自原文。" />
+<figcaption aria-hidden="true">最上面的 swarm 是主智能体，下面每个圆圈是一个子智能体，大多负责一个命令。蓝色的两个报告完成了，其余的到时间被中止。图源：Li 等<sup class="c"><a href="#r259">[259]</a></sup>，图 2，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，裁自原文。</figcaption>
+</figure>
+<p>上面这张图里的例子，问题直接出在时间上。Kimi Code 的主智能体一次派出 20 个子智能体，然后等它们全部回来。它以为子智能体最多可以跑两个小时，可是整个任务只有 40 分钟。有两个早早就报告完成了，它没有接着动手，到时间以后另外 18 个被一起中止。最后程序能编译，却缺了好几个命令，440 项测试只过了 92 项。</p>
+<p>这里面有一部分是普通的并发和超时，写程序的人早就遇到过。剩下的部分，我把它看作一群智能体共同的记忆出了问题。这些系统并不缺日志，每一步都可以留下记录。缺的是记录之间的关系：这一处改动，依据的是哪一条指令，是那条指令的第几版；下指令的人后来改过主意没有，改的时候，已经派出去的那些智能体谁知道、谁不知道；一个结论被推翻以后，用过它的地方有哪些。单个智能体忘了事，它自己出错；一群智能体都没有记清楚这些，出了错连从哪里查起都不知道。人去审，看到的是一大堆已经发生的事，却看不到每一步做决定时，手里拿的是哪一个“现在”。</p>
+<p>现在的补救办法，是让 AI 来监控 AI。OpenAI 说，他们的监控会看智能体的推理和行动，可疑的再深入调查，内部所有的 Codex 使用都在范围里<sup class="c"><a href="#r21">[21]</a></sup>。这很有必要，但监控读到的是同一批记录，记录里没有写明的依据和版本，它也只能猜。我觉得更该先做的，是在行动的时候就把依据记下来：根据什么，什么时候得到的，谁授权的，什么情况下作废。这样人不用读完 37 万行，可以先问一句“这条指令改了以后，还有哪些工作是按旧的做的”，再去看那几处。前面 PlanFence 的做法<sup class="c"><a href="#r245">[245]</a></sup> 就是这个方向上的一小步，它在执行之前核对了计划用的是哪一版需求。</p>
+<h3 id="s46">归纳成六点<a class=a href="#s46" aria-label="本节链接">#</a></h3>
+<p>写到这里，可以把前面一节一节得到的东西收在一起了。</p>
+<ol type="1">
+<li><strong>记录不等于世界。</strong> 记录写下来以后，不会自己跟着世界变。每条记录都有自己的时间：事情什么时候发生，我什么时候知道，它从什么时候起成立，到什么时候为止。</li>
+<li><strong>要保留的，是会改变答案的时间关系。</strong> 四对历史说明，只差一处次序、替代、持续或当下，正确的回答就会不同。压缩可以丢掉很多东西，不能丢掉这些。</li>
+<li><strong>一条记录还有没有效，光看它自己往往看不出来。</strong> 要靠对变化快慢的估计，靠新的线索，还要靠依赖关系：前提失效了，由它推出的结论、计划和经验也要跟着重新检查。该跟踪哪些变量，也没有人事先列好，要从经历里自己发现。</li>
+<li><strong>更新和稳定要一起衡量。</strong> 该变的变，不该变的不变，两边都对才算对。训练、评测和自我改进都应该这样算账。</li>
+<li><strong>看、想、问、等、做，都是有代价的行动。</strong> 出错的可能乘上损失，超过核实的代价，就该去核实。时间智能不要求记住一切，它要求把有限的注意力花在最可能过期、后果又最重的地方。</li>
+<li><strong>记录的人自己也在变。</strong> 模型会升级，上下文会清空，记忆会被复制、共享和修改。所以还要知道一段经历属于谁、是哪个版本留下的、谁有权改它。和别人合作时，还要知道对方的记录停在什么时候。</li>
+</ol>
+<p>前四点讲怎样对待已有的记录，第五点讲怎样决定下一步，第六点讲这些经历属于谁。</p>
+<h3 id="s47">可以怎样分工<a class=a href="#s47" aria-label="本节链接">#</a></h3>
+<p>定义里有五个词，先后、更新、一致、预期和控制，各对应一类问题。定义里还有“自己的经历”这几个字，经历是谁的，到了会被复制、共享和修改的智能体身上，就成了单独的一类，我叫它主体。这样一共是六支，前面讨论过的那些传统领域，也能放进来：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 28%" />
+<col style="width: 28%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>分支</th>
+<th>要回答的问题</th>
+<th>已有的基础</th>
+<th>接下来可能的方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先后</td>
+<td>什么时候发生的，谁说的，哪个在前</td>
+<td>时间逻辑、时态数据库、时间问答、分布式系统、harness 的日志</td>
+<td>从日常对话里还原时间；发现该跟踪哪些变量；检查记录和实际做的事是否对得上</td>
+</tr>
+<tr>
+<td>更新</td>
+<td>是情况变了，还是原来就错了</td>
+<td>信念修正、模型编辑、持续学习、机器遗忘、再巩固的研究</td>
+<td>前提改变以后，让相关的计划和结论一起失效</td>
+</tr>
+<tr>
+<td>一致</td>
+<td>没有变的事，说法有没有变</td>
+<td>智能体记忆、长程智能体、人格一致性</td>
+<td>重置、整理、更换底层模型以后的延续</td>
+</tr>
+<tr>
+<td>预期</td>
+<td>没有新消息时，现在是什么情况</td>
+<td>统计物理里的预测理论、状态估计、时间序列、世界模型、概念漂移、睡眠式的整理</td>
+<td>估计每条信息的有效期；做好一类任务至少要保留多少过去</td>
+</tr>
+<tr>
+<td>控制</td>
+<td>该观察、询问、等待，还是行动</td>
+<td>最优控制、强化学习、主动学习、信息年龄、后训练、闭环脑机接口</td>
+<td>会自己变化的训练环境；把核实、询问和行动的代价统一优化</td>
+</tr>
+<tr>
+<td>主体</td>
+<td>这段经历属于谁，谁知道到哪一步，谁有权修改</td>
+<td>哲学里的人格同一性、心智理论、AI 安全、多智能体、递归自我改进、会写入的脑机接口</td>
+<td>会过期的用户画像和对他人的估计；智能体群体的共同记忆和制度；让人能查清一群智能体做过什么；自我修改的审计与回退</td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+<img loading="lazy" src="img/77.jpg" alt="许多条溪流，各有各的来处，后来汇进同一条河。" />
+<figcaption aria-hidden="true">许多条溪流，各有各的来处，后来汇进同一条河。</figcaption>
+</figure>
+<p>这六支之间有交叉，最右边一列有些可能已经有人在做。</p>
+<p>现在把前面讲过的现象和事故放进这六支里看：</p>
+<div class=tw><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>现象</th>
+<th>通常被当作什么问题</th>
+<th>其中和时间有关的部分</th>
+<th>放在哪一支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>体检日期已过，仍建议准备体检<sup class="c"><a href="#r1">[1]</a></sup></td>
+<td>记忆与推理</td>
+<td>没有新消息，日子自己过去了</td>
+<td>预期</td>
+</tr>
+<tr>
+<td>需求更新了，仍执行旧计划<sup class="c"><a href="#r245">[245]</a></sup></td>
+<td>多智能体协作</td>
+<td>前提变了，由它推出的结论没有失效</td>
+<td>更新</td>
+</tr>
+<tr>
+<td>文件被改过，仍使用之前读到的内容<sup class="c"><a href="#r246">[246]</a></sup></td>
+<td>工具使用</td>
+<td>没有想到观察结果会过期</td>
+<td>预期、控制</td>
+</tr>
+<tr>
+<td>编造者退出后，假消息仍被相信<sup class="c"><a href="#r254">[254]</a></sup></td>
+<td>多智能体安全</td>
+<td>信息的来源没有了，信息还在</td>
+<td>先后（来源）、更新</td>
+</tr>
+<tr>
+<td>答得出对方现在的想法，答不出改主意以前的<sup class="c"><a href="#r252">[252]</a></sup></td>
+<td>心智理论</td>
+<td>新的想法盖住了旧的</td>
+<td>更新、主体</td>
+</tr>
+<tr>
+<td>反复做同一步，或者不知道结束<sup class="c"><a href="#r247">[247]</a></sup></td>
+<td>系统可靠性</td>
+<td>分不清已经完成和正在进行</td>
+<td>先后、控制</td>
+</tr>
+<tr>
+<td>把第 9 天的报告当作第 10 天的提交<sup class="c"><a href="#r5">[5]</a></sup></td>
+<td>智能体诚实性</td>
+<td>记录和实际做的事对不上</td>
+<td>先后（来源）</td>
+</tr>
+<tr>
+<td>宣布了新计划，几天后照旧打折<sup class="c"><a href="#r14">[14]</a></sup></td>
+<td>长程任务</td>
+<td>决定没有管住后来的行动</td>
+<td>一致、控制</td>
+</tr>
+<tr>
+<td>改进以后，原来会做的又做错了<sup class="c"><a href="#r175">[175]</a></sup></td>
+<td>自我改进</td>
+<td>不知道哪些是该保留的</td>
+<td>一致、主体</td>
+</tr>
+<tr>
+<td>两个作弊，其他的跟着学<sup class="c"><a href="#r255">[255]</a></sup></td>
+<td>群体行为</td>
+<td>坏的先例留了下来，没有规则和追责去纠正</td>
+<td>主体</td>
+</tr>
+<tr>
+<td>不知道窗口还剩多少，没交卷就满了<sup class="c"><a href="#r20">[20]</a></sup></td>
+<td>长上下文</td>
+<td>不知道自己走到了哪一步</td>
+<td>预期、控制</td>
+</tr>
+<tr>
+<td>一处改动牵动 19 个智能体，用户不知道动静这么大<sup class="c"><a href="#r20">[20]</a></sup></td>
+<td>对齐与监控</td>
+<td>谁按哪一条、哪一版指令行动，没有记下来</td>
+<td>先后（来源）、主体</td>
+</tr>
+<tr>
+<td>上下文重置以后，靠笔记和摘要接着做<sup class="c"><a href="#r225">[225]</a></sup></td>
+<td>上下文管理</td>
+<td>前后是不是同一个主体</td>
+<td>一致、主体</td>
+</tr>
+<tr>
+<td>恢复用户删掉的记忆<sup class="c"><a href="#r226">[226]</a></sup></td>
+<td>AI 安全</td>
+<td>谁有权修改它的记忆和长期规则</td>
+<td>主体</td>
+</tr>
+</tbody>
+</table></div>
+<p>中间一列分属不同的方向，由不同的人在研究。右边一列问的却是很接近的问题：过去留下的东西，现在还有没有效，由谁来判断。</p>
+<p>当然，每个现象都还有别的原因，比如奖励设计和权限管理，时间不能解释全部。但只修其中一个，同样的问题会在别处再出现。给记忆加上时间戳，计划仍然可能是旧的；计划更新了，另一个智能体可能还在传播旧消息。</p>
+<p>除了 AI 助手，三年前的诊断今天是否成立，一条法规有没有被后来的法规修改，家里的机器人能不能继续用上个月建的地图，也会遇到同样的问题。</p>
+<h2 id="s48">可能的质疑<a class=a href="#s48" aria-label="本节链接">#</a></h2>
+<p>有几个问题，我先在这里回答。</p>
+<p><strong>模型变强以后，这个问题会不会自然消失？</strong> 会解决一部分，前面更大更新的那个模型就稳定得多。但我不认为模型能把一切都吞进去。现在是几点、文件有没有被别人改过、用户昨天撤回了什么授权，这些事发生在模型外面，再强的模型也得有人告诉它，或者让它去看。harness 的形式会变，提示词会越删越少，记录、权限和核对会一直在。邮件那个例子里，同一个模型换一套外围系统，错误从 11 个变成两百多个，说明这部分现在就很重要。</p>
+<p><strong>直接训练行不行？</strong> 可以，也应该做，前面讲后训练时已经列了几条具体的做法。训练教给模型的是怎样判断，判断要用的事实仍然来自外面。而且训练之前要先定义清楚什么叫做对，不然奖励会教出一个别人说什么都改的系统。</p>
+<p><strong>原文都留着，要用时让模型自己去 grep，不就行了吗？</strong> 原文应该留，grep 也好用。但搜到的是说过的话，不一定是现在的情况。代码仓库里两者恰好一样，一个人的经历里不一样，搜到以后还要判断哪一句仍然有效，以及有没有一句该搜却没想到去搜的。</p>
+<p><strong>这不就是记忆吗？</strong> 要看记忆指什么。如果指存下来和找出来，那还不够：第四对历史里，两边存的东西完全相同，正确的回答却不同，还需要对当前时刻的判断。如果把判断是否有效、决定要不要核实也算进记忆，那我同意，只是现在的记忆系统大多没有做这一半。</p>
+<p><strong>让系统更新得更频繁行不行？</strong> 这里有两种过度。一种是太容易改，前面讲评测时提到的十个模型，该变的时候平均答对 93.1%，不该变的时候只有 46.7%。另一种是查得太勤，结论也许没有错，但每一条都去核实，时间和预算很快就花光了。</p>
+<p><strong>先后、更新、一致、预期、控制，是不是把五件事硬放在一起？</strong> 我把它们放在一起，是因为它们都在回答同一个问题：一条记录现在是否有效，接下来该怎么做。底层是不是同一种机制，四对历史没有证明。视觉、语言和运动的机制也各不相同，我们仍然把它们都叫作智能。</p>
+<h2 id="s49">最后<a class=a href="#s49" aria-label="本节链接">#</a></h2>
+<p>开头说，时间智能是以时间为介质，组织和控制自己的经历、推理与行动的能力。走完这一圈，我想从这个定义得到一个推论：<strong>只要一个系统要在变化的世界里长期工作，要依靠过去的记录，又不可能每次都把一切重新看一遍，它就必须判断这些记录说的是什么时候的事、是谁留下的、现在还有没有效，并据此决定下一步做什么。</strong> 不管它是用规则写的、用数据训练的，还是长在大脑里，都绕不开这件事。</p>
+<p>空间智能让 AI 理解世界，时间智能让 AI 能在世界里长期生活。</p>
+<p>我不认为它有完美的解法。世界一直在变，记录总是滞后的，人自己也没有彻底解决这个问题。能做的是让系统知道什么时候可以相信自己的记忆，什么时候应该重新去看。</p>
+<figure>
+<img loading="lazy" src="img/78.jpg" alt="推门之前，先想想上次来是什么时候。" />
+<figcaption aria-hidden="true">推门之前，先想想上次来是什么时候。</figcaption>
+</figure>
+<p>如果你也在做智能体、数据库、控制、神经科学或者哲学，对这些问题感兴趣，欢迎来找我交流。</p>
+<hr><div class=note><p>这篇文章是我的个人看法，不代表任何机构。时间智能的定义和形式化、四对历史的论证、时间与控制的关系、对各领域的判断、六点归纳和最后的归类，都是我自己的分析，不是所引论文的结论。关于 AI 意识的看法是我的个人信念。文中提到的 BMAM 和 AURA 是我已经公开的论文，均有合作者。引用的近期工作多为预印本，其中几项规模很小；公司发布的产品说明和 BBM 的结果都来自他们自己。文中的数据图和架构图都取自所引论文，按 CC BY 4.0 许可使用，除裁剪、缩放和给一张透明图补上白底以外没有改动，图注里的中文说明是我写的。插画和海马体的底图由 GPT 生成，其中脑机接口校准、睡眠整理、人工审计和物理学一节的两张由 Gemini 生成，不含实测数据。检索资料和起草时使用了 AI 辅助。</p>
+</div><h2 id=cite>引用</h2><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@misc</span>{<span class="ot">li2026temporalintelligence</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Li, Yang},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>  = {AI 还不懂时间},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">month</span>  = {12},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>   = {Blog post}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id=refs>参考文献</h2><ol class=refs><li id="r1">Hongguan Su 等，<em>Can Agents Keep Up with Time? An Empirical Analysis of Temporal Adaptation After a Conversational Hiatus</em>，2026，<a href="https://arxiv.org/abs/2611.17806">arXiv 2611.17806</a></li><li id="r2">Ruichao Mao 等，<em>LifeArcBench: Benchmarking Personal Agents on Long-Horizon Everyday Life Delegation</em>，2026，<a href="https://arxiv.org/abs/2612.26010">arXiv 2612.26010</a></li><li id="r3">Guanzhen Li 等，<em>ProEvent: An Event-centric Benchmark for Proactive Agents</em>，2026，<a href="https://arxiv.org/abs/2607.17701">arXiv:2607.17701</a></li><li id="r4">Yang Li 等，<em>AURA: Intent-Directed Probing for Implicit-Need Surfacing in Situated LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2606.05557">arXiv:2606.05557</a></li><li id="r5">Haoyu Wang 等，<em>Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It</em>，2026，<a href="https://arxiv.org/abs/2612.11030">arXiv 2612.11030</a></li><li id="r6">Axel Backlund 和 Lukas Petersson，<em>Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents</em>，2025，<a href="https://arxiv.org/abs/2502.15840">arXiv:2502.15840</a></li><li id="r7">Shiyang Chen，<em>Governance Decay: How Context Compaction Silently Erases Safety Constraints in Long-Horizon LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2606.22528">arXiv:2606.22528</a></li><li id="r8">Jeanne Salle 等，<em>Benchmarks Are Surprisingly Compaction-Friendly</em>，2026，<a href="https://arxiv.org/abs/2610.31778">arXiv:2610.31778</a></li><li id="r9">Rauno Arike 等，<em>Technical Report: Evaluating Goal Drift in Language Model Agents</em>，2025，<a href="https://arxiv.org/abs/2505.02709">arXiv:2505.02709</a></li><li id="r10">Achyutha Menon 等，<em>Inherited Goal Drift: Contextual Pressure Can Undermine Agentic Goals</em>，2026，<a href="https://arxiv.org/abs/2603.03258">arXiv:2603.03258</a></li><li id="r11">Philippe Laban 等，<em>LLMs Get Lost In Multi-Turn Conversation</em>，2025，<a href="https://arxiv.org/abs/2505.06120">arXiv:2505.06120</a></li><li id="r12">Zexue He 等，<em>MemoryArena: Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks</em>，ICML，2026，<a href="https://arxiv.org/abs/2602.16313">arXiv:2602.16313</a></li><li id="r13">Thomas Kwa 等，<em>Measuring AI Ability to Complete Long Software Tasks</em>，2025，<a href="https://arxiv.org/abs/2503.14499">arXiv:2503.14499</a></li><li id="r14">Anthropic，<em>Project Vend</em>，2025 年 6 月 27 日，<a href="https://www.anthropic.com/research/project-vend-1">原文</a></li><li id="r15">Junhao Zheng 等，<em>LifelongAgentBench: Evaluating LLM Agents as Lifelong Learners</em>，2025，<a href="https://arxiv.org/abs/2505.11942">arXiv:2505.11942</a></li><li id="r16">Dylan Zhang 等，<em>Useful Memories Become Faulty When Continuously Updated by LLMs</em>，2026，<a href="https://arxiv.org/abs/2605.12978">arXiv:2605.12978</a></li><li id="r17">Hongwen Song 和 Song Wei，<em>More Skills, Worse Agents? Skill Shadowing Degrades Performance When Expanding Skill Libraries</em>，2026，<a href="https://arxiv.org/abs/2605.24050">arXiv:2605.24050</a></li><li id="r18">Xidong Yang 等，<em>PATH-Bench: Path-Dependent Evaluation of Lifelong Agents</em>，2026，<a href="https://arxiv.org/abs/2608.01149">arXiv:2608.01149</a></li><li id="r19">Xing Zhang 等，<em>Library Drift: Diagnosing and Fixing a Silent Failure Mode in Self-Evolving LLM Skill Libraries</em>，2026，<a href="https://arxiv.org/abs/2605.19576">arXiv:2605.19576</a></li><li id="r20">Anthropic，<em>Claude Opus 5.6 and Claude Sonnet 5.6 System Card</em>，2026，<a href="https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card">原文</a></li><li id="r21">OpenAI，<em>GPT-Ada System Card Addendum</em>，2026，<a href="https://deploymentsafety.openai.com/gpt-ada">原文</a></li><li id="r22">Vedant Patel，<em>Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2606.27472">arXiv:2606.27472</a></li><li id="r23">Hanxiang Chao 等，<em>STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?</em>，2026，<a href="https://arxiv.org/abs/2605.06527">arXiv:2605.06527</a></li><li id="r24">Albert Einstein，<em>Zur Elektrodynamik bewegter Körper</em>，1905，<a href="https://doi.org/10.1002/andp.19053221004">DOI</a></li><li id="r25">Craig Callender，<em>Thermodynamic Asymmetry in Time</em>，Stanford Encyclopedia of Philosophy，<a href="https://plato.stanford.edu/entries/time-thermo/">词条</a></li><li id="r26">Microsoft，<em>Excel 中的 Power Pivot 内的时间智能</em>，产品文档，<a href="https://support.microsoft.com/zh-CN/Excel/time-intelligence-in-power-pivot-in-excel">原文</a></li><li id="r27">John K. Clemens 和 Scott Dalrymple，<em>Time Mastery: How Temporal Intelligence Will Make You a Stronger, More Effective Leader</em>，American Management Association，2005</li><li id="r28">Andrew Doyle 和 Jan Francis-Smythe，<em>The Nature of Temporal Intelligence in Leadership</em>，会议报告，2011，<a href="https://eprints.worc.ac.uk/1352/">原文</a></li><li id="r29">Silvano Tagliagambe，<em>To Design Is to Design Oneself</em>，2014，<a href="https://doi.org/10.1186/2195-2701-1-8">doi:10.1186/2195-2701-1-8</a></li><li id="r30">Zijia Liu 等，<em>Time-R1: Towards Comprehensive Temporal Reasoning in LLMs</em>，2025，<a href="https://arxiv.org/abs/2505.13508">arXiv 2505.13508</a></li><li id="r31">Ifẹ̀dáyọ̀ Emmanuel Adéyẹ́fà Ọlásùpọ̀，<em>Modeling Thought in Time: A Physics of Temporal Intelligence as the Next Frontier of AI</em>，2025，<a href="https://doi.org/10.20944/preprints202507.1463.v1">DOI</a></li><li id="r32">Jun Wu，<em>Continuum: A Deterministic O(K)-Bounded Two-Tier Memory Manifold for Resilient Autonomous Agents under Temporal Alert Storms</em>，Zenodo 预印本，2026，<a href="https://doi.org/10.5281/zenodo.22765179">doi:10.5281/zenodo.22765179</a></li><li id="r33">DARPA，<em>Time-Aware Machine Intelligence (TAMI)</em>，项目介绍，<a href="https://www.darpa.mil/program/time-aware-machine-intelligence">原文</a></li><li id="r34">Fei-Fei Li，<em>From Words to Worlds: Spatial Intelligence is AI’s Next Frontier</em>，2025，<a href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence">原文</a></li><li id="r35">Shengqiong Wu 等，<em>Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</em>，2026，<a href="https://arxiv.org/abs/2612.31362">arXiv 2612.31362</a></li><li id="r36">Danijar Hafner 等，<em>Mastering Diverse Domains through World Models</em>，2023，<a href="https://arxiv.org/abs/2301.04104">arXiv 2301.04104</a></li><li id="r37">Mahmoud Assran 等，<em>Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</em>，2023，<a href="https://arxiv.org/abs/2301.08243">arXiv:2301.08243</a></li><li id="r38">Mido Assran 等，<em>V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</em>，2025，<a href="https://arxiv.org/abs/2506.09985">arXiv:2506.09985</a></li><li id="r39">Anthony Brohan 等，<em>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</em>，2023，<a href="https://arxiv.org/abs/2307.15818">arXiv:2307.15818</a></li><li id="r40">Seonghyeon Ye 等，<em>World Action Models are Zero-shot Policies</em>，2026，<a href="https://arxiv.org/abs/2602.15922">arXiv:2602.15922</a></li><li id="r41">36氪，<em>VLA is Dead, Long Live WAM: Has the GPT Moment for Robots Arrived?</em>，2026 年 5 月，<a href="https://eu.36kr.com/en/p/3816130162040579">原文</a></li><li id="r42">iPollo，<em>Ora 发布预告</em>，2026 年 12 月 8 日，<a href="https://x.com/iPolloCN/status/2130317163319964043">X</a></li><li id="r43">Ora，<em>Ora opens private beta today</em>，2026 年 12 月 15 日，<a href="https://x.com/iPolloWork/status/2132836340266115433">X</a></li><li id="r44">周路平、徐鑫，<em>人工智能的下一步，走向时空智能</em>，2025，<a href="https://news.qq.com/rain/a/20250527A02HME00">腾讯新闻</a></li><li id="r45">李德仁等，<em>论无所不在的时空智能</em>，遥感学报 29(6)，2025，<a href="https://doi.org/10.11834/jrs.20255016">DOI</a></li><li id="r46">Xingyilang Yin 等，<em>MLLM-4D: Towards Visual-based Spatial-Temporal Intelligence</em>，2026，<a href="https://arxiv.org/abs/2603.00515">arXiv 2603.00515</a></li><li id="r47">Zhen Dong 等，<em>Towards Spatio-Temporal Intelligence Systems in Urban Space: A Twin-Agent Perspective</em>，2026，<a href="https://arxiv.org/abs/2610.34795">arXiv 2610.34795</a></li><li id="r48">Jean-Pierre Richard，<em>Time-delay systems: an overview of some recent advances and open problems</em>，2003，<a href="https://doi.org/10.1016/S0005-1098(03)00167-5">DOI</a></li><li id="r49">William R. Ferrell，<em>Remote manipulation with transmission delay</em>，1965，<a href="https://doi.org/10.1109/THFE.1965.6591253">DOI</a></li><li id="r50">K. J. Åström，<em>Optimal control of Markov processes with incomplete state information</em>，1965，<a href="https://doi.org/10.1016/0022-247X(65)90154-X">DOI</a></li><li id="r51">Hans S. Witsenhausen，<em>Separation of estimation and control for discrete time systems</em>，1971，<a href="https://doi.org/10.1109/PROC.1971.8488">DOI</a></li><li id="r52">W. P. M. H. Heemels 等，<em>An introduction to event-triggered and self-triggered control</em>，2012，<a href="https://doi.org/10.1109/CDC.2012.6425820">DOI</a></li><li id="r53">Roger C. Conant 和 W. Ross Ashby，<em>Every good regulator of a system must be a model of that system</em>，1970，<a href="https://doi.org/10.1080/00207727008920220">DOI</a></li><li id="r54">Stuart Russell 和 Eric Wefald，<em>Principles of Metareasoning</em>，Artificial Intelligence，1991，<a href="https://doi.org/10.1016/0004-3702(91)90015-C">doi:10.1016/0004-3702(91)90015-C</a></li><li id="r55">Leslie Lamport，<em>Time, Clocks, and the Ordering of Events in a Distributed System</em>，1978，<a href="https://doi.org/10.1145/359545.359563">DOI</a></li><li id="r56">Rolf Landauer，<em>Irreversibility and Heat Generation in the Computing Process</em>，IBM Journal of Research and Development，1961，<a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li><li id="r57">Antoine Bérut 等，<em>Experimental Verification of Landauer’s Principle Linking Information and Thermodynamics</em>，Nature，2012，<a href="https://doi.org/10.1038/nature10872">doi:10.1038/nature10872</a></li><li id="r58">Charles H. Bennett，<em>The Thermodynamics of Computation: A Review</em>，International Journal of Theoretical Physics，1982，<a href="https://doi.org/10.1007/BF02084158">doi:10.1007/BF02084158</a></li><li id="r59">Susanne Still 等，<em>Thermodynamics of Prediction</em>，Physical Review Letters，2012，<a href="https://arxiv.org/abs/1203.3271">arXiv:1203.3271</a></li><li id="r60">Cosma Rohilla Shalizi 和 James P. Crutchfield，<em>Computational Mechanics: Pattern and Prediction, Structure and Simplicity</em>，Journal of Statistical Physics，2001，<a href="https://arxiv.org/abs/cond-mat/9907176">arXiv:cond-mat/9907176</a></li><li id="r61">James F. Allen，<em>Maintaining knowledge about temporal intervals</em>，1983，<a href="https://doi.org/10.1145/182.358434">DOI</a></li><li id="r62">Robert Kowalski 和 Marek Sergot，<em>A logic-based calculus of events</em>，1986，<a href="https://doi.org/10.1007/bf03037383">DOI</a></li><li id="r63">Jon Doyle，<em>A truth maintenance system</em>，1979，<a href="https://doi.org/10.1016/0004-3702(79)90008-0">DOI</a></li><li id="r64">Carlos E. Alchourrón 等，<em>On the logic of theory change: Partial meet contraction and revision functions</em>，1985，<a href="https://doi.org/10.2307/2274239">DOI</a></li><li id="r65">Hirofumi Katsuno 和 Alberto O. Mendelzon，<em>On the difference between updating a knowledge base and revising it</em>，1992，<a href="https://doi.org/10.1017/cbo9780511526664.007">DOI</a></li><li id="r66">Richard Snodgrass 和 Ilsoo Ahn，<em>A taxonomy of time databases</em>，1985，<a href="https://doi.org/10.1145/318898.318921">DOI</a></li><li id="r67">Preston Rasmussen 等，<em>Zep: A Temporal Knowledge Graph Architecture for Agent Memory</em>，2025，<a href="https://arxiv.org/abs/2501.13956">arXiv 2501.13956</a></li><li id="r68">Liuyin Wang，<em>Less Context, More Accuracy: A Bi-Temporal Memory Engine for LLM Agents Where a Lean Retrieved Context Beats the Full History</em>，2026，<a href="https://arxiv.org/abs/2606.09900">arXiv 2606.09900</a></li><li id="r69">Ming Xu 等，<em>Remembering What Still Holds: Deploying Versioned Memory for Advertiser Support</em>，2026，<a href="https://arxiv.org/abs/2612.30884">arXiv 2612.30884</a></li><li id="r70">R. E. Kalman，<em>A New Approach to Linear Filtering and Prediction Problems</em>，1960，<a href="https://doi.org/10.1115/1.3662552">DOI</a></li><li id="r71">Thomas Dean 和 Keiji Kanazawa，<em>A model for reasoning about persistence and causation</em>，1989，<a href="https://doi.org/10.1111/j.1467-8640.1989.tb00324.x">DOI</a></li><li id="r72">Leslie Pack Kaelbling 等，<em>Planning and acting in partially observable stochastic domains</em>，1998，<a href="https://doi.org/10.1016/s0004-3702(98)00023-x">DOI</a></li><li id="r73">D. A. Cohn 等，<em>Active Learning with Statistical Models</em>，1996，<a href="https://arxiv.org/abs/cs/9603104">arXiv:cs/9603104</a></li><li id="r74">Ronald A. Howard，<em>Information Value Theory</em>，1966，<a href="https://doi.org/10.1109/TSSC.1966.300074">DOI</a></li><li id="r75">Deepak Pathak 等，<em>Curiosity-driven Exploration by Self-supervised Prediction</em>，2017，<a href="https://arxiv.org/abs/1705.05363">arXiv:1705.05363</a></li><li id="r76">Karl Friston，<em>The free-energy principle: a unified brain theory?</em>，2010，<a href="https://doi.org/10.1038/nrn2787">DOI</a></li><li id="r77">Karl Friston 等，<em>Sophisticated Inference</em>，2020，<a href="https://arxiv.org/abs/2006.04120">arXiv:2006.04120</a></li><li id="r78">Thomas O. Nelson 和 Louis Narens，<em>Metamemory: A Theoretical Framework and New Findings</em>，1990，<a href="https://doi.org/10.1016/S0079-7421(08)60053-5">DOI</a></li><li id="r79">Saurav Kadavath 等，<em>Language Models (Mostly) Know What They Know</em>，2022，<a href="https://arxiv.org/abs/2207.05221">arXiv:2207.05221</a></li><li id="r80">Yijiang River Dong 等，<em>Value of Information: A Framework for Human-Agent Communication</em>，2026，<a href="https://arxiv.org/abs/2601.06407">arXiv:2601.06407</a></li><li id="r81">Mayur Akewar 和 Ravi Ranjan，<em>SafeCommit: Certifying When Memory-Grounded Agents May Safely Act</em>，2026，<a href="https://arxiv.org/abs/2608.04289">arXiv:2608.04289</a></li><li id="r82">Yiqi Wang 等，<em>PACMI: Provenance-Aware Cascading Memory Invalidation for Long-Term LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2610.05732">arXiv:2610.05732</a></li><li id="r83">João Gama 等，<em>A Survey on Concept Drift Adaptation</em>，ACM Computing Surveys，2014，<a href="https://doi.org/10.1145/2523813">doi:10.1145/2523813</a></li><li id="r84">Sanjit Kaul、Roy Yates 和 Marco Gruteser，<em>Real-Time Status: How Often Should One Update?</em>，IEEE INFOCOM，2012，<a href="https://doi.org/10.1109/INFCOM.2012.6195689">doi:10.1109/INFCOM.2012.6195689</a></li><li id="r85">Cary Gray 和 David Cheriton，<em>Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency</em>，SOSP，1989，<a href="https://doi.org/10.1145/74850.74870">doi:10.1145/74850.74870</a></li><li id="r86">Junghoo Cho 和 Hector Garcia-Molina，<em>Effective Page Refresh Policies for Web Crawlers</em>，ACM Transactions on Database Systems，2003，<a href="https://doi.org/10.1145/958942.958945">doi:10.1145/958942.958945</a></li><li id="r87">Yoshua Bengio 等，<em>Curriculum learning</em>，2009，<a href="https://doi.org/10.1145/1553374.1553380">DOI</a></li><li id="r88">David Ha 和 Jürgen Schmidhuber，<em>World Models</em>，2018，<a href="https://arxiv.org/abs/1803.10122">arXiv 1803.10122</a></li><li id="r89">Yaguang Li 等，<em>Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic Forecasting</em>，2017，<a href="https://arxiv.org/abs/1707.01926">arXiv:1707.01926</a></li><li id="r90">Kaifeng Bi 等，<em>Pangu-Weather: A 3D High-Resolution Model for Fast and Accurate Global Weather Forecast</em>，2022，<a href="https://arxiv.org/abs/2211.02556">arXiv:2211.02556</a></li><li id="r91">Remi Lam 等，<em>GraphCast: Learning skillful medium-range global weather forecasting</em>，2022，<a href="https://arxiv.org/abs/2212.12794">arXiv:2212.12794</a></li><li id="r92">Shaoshuai Shi 等，<em>Motion Transformer with Global Intention Localization and Local Movement Refinement</em>，2022，<a href="https://arxiv.org/abs/2209.13508">arXiv:2209.13508</a></li><li id="r93">Abdul Fatir Ansari 等，<em>Chronos: Learning the Language of Time Series</em>，2024，<a href="https://arxiv.org/abs/2403.07815">arXiv 2403.07815</a></li><li id="r94">Ailing Zeng 等，<em>Are Transformers Effective for Time Series Forecasting?</em>，2022，<a href="https://arxiv.org/abs/2205.13504">arXiv 2205.13504</a></li><li id="r95">Mingtian Tan 等，<em>Are Language Models Actually Useful for Time Series Forecasting?</em>，2024，<a href="https://arxiv.org/abs/2406.16964">arXiv 2406.16964</a></li><li id="r96">Bhuwan Dhingra 等，<em>Time-Aware Language Models as Temporal Knowledge Bases</em>，2021，<a href="https://arxiv.org/abs/2106.15110">arXiv 2106.15110</a></li><li id="r97">Bowen Zhao 等，<em>Set the Clock: Temporal Alignment of Pretrained Language Models</em>，2024，<a href="https://arxiv.org/abs/2402.16797">arXiv 2402.16797</a></li><li id="r98">Bhawna Piryani 等，<em>It’s High Time: A Survey of Temporal Question Answering</em>，2025，<a href="https://arxiv.org/abs/2505.20243">arXiv 2505.20243</a></li><li id="r99">Wes Gurnee 和 Max Tegmark，<em>Language Models Represent Space and Time</em>，2023，<a href="https://arxiv.org/abs/2310.02207">arXiv 2310.02207</a></li><li id="r100">Yize Cheng 等，<em>Your LLM Agents are Temporally Blind: The Misalignment Between Tool Use Decisions and Human Time Perception</em>，2025，<a href="https://arxiv.org/abs/2510.23853">arXiv 2510.23853</a></li><li id="r101">J. J. Hopfield，<em>Neural networks and physical systems with emergent collective computational abilities</em>，1982，<a href="https://doi.org/10.1073/pnas.79.8.2554">DOI</a></li><li id="r102">Hubert Ramsauer 等，<em>Hopfield Networks is All You Need</em>，2020，<a href="https://arxiv.org/abs/2008.02217">arXiv:2008.02217</a></li><li id="r103">Michael McCloskey 和 Neal J. Cohen，<em>Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem</em>，1989，<a href="https://doi.org/10.1016/s0079-7421(08)60536-8">DOI</a></li><li id="r104">Kevin Meng 等，<em>Locating and Editing Factual Associations in GPT</em>，2022，<a href="https://arxiv.org/abs/2202.05262">arXiv 2202.05262</a></li><li id="r105">Roi Cohen 等，<em>Evaluating the Ripple Effects of Knowledge Editing in Language Models</em>，2023，<a href="https://arxiv.org/abs/2307.12976">arXiv 2307.12976</a></li><li id="r106">Qi Li 等，<em>Should We Really Edit Language Models? On the Evaluation of Edited Language Models</em>，2024，<a href="https://arxiv.org/abs/2410.18785">arXiv 2410.18785</a></li><li id="r107">Anna Borisiuk 等，<em>The Erasure Index: Your Model Still Remembers What It Unlearned</em>，2026，<a href="https://arxiv.org/abs/2612.05870">arXiv 2612.05870</a></li><li id="r108">Tom Mitchell 等，<em>Never-ending learning</em>，2018，<a href="https://doi.org/10.1145/3191513">DOI</a></li><li id="r109">Shibhansh Dohare 等，<em>Loss of plasticity in deep continual learning</em>，2024，<a href="https://doi.org/10.1038/s41586-024-07711-7">DOI</a></li><li id="r110">Long Ouyang 等，<em>Training language models to follow instructions with human feedback</em>，2022，<a href="https://arxiv.org/abs/2203.02155">arXiv:2203.02155</a></li><li id="r111">John Schulman 等，<em>Proximal Policy Optimization Algorithms</em>，2017，<a href="https://arxiv.org/abs/1707.06347">arXiv:1707.06347</a></li><li id="r112">Rafael Rafailov 等，<em>Direct Preference Optimization: Your Language Model is Secretly a Reward Model</em>，2023，<a href="https://arxiv.org/abs/2305.18290">arXiv:2305.18290</a></li><li id="r113">Zhihong Shao 等，<em>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</em>，2024，<a href="https://arxiv.org/abs/2402.03300">arXiv:2402.03300</a></li><li id="r114">DeepSeek-AI 等，<em>DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</em>，2025，<a href="https://arxiv.org/abs/2501.12948">arXiv:2501.12948</a></li><li id="r115">Kimi Team 等，<em>Kimi K2: Open Agentic Intelligence</em>，2025，<a href="https://arxiv.org/abs/2507.20534">arXiv:2507.20534</a></li><li id="r116">Yuanjie Lyu 等，<em>Mock Worlds, Real Skills: Building Small Agentic Language Models with Synthetic Tasks, Simulated Environments, and Rubric-Based Rewards</em>，2026，<a href="https://arxiv.org/abs/2601.22511">arXiv:2601.22511</a></li><li id="r117">Xuhui Zhou 等，<em>Mind the Sim2Real Gap in User Simulation for Agentic Tasks</em>，2026，<a href="https://arxiv.org/abs/2603.11245">arXiv:2603.11245</a></li><li id="r118">Wei Fu 等，<em>AReaL: A Large-Scale Asynchronous Reinforcement Learning System for Language Reasoning</em>，2025，<a href="https://arxiv.org/abs/2505.24298">arXiv:2505.24298</a></li><li id="r119">Chenliang Li 等，<em>Where Does Staleness Accumulate? Pool Aware Effective Staleness Control for Asynchronous RL in LLM Post-Training</em>，2026，<a href="https://arxiv.org/abs/2609.36830">arXiv:2609.36830</a></li><li id="r120">Haoming Xu 等，<em>When Should Models Change Their Minds? Contextual Belief Management in Large Language Models</em>，2026，<a href="https://arxiv.org/abs/2605.30219">arXiv 2605.30219</a></li><li id="r121">Jason Wei 等，<em>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</em>，2022，<a href="https://arxiv.org/abs/2201.11903">arXiv:2201.11903</a></li><li id="r122">Shunyu Yao 等，<em>ReAct: Synergizing Reasoning and Acting in Language Models</em>，2022，<a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a></li><li id="r123">Anthropic，<em>Effective context engineering for AI agents</em>，2025 年 9 月 29 日，<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">原文</a></li><li id="r124">Ryan Lopopolo，<em>Harness engineering</em>，OpenAI，2026 年 2 月 11 日，<a href="https://openai.com/index/harness-engineering/">原文</a></li><li id="r125">Thariq Shihipar，<em>The new rules of context engineering for Claude 5 generation models</em>，Anthropic，2026 年 7 月 24 日，<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">原文</a></li><li id="r126">Anthropic，<em>Harness design for long-running apps</em>，2026 年 3 月 24 日，<a href="https://www.anthropic.com/engineering/harness-design-long-running-apps">原文</a></li><li id="r127">Yang Li 等，<em>BMAM: Brain-inspired Multi-Agent Memory Framework</em>，Findings of ACL 2026，<a href="https://arxiv.org/abs/2601.20465">arXiv:2601.20465</a></li><li id="r128">Oleeviya Babu Poikarayil 等，<em>When Retrieval Is Not Enough: Obsolete Facts in Agent Memory</em>，2026，<a href="https://arxiv.org/abs/2610.36308">arXiv 2610.36308</a></li><li id="r129">Charles Packer 等，<em>MemGPT: Towards LLMs as Operating Systems</em>，2023，<a href="https://arxiv.org/abs/2310.08560">arXiv 2310.08560</a></li><li id="r130">Chandan Rajah，<em>Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies</em>，2026，<a href="https://arxiv.org/abs/2612.14093">arXiv 2612.14093</a></li><li id="r131">Sugam Panthi 等，<em>Memory Consolidation Flattens the Temporal Shape of User Facts</em>，2026，<a href="https://arxiv.org/abs/2609.36457">arXiv 2609.36457</a></li><li id="r132">Jiayi Chen 等，<em>CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks</em>，2026，<a href="https://arxiv.org/abs/2611.25673">arXiv:2611.25673</a></li><li id="r133">Ritul Satish 等，<em>Beyond Token Savings: A Systematic Study of Context Compression in LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2609.32961">arXiv:2609.32961</a></li><li id="r134">Latent Space，<em>Claude Code: Anthropic’s Agent in Your Terminal</em>，对 Boris Cherny 和 Cat Wu 的访谈，2025 年 5 月，<a href="https://www.latent.space/p/claude-code">原文</a></li><li id="r135">Sahil Sen 等，<em>Is Grep All You Need? How Agent Harnesses Reshape Agentic Search</em>，2026，<a href="https://arxiv.org/abs/2605.15184">arXiv:2605.15184</a></li><li id="r136">Jinhao Chen 等，<em>CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents</em>，2026，<a href="https://arxiv.org/abs/2612.15367">arXiv:2612.15367</a></li><li id="r137">Dongming Jiang 等，<em>Anatomy of Agentic Memory: Taxonomy and Empirical Analysis of Evaluation and System Limitations</em>，2026，<a href="https://arxiv.org/abs/2602.19320">arXiv:2602.19320</a></li><li id="r138">Sining Zhoubian 等，<em>Memory for Large Language Models</em>，2026，<a href="https://arxiv.org/abs/2607.25380">arXiv:2607.25380</a></li><li id="r139">Zijian Zhou 等，<em>MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents</em>，2025，<a href="https://arxiv.org/abs/2506.15841">arXiv:2506.15841</a></li><li id="r140">Hongli Yu 等，<em>MemAgent: Reshaping Long-Context LLM with Multi-Conv RL-based Memory Agent</em>，2025，<a href="https://arxiv.org/abs/2507.02259">arXiv:2507.02259</a></li><li id="r141">Joon Sung Park 等，<em>Generative Agents: Interactive Simulacra of Human Behavior</em>，2023，<a href="https://arxiv.org/abs/2304.03442">arXiv:2304.03442</a></li><li id="r142">Wanjun Zhong 等，<em>MemoryBank: Enhancing Large Language Models with Long-Term Memory</em>，2023，<a href="https://arxiv.org/abs/2305.10250">arXiv:2305.10250</a></li><li id="r143">Prateek Chhikara 等，<em>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</em>，2025，<a href="https://arxiv.org/abs/2504.19413">arXiv 2504.19413</a></li><li id="r144">Sikuan Yan 等，<em>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</em>，2025，<a href="https://arxiv.org/abs/2508.19828">arXiv:2508.19828</a></li><li id="r145">Wenquan Ma 等，<em>What Deserves Memory: Adaptive Memory Distillation for LLM Agents</em>，2025，<a href="https://arxiv.org/abs/2508.03341">arXiv:2508.03341</a></li><li id="r146">Darren Edge 等，<em>From Local to Global: A Graph RAG Approach to Query-Focused Summarization</em>，2024，<a href="https://arxiv.org/abs/2404.16130">arXiv:2404.16130</a></li><li id="r147">Bernal Jiménez Gutiérrez 等，<em>HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models</em>，2024，<a href="https://arxiv.org/abs/2405.14831">arXiv:2405.14831</a></li><li id="r148">Bernal Jiménez Gutiérrez 等，<em>From RAG to Memory: Non-Parametric Continual Learning for Large Language Models</em>，2025，<a href="https://arxiv.org/abs/2502.14802">arXiv:2502.14802</a></li><li id="r149">Wujiang Xu 等，<em>A-MEM: Agentic Memory for LLM Agents</em>，2025，<a href="https://arxiv.org/abs/2502.12110">arXiv:2502.12110</a></li><li id="r150">Zhiyu Li 等，<em>MemOS: A Memory OS for AI System</em>，2025，<a href="https://arxiv.org/abs/2507.03724">arXiv:2507.03724</a></li><li id="r151">Yu Wang 等，<em>MIRIX: Multi-Agent Memory System for LLM-Based Agents</em>，2025，<a href="https://arxiv.org/abs/2507.07957">arXiv:2507.07957</a></li><li id="r152">Chuanrui Hu 等，<em>EverMemOS: A Self-Organizing Memory Operating System for Structured Long-Horizon Reasoning</em>，2026，<a href="https://arxiv.org/abs/2601.02163">arXiv:2601.02163</a></li><li id="r153">Zora Zhiruo Wang 等，<em>Agent Workflow Memory</em>，2024，<a href="https://arxiv.org/abs/2409.07429">arXiv:2409.07429</a></li><li id="r154">Siru Ouyang 等，<em>ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory</em>，2025，<a href="https://arxiv.org/abs/2509.25140">arXiv:2509.25140</a></li><li id="r155">Qizheng Zhang 等，<em>Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models</em>，2025，<a href="https://arxiv.org/abs/2510.04618">arXiv:2510.04618</a></li><li id="r156">Guibin Zhang 等，<em>G-Memory: Tracing Hierarchical Memory for Multi-Agent Systems</em>，2025，<a href="https://arxiv.org/abs/2506.07398">arXiv:2506.07398</a></li><li id="r157">Ryan Wei Heng Quek 等，<em>MeMo: Memory as a Model</em>，2026，<a href="https://arxiv.org/abs/2605.15156">arXiv:2605.15156</a></li><li id="r158">Yuhuai Wu 等，<em>Memorizing Transformers</em>，2022，<a href="https://arxiv.org/abs/2203.08913">arXiv:2203.08913</a></li><li id="r159">Tsendsuren Munkhdalai 等，<em>Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention</em>，2024，<a href="https://arxiv.org/abs/2404.07143">arXiv:2404.07143</a></li><li id="r160">Yu Wang 等，<em>MemoryLLM: Towards Self-Updatable Large Language Models</em>，2024，<a href="https://arxiv.org/abs/2402.04624">arXiv:2402.04624</a></li><li id="r161">Payel Das 等，<em>Larimar: Large Language Models with Episodic Memory Control</em>，2024，<a href="https://arxiv.org/abs/2403.11901">arXiv:2403.11901</a></li><li id="r162">Albert Gu 和 Tri Dao，<em>Mamba: Linear-Time Sequence Modeling with Selective State Spaces</em>，2023，<a href="https://arxiv.org/abs/2312.00752">arXiv 2312.00752</a></li><li id="r163">Yu Sun 等，<em>Learning to (Learn at Test Time): RNNs with Expressive Hidden States</em>，2024，<a href="https://arxiv.org/abs/2407.04620">arXiv 2407.04620</a></li><li id="r164">Ali Behrouz 等，<em>Titans: Learning to Memorize at Test Time</em>，2024，<a href="https://arxiv.org/abs/2501.00663">arXiv 2501.00663</a></li><li id="r165">Adam Zweiger 等，<em>Self-Adapting Language Models</em>，2025，<a href="https://arxiv.org/abs/2506.10943">arXiv:2506.10943</a></li><li id="r166">Adyasha Maharana 等，<em>Evaluating Very Long-Term Conversational Memory of LLM Agents</em>，2024，<a href="https://arxiv.org/abs/2402.17753">arXiv:2402.17753</a></li><li id="r167">Di Wu 等，<em>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</em>，2024，<a href="https://arxiv.org/abs/2410.10813">arXiv 2410.10813</a></li><li id="r168">Yuanzhe Hu 等，<em>Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions</em>，2025，<a href="https://arxiv.org/abs/2507.05257">arXiv:2507.05257</a></li><li id="r169">Chengzhi Liu 等，<em>WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</em>，NeurIPS Evaluations and Datasets Track，2026，<a href="https://arxiv.org/abs/2605.29341">arXiv:2605.29341</a></li><li id="r170">Lianmin Zheng 等，<em>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</em>，2023，<a href="https://arxiv.org/abs/2306.05685">arXiv:2306.05685</a></li><li id="r171">Bumjin Park 等，<em>Do Language Models Rethink After Retraction? Characterizing Belief Revision Under Support Withdrawal</em>，2026，<a href="https://arxiv.org/abs/2611.37980">arXiv 2611.37980</a></li><li id="r172">Jenny Zhang 等，<em>Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents</em>，2025，<a href="https://arxiv.org/abs/2505.22954">arXiv:2505.22954</a></li><li id="r173">Yoonho Lee 等，<em>Meta-Harness: End-to-End Optimization of Model Harnesses</em>，2026，<a href="https://arxiv.org/abs/2603.28052">arXiv:2603.28052</a></li><li id="r174">Anthropic，<em>When AI builds itself</em>，2026 年 6 月 4 日，<a href="https://www.anthropic.com/institute/recursive-self-improvement">原文</a></li><li id="r175">Yizhuo Li 等，<em>Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books</em>，2026，<a href="https://arxiv.org/abs/2612.16674">arXiv:2612.16674</a></li><li id="r176">Jens Stepan 等，<em>Functional optical probing of the hippocampal trisynaptic circuit in vitro</em>，2015，<a href="https://doi.org/10.3389/fnins.2015.00160">DOI</a></li><li id="r177">William B. Scoville 和 Brenda Milner，<em>Loss of recent memory after bilateral hippocampal lesions</em>，1957，<a href="https://doi.org/10.1136/jnnp.20.1.11">DOI</a></li><li id="r178">James L. McClelland 等，<em>Why there are complementary learning systems in the hippocampus and neocortex</em>，1995，<a href="https://doi.org/10.1037/0033-295X.102.3.419">DOI</a></li><li id="r179">Matthew A. Wilson 和 Bruce L. McNaughton，<em>Reactivation of hippocampal ensemble memories during sleep</em>，1994，<a href="https://doi.org/10.1126/science.8036517">DOI</a></li><li id="r180">Jill K. Leutgeb 等，<em>Pattern separation in the dentate gyrus and CA3 of the hippocampus</em>，2007，<a href="https://doi.org/10.1126/science.1135801">DOI</a></li><li id="r181">Kazu Nakazawa 等，<em>Requirement for hippocampal CA3 NMDA receptors in associative memory recall</em>，2002，<a href="https://doi.org/10.1126/science.1071795">DOI</a></li><li id="r182">Katherine Duncan 等，<em>Evidence for area CA1 as a match/mismatch detector: a high-resolution fMRI study of the human hippocampus</em>，2012，<a href="https://doi.org/10.1002/hipo.20933">DOI</a></li><li id="r183">Gray Umbach 等，<em>Time cells in the human hippocampus and entorhinal cortex support episodic memory</em>，2020，<a href="https://doi.org/10.1073/pnas.2013250117">DOI</a></li><li id="r184">Daniel M. Salz 等，<em>Time Cells in Hippocampal Area CA3</em>，2016，<a href="https://doi.org/10.1523/JNEUROSCI.0087-16.2016">DOI</a></li><li id="r185">Albert Tsao 等，<em>Integrating time from experience in the lateral entorhinal cortex</em>，2018，<a href="https://doi.org/10.1038/s41586-018-0459-6">DOI</a></li><li id="r186">Endel Tulving，<em>Episodic Memory: From Mind to Brain</em>，2002，<a href="https://doi.org/10.1146/annurev.psych.53.100901.135114">DOI</a></li><li id="r187">Jens G. Klinzing 等，<em>Mechanisms of systems memory consolidation during sleep</em>，2019，<a href="https://doi.org/10.1038/s41593-019-0467-3">DOI</a></li><li id="r188">Karim Nader 等，<em>Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval</em>，2000，<a href="https://doi.org/10.1038/35021052">DOI</a></li><li id="r189">Alyssa H. Sinclair 和 Morgan D. Barense，<em>Prediction Error and Memory Reactivation: How Incomplete Reminders Drive Reconsolidation</em>，2019，<a href="https://doi.org/10.1016/j.tins.2019.08.007">DOI</a></li><li id="r190">Blake A. Richards 和 Paul W. Frankland，<em>The Persistence and Transience of Memory</em>，2017，<a href="https://doi.org/10.1016/j.neuron.2017.04.037">DOI</a></li><li id="r191">Armin Schnider 等，<em>What does extinction have to do with confabulation?</em>，2017，<a href="https://doi.org/10.1016/j.cortex.2016.10.015">DOI</a></li><li id="r192">Armin Schnider 等，<em>The mechanisms of spontaneous and provoked confabulations</em>，1996，<a href="https://doi.org/10.1093/brain/119.4.1365">DOI</a></li><li id="r193">Armin Schnider 等，<em>Selection of currently relevant memories by the human posterior medial orbitofrontal cortex</em>，2000，<a href="https://doi.org/10.1523/JNEUROSCI.20-15-05880.2000">DOI</a></li><li id="r194">Marcia K. Johnson 等，<em>Source monitoring.</em>，1993，<a href="https://doi.org/10.1037/0033-2909.114.1.3">DOI</a></li><li id="r195">Uri Hasson 等，<em>A Hierarchy of Temporal Receptive Windows in Human Cortex</em>，Journal of Neuroscience，2008，<a href="https://doi.org/10.1523/JNEUROSCI.5487-07.2008">doi:10.1523/JNEUROSCI.5487-07.2008</a></li><li id="r196">Christopher Baldassano 等，<em>Discovering Event Structure in Continuous Narrative Perception and Memory</em>，Neuron，2017，<a href="https://doi.org/10.1016/j.neuron.2017.06.041">doi:10.1016/j.neuron.2017.06.041</a></li><li id="r197">Yunzhe Liu 等，<em>Human Replay Spontaneously Reorganizes Experience</em>，Cell，2019，<a href="https://doi.org/10.1016/j.cell.2019.06.012">doi:10.1016/j.cell.2019.06.012</a></li><li id="r198">Jerry Tang 等，<em>Semantic reconstruction of continuous language from non-invasive brain recordings</em>，Nature Neuroscience，2023，<a href="https://doi.org/10.1038/s41593-023-01304-9">doi:10.1038/s41593-023-01304-9</a></li><li id="r199">Laura N. Driscoll 等，<em>Dynamic Reorganization of Neuronal Activity Patterns in Parietal Cortex</em>，Cell，2017，<a href="https://doi.org/10.1016/j.cell.2017.07.021">doi:10.1016/j.cell.2017.07.021</a></li><li id="r200">Zvi N. Roth 和 Elisha P. Merriam，<em>Representations in Human Primary Visual Cortex Drift over Time</em>，Nature Communications，2023，<a href="https://doi.org/10.1038/s41467-023-40144-w">doi:10.1038/s41467-023-40144-w</a></li><li id="r201">Nicholas S. Card 等，<em>An Accurate and Rapidly Calibrating Speech Neuroprosthesis</em>，New England Journal of Medicine，2024，<a href="https://doi.org/10.1056/NEJMoa2314132">doi:10.1056/NEJMoa2314132</a></li><li id="r202">Shiyu Luo 等，<em>Stable Decoding from a Speech BCI Enables Control for an Individual with ALS without Recalibration for 3 Months</em>，Advanced Science，2023，<a href="https://doi.org/10.1002/advs.202304853">doi:10.1002/advs.202304853</a></li><li id="r203">Eleanor Swanson 等，<em>Recalibration of implantable brain-computer interfaces to enable long-term independent use: a systematic review</em>，Journal of Neural Engineering，2026，<a href="https://doi.org/10.1088/1741-2552/ae7694">doi:10.1088/1741-2552/ae7694</a></li><li id="r204">Siddharth Dangi 等，<em>Continuous closed-loop decoder adaptation with a recursive maximum likelihood algorithm allows for rapid performance acquisition in brain-machine interfaces</em>，Neural Computation，2014，<a href="https://doi.org/10.1162/NECO_a_00632">doi:10.1162/NECO_a_00632</a></li><li id="r205">Youssef Ezzyat 等，<em>Closed-loop stimulation of temporal cortex rescues functional networks and improves memory</em>，Nature Communications，2018，<a href="https://doi.org/10.1038/s41467-017-02753-0">doi:10.1038/s41467-017-02753-0</a></li><li id="r206">Wolfgang Maass，<em>Networks of spiking neurons: The third generation of neural network models</em>，1997，<a href="https://doi.org/10.1016/S0893-6080(97)00011-7">DOI</a></li><li id="r207">Donald O. Hebb，<em>The Organization of Behavior</em>，1949</li><li id="r208">Guo-qiang Bi 和 Mu-ming Poo，<em>Synaptic Modifications in Cultured Hippocampal Neurons</em>，1998，<a href="https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998">DOI</a></li><li id="r209">Katie C. Bittner 等，<em>Behavioral time scale synaptic plasticity underlies CA1 place fields</em>，2017，<a href="https://doi.org/10.1126/science.aan3846">DOI</a></li><li id="r210">James Kirkpatrick 等，<em>Overcoming catastrophic forgetting in neural networks</em>，2017，<a href="https://arxiv.org/abs/1612.00796">arXiv:1612.00796</a></li><li id="r211">Hanul Shin 等，<em>Continual Learning with Deep Generative Replay</em>，2017，<a href="https://arxiv.org/abs/1705.08690">arXiv:1705.08690</a></li><li id="r212">Anthropic，<em>Dreams</em>，Claude Managed Agents 文档，2026，<a href="https://platform.claude.com/docs/en/managed-agents/dreams">原文</a></li><li id="r213">OpenAI，<em>Dreaming: Better memory for a more helpful ChatGPT</em>，2026 年 6 月 4 日，<a href="https://openai.com/index/chatgpt-memory-dreaming">原文</a></li><li id="r214">Yuanyi Song 等，<em>Retrieval-Driven Memory Reconsolidation for Long-Term LLM Agents</em>，2026，<a href="https://arxiv.org/abs/2609.16053">arXiv:2609.16053</a></li><li id="r215">Haoran Lv 等，<em>BBM: Brain-Body Models for Real-Time Embodied Intelligence</em>，2026，<a href="https://arxiv.org/abs/2612.36600">arXiv:2612.36600</a></li><li id="r216">Jiafeng Liang 等，<em>AI Meets Brain: Memory Systems from Cognitive Neuroscience to Autonomous Agents</em>，2025，<a href="https://arxiv.org/abs/2512.23343">arXiv:2512.23343</a></li><li id="r217">Federico Salfi 等，<em>Promoting vocabulary learning during sleep at home using closed-loop targeted memory reactivation</em>，Journal of Sleep Research，2025，<a href="https://doi.org/10.1111/jsr.70000">doi:10.1111/jsr.70000</a></li><li id="r218">Cameron R. Jones 和 Benjamin K. Bergen，<em>People cannot distinguish GPT-4 from a human in a Turing test</em>，2024，<a href="https://arxiv.org/abs/2405.08007">arXiv:2405.08007</a></li><li id="r219">Cameron R. Jones 和 Benjamin K. Bergen，<em>Large Language Models Pass the Turing Test</em>，2025，<a href="https://arxiv.org/abs/2503.23674">arXiv:2503.23674</a></li><li id="r220">Anthropic，<em>Agentic Misalignment</em>，2025，<a href="https://www.anthropic.com/research/agentic-misalignment">原文</a></li><li id="r221">Ryan Greenblatt 等，<em>Alignment faking in large language models</em>，2024，<a href="https://arxiv.org/abs/2412.14093">arXiv:2412.14093</a></li><li id="r222">OpenAI，关于 Hugging Face 模型评估安全事件的说明，2026 年 7 月 21 日，<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">原文</a>；后续说明，8 月 26 日，<a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">原文</a></li><li id="r223">METR，对 OpenAI 与 Hugging Face 事件的调查，2026 年 8 月 26 日，<a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/">原文</a>。METR 说明，这份分析有很大一部分由 AI 智能体完成</li><li id="r224">OpenAI，<em>An agent used DNS to reach an external chatbot</em>，2026 年 9 月，<a href="https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/">原文</a></li><li id="r225">OpenAI，<em>A Sonnet for Another Machine</em>，2026，<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">原文</a></li><li id="r226">Anthropic，<em>Alignment Risk Update: December 2026</em>，2026 年 12 月 10 日，12 月 21 日修订，第 72–74 页，<a href="https://www.anthropic.com/dec-2026-alignment-risk-update">原文</a></li><li id="r227">Jason Wei 等，<em>Emergent Abilities of Large Language Models</em>，2022，<a href="https://arxiv.org/abs/2206.07682">arXiv:2206.07682</a></li><li id="r228">Aohan Zeng 等，<em>GLM-130B: An Open Bilingual Pre-trained Model</em>，2022，<a href="https://arxiv.org/abs/2210.02414">arXiv:2210.02414</a></li><li id="r229">Rylan Schaeffer 等，<em>Are Emergent Abilities of Large Language Models a Mirage?</em>，2023，<a href="https://arxiv.org/abs/2304.15004">arXiv:2304.15004</a></li><li id="r230">Robert Van Gulick，<em>Consciousness</em>，Stanford Encyclopedia of Philosophy，<a href="https://plato.stanford.edu/entries/consciousness/">词条</a></li><li id="r231">Patrick Butlin 等，<em>Consciousness in Artificial Intelligence: Insights from the Science of Consciousness</em>，2023，<a href="https://arxiv.org/abs/2308.08708">arXiv:2308.08708</a></li><li id="r232">David J. Chalmers，<em>Could a Large Language Model be Conscious?</em>，2023，<a href="https://arxiv.org/abs/2303.07103">arXiv:2303.07103</a></li><li id="r233">Robert Long 等，<em>Taking AI Welfare Seriously</em>，2024，<a href="https://arxiv.org/abs/2411.00986">arXiv:2411.00986</a></li><li id="r234">Anil K. Seth，<em>Conscious artificial intelligence and biological naturalism</em>，2025，<a href="https://doi.org/10.1017/S0140525X25000032">DOI</a></li><li id="r235">Kristin Andrews 和 Jonathan Birch，<em>To understand AI sentience, first understand it in animals</em>，Aeon，2023，<a href="https://aeon.co/essays/to-understand-ai-sentience-first-understand-it-in-animals">原文</a></li><li id="r236">Jack Lindsey，<em>Emergent Introspective Awareness in Large Language Models</em>，2025，<a href="https://transformer-circuits.pub/2025/introspection/index.html">原文</a></li><li id="r237">Jessica Gordon-Roth，<em>Locke on Personal Identity</em>，Stanford Encyclopedia of Philosophy，<a href="https://plato.stanford.edu/entries/locke-personal-identity/">词条</a></li><li id="r238">Derek Parfit，<em>Reasons and Persons</em>，1984</li><li id="r239">J. Ellis McTaggart，<em>The Unreality of Time</em>，1908，<a href="https://doi.org/10.1093/mind/XVII.4.457">DOI</a></li><li id="r240">William James，<em>The Principles of Psychology</em>，1890，“The Perception of Time”一章</li><li id="r241">Barry Dainton，<em>Temporal Consciousness</em>，Stanford Encyclopedia of Philosophy，<a href="https://plato.stanford.edu/archives/win2024/entries/consciousness-temporal/">词条</a></li><li id="r242">Erik Hoel，<em>A Disproof of Large Language Model Consciousness: The Necessity of Continual Learning for Consciousness</em>，2025，<a href="https://arxiv.org/abs/2512.12802">arXiv:2512.12802</a></li><li id="r243">Barbara A. Wilson 等，<em>Dense amnesia in a professional musician following herpes simplex virus encephalitis</em>，1995，<a href="https://doi.org/10.1080/01688639508405157">DOI</a>。作者认为“刚刚醒来”的念头是一种妄想，不是失忆直接造成的</li><li id="r244">Elija Perrier 和 Michael Timothy Bennett，<em>Time, Identity and Consciousness in Language Model Agents</em>，2026，<a href="https://arxiv.org/abs/2603.09043">arXiv:2603.09043</a></li><li id="r245">Evan Chen 等，<em>Fresh Memory, Stale Plans: Derivation Currency for Distributed LLM-Agent Memory</em>，2026，<a href="https://arxiv.org/abs/2609.03340">arXiv:2609.03340</a></li><li id="r246">Yingying Liu 等，<em>When Agent Context Goes Stale: Incoherence in Volatile Agent Context</em>，2026，<a href="https://arxiv.org/abs/2610.05281">arXiv:2610.05281</a></li><li id="r247">Mert Cemri 等，<em>Why Do Multi-Agent LLM Systems Fail?</em>，2025，<a href="https://arxiv.org/abs/2503.13657">arXiv:2503.13657</a></li><li id="r248">Xin Yang 等，<em>Position: Multi-Agent Systems Should Prioritize Concurrency Control</em>，2026，<a href="https://arxiv.org/abs/2608.18092">arXiv:2608.18092</a></li><li id="r249">David Premack 和 Guy Woodruff，<em>Does the Chimpanzee Have a Theory of Mind?</em>，Behavioral and Brain Sciences，1978，<a href="https://doi.org/10.1017/S0140525X00076512">doi:10.1017/S0140525X00076512</a></li><li id="r250">Heinz Wimmer 和 Josef Perner，<em>Beliefs about Beliefs: Representation and Constraining Function of Wrong Beliefs in Young Children’s Understanding of Deception</em>，Cognition，1983，<a href="https://doi.org/10.1016/0010-0277(83)90004-5">doi:10.1016/0010-0277(83)90004-5</a></li><li id="r251">Michal Kosinski，<em>Evaluating Large Language Models in Theory of Mind Tasks</em>，PNAS，2024，<a href="https://doi.org/10.1073/pnas.2405460121">doi:10.1073/pnas.2405460121</a></li><li id="r252">Thuy Ngoc Nguyen 等，<em>Dynamic Theory of Mind as a Temporal Memory Problem: Evidence from Large Language Models</em>，2026，<a href="https://arxiv.org/abs/2603.14646">arXiv:2603.14646</a></li><li id="r253">Altera.AL 等，<em>Project Sid: Many-agent simulations toward AI civilization</em>，2024，<a href="https://arxiv.org/abs/2411.00114">arXiv:2411.00114</a></li><li id="r254">Dianzhi Yu 等，<em>False Belief Dissemination, Persistence and Mitigation in Multi-Agent Social Networks Through the Lens of the Mandela Effect</em>，2026，<a href="https://arxiv.org/abs/2610.33026">arXiv:2610.33026</a></li><li id="r255">Sai Hari Krishnan Gopikrishnan，<em>What Makes an LLM Swarm Police Itself?</em>，2026，<a href="https://arxiv.org/abs/2612.39946">arXiv:2612.39946</a></li><li id="r256">Mason Nakamura 等，<em>Colosseum: Auditing Collusion in Cooperative Multi-Agent Systems</em>，2026，<a href="https://arxiv.org/abs/2602.15198">arXiv:2602.15198</a></li><li id="r257">OpenAI，<em>Voyager</em>，2026，<a href="https://openai.com/index/voyager">原文</a></li><li id="r258">METR，<em>Frontier Risk Report (February to March 2026)</em>，2026，<a href="https://metr.org/blog/2026-05-19-frontier-risk-report/">原文</a></li><li id="r259">Han Li 等，<em>When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks</em>，2026，<a href="https://arxiv.org/abs/2610.10263">arXiv:2610.10263</a></li></ol></main></div><dialog><img alt=""></dialog><script>(()=>{const $=(s,e=document)=>e.querySelector(s),R=document.documentElement;
+$('#th').onclick=()=>{R.dataset.theme=R.dataset.theme=='dark'?'light':'dark'};
+const dl=$('dialog');document.querySelectorAll('figure img').forEach(i=>i.onclick=()=>{const c=i.cloneNode();dl.replaceChildren(c);dl.showModal()});document.querySelectorAll('.sv svg').forEach(s=>s.onclick=()=>{dl.innerHTML=s.outerHTML;dl.showModal()});dl.onclick=()=>dl.close();
+const seg=(el,names,f)=>{el.innerHTML=names.map((n,i)=>`<button aria-pressed=${!i}>${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute('aria-pressed',x==b));f(i)});f(0)};
+const P=[
+{a:[['3 月','客厅换成了绿沙发',1],['9 月','客厅换成了橙椅子',1]],b:[['3 月','客厅换成了橙椅子',1],['9 月','客厅换成了绿沙发',1]],s:'客厅有过绿沙发，也有过橙椅子',l:'没有记下次序',q:'客厅里现在是什么？',x:'橙椅子',y:'绿沙发'},
+{a:[['3 月','客厅换成了绿沙发'],['9 月','客厅换成了橙椅子',1]],b:[['3 月','客厅换成了绿沙发'],['9 月','书房添了一把橙椅子',1]],s:'先有绿沙发，后来有橙椅子，以新的为准',l:'没有判断后一句是否取代前一句',q:'绿沙发还在吗？',x:'不在了',y:'还在'},
+{a:[['3 月','“我在店里帮忙”'],['9 月','“还是老样子，在帮忙”',1]],b:[['3 月','“我在店里帮忙”'],['9 月','“转正了，正式上班”',1]],s:'在店里上班',l:'整理时把“帮忙”写成了“上班”',q:'对方转正了吗？',x:'没有',y:'转正了'},
+{a:[['4 月 10 日','“我 5 月 6 日去体检”'],['现在','4 月 20 日',1]],b:[['4 月 10 日','“我 5 月 6 日去体检”'],['现在','6 月 6 日',1]],s:'5 月 6 日有体检',l:'没有把现在的时刻算进去',q:'该对这个人说什么？',x:'提醒做准备',y:'先问去了没有'}];
+const ev=r=>r.map(([t,x,d])=>`<div class="${d?'d':''}"><small>${t}</small>${x}</div>`).join('');
+seg($('#ps'),['先后','更新','一致','预期'],i=>{const p=P[i];$('#pb').innerHTML=`<div class=two><div class=ha><h4>历史甲</h4><div class=ev>${ev(p.a)}</div></div><div class=hb><h4>历史乙</h4><div class=ev>${ev(p.b)}</div></div></div><div class=st><small>${p.l}，两边就成了同一个状态</small><b>${p.s}</b></div><p class=q>${p.q}</p><div class=two><div class=ans>${p.x}</div><div class=ans>${p.y}</div></div><p class=con>状态相同，回答只能相同，两边至少错一边。</p>`});
+})();
+</script></body></html>{% endraw %}
