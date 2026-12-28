@@ -1,34 +1,18 @@
 title: tian-feng # 站点标题
-description: | # 头像背后的信息（html格式），<br/>代表换行
-  2021届深圳科创学院学员<br/>
-  loser<br/>
-  BOOTLEG<br/>
-  米津玄師<br/>
-  <a href="mailto:innovation64feng@gmail.com">
-    <i class="fa-solid fa-envelope"></i>
-  </a>
-  <a href="https://github.com/innovation64">
-    <i class="fa-brands fa-github"></i>
-  </a>
-  <a href="https://codeforces.com/profile/Avengersinnovation64">
-    <i class="fa-solid fa-smile"></i>
-  </a>
-  <a href="https://space.bilibili.com/">
-    <i class="fa-brands fa-bilibili"></i>
-  </a>
-  <a href="https://www.zhihu.com/people/tian-qi-83-22-27">
-    <i class="fa-brands fa-zhihu"></i>
-  </a>
-  <iframe
-      src="https://music.163.com/outchain/player?type=2&id=1488250374&auto=0&height=32"
-      width=100%
-      height=52
-      frameborder="no"
-      border="0"
-      marginwidth="0"
-      marginheight="0"
-    ></iframe>
-  <br/>
+description: | # 侧边栏名片（html格式）：back 是头像背后的字，links 是联系方式，music 是音乐
+  <div class="back">loser<br/>BOOTLEG<br/>米津玄師</div>
+  <div class="who"><b>天风</b>AI 记忆，时间智能</div>
+  <div class="links">
+    <a href="mailto:innovation64feng@gmail.com" title="邮箱" aria-label="邮箱"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://github.com/innovation64" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://codeforces.com/profile/Avengersinnovation64" title="Codeforces" aria-label="Codeforces"><i class="fa-solid fa-smile"></i></a>
+    <a href="https://x.com/innovation641" title="X" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
+    <a href="https://www.zhihu.com/people/tian-qi-83-22-27" title="知乎" aria-label="知乎"><i class="fa-brands fa-zhihu"></i></a>
+  </div>
+  <div class="music">
+    <iframe src="https://music.163.com/outchain/player?type=2&id=1488250374&auto=0&height=32" title="网易云音乐：LOSER" width="100%" height="52" frameborder="no" loading="lazy"></iframe>
+    <button class="star-song" type="button" aria-pressed="false" hidden><i class="fa-solid fa-play fa-fw"></i> 星空 <small>网页现场合成</small></button>
+  </div>
 url: https://innovation64.github.io
 
 
@@ -77,6 +61,12 @@ defaults: # 将所有配置选项使用<https://jekyllrb.com/docs/configuration/
                 href: /robot/
               - title: '<i class="fa-solid fa-fish fa-fw"></i> 咸鱼的碎碎念'
                 href: /shit/
+              - title: '<i class="fa-solid fa-graduation-cap fa-fw"></i> 学术主页'
+                href: https://innovation64.github.io/AcademicX/
+              - title: '<i class="fa-solid fa-flask fa-fw"></i> 学术博客'
+                href: https://innovation64.github.io/llmresearchplatform/
+              - title: '<i class="fa-solid fa-file-lines fa-fw"></i> 简历'
+                href: /Li_Yang_CV.pdf
               - title: '<i class="fa-solid fa-tags fa-fw"></i> 标签'
                 href: /tags/
               - title: '<i class="fa-solid fa-coffee fa-fw"></i> 打赏'
@@ -482,6 +472,9 @@ defaults: # 将所有配置选项使用<https://jekyllrb.com/docs/configuration/
                   border-bottom: 1px solid var(--theme-base-color);
                 }
               </style>
+            - | # 界面样式和动画；删掉这一项即可还原
+              <link rel="stylesheet" href="/assets/ui.css" />
+              <script defer="defer" src="/assets/ui.js"></script>
         page:
           title: # 为每个页面自动生成一个 H1 title
             enable: true
@@ -646,7 +639,7 @@ defaults: # 将所有配置选项使用<https://jekyllrb.com/docs/configuration/
                       }'
                 ></script>
             - smart_include:
-                enable: true
+                enable: false # 没有 key，设为 true 时主题会跳过看板娘
               append: | # 引入live2d看板娘
                 <link
                   rel="stylesheet"
@@ -687,7 +680,7 @@ defaults: # 将所有配置选项使用<https://jekyllrb.com/docs/configuration/
                       let pio = new Paul_Pio({
                         "mode": "fixed",
                         "hidden": false,
-                        "night": "document.querySelector(\'.dark-mode-toggle\').click();",
+                        "night": "document.querySelector(&#39;.dark-mode-toggle&#39;).click();",
                         "content": {
                           "link": ["https:\/\/innovation64.github.io"],
                           "skin": ["要换成我的朋友吗？", "让她放个假吧~","23333"],
