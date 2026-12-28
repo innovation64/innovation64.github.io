@@ -11,8 +11,6 @@
 
 ## Contact
 
-- Address: **Beijing University of Chinese Medicine - Chaoyang No.11.N.3rd - Beijing, China**
-
 - Site: 
   - **<https://davenger.top>**
   - **<https://innovation64.github.io/AcademicX>**
@@ -20,10 +18,6 @@
 
 <!-- .slide vertical=true -->
 
-- Phone
-  - **+86 13269183099**
-- WeChat
-  - **liyang19991126**
 - E-mail:
   - **[liyang19991126@126.com](mailto:liyang19991126@126.com)**
   - **[innovation64feng@gmail.com](mailto:innovation64feng@gmail.com)**
