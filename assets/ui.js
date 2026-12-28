@@ -85,6 +85,18 @@
   };
   if (reveal) reveal.addEventListener("slidechanged", () => { view.boost = 1; });
 
+  // 不蒜子偶尔拿不到结果，它自己不会重试；3 秒后还在转圈就重新取，最多 4 次
+  const counters = ["page_pv", "site_pv", "site_uv"].map((id) => [id, document.getElementById(`busuanzi_value_${id}`)]).filter(([, el]) => el);
+  const recount = (left) => {
+    if (!left || !counters.some(([, el]) => el.querySelector(".fa-spinner"))) return;
+    const name = `recount${left}`, tag = document.createElement("script");
+    window[name] = (data) => counters.forEach(([id, el]) => { if (data[id] != null) el.textContent = data[id]; });
+    tag.src = `https://busuanzi.ibruce.info/busuanzi?jsonpCallback=${name}`;
+    document.head.append(tag);
+    setTimeout(recount, 4000, left - 1);
+  };
+  setTimeout(recount, 3000, 4);
+
   // 侧边栏的「星空」：五声音阶的长音加随机铃声，现场合成，每响一声星系转快一点
   const song = document.querySelector(".star-song");
   // 网易云在大陆以外没有这首歌的音源；能连上 YouTube 就改放米津玄師官方频道的原曲
